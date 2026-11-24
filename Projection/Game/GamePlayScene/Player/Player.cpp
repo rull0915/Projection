@@ -19,6 +19,7 @@
 #include "Physics/HitContact.h"
 
 #include "Settings/WorldSetting2D.h"
+#include "Common/LogSystem/Logs.h"
 
 using namespace RHEngine;
 
@@ -132,6 +133,8 @@ void Player::Update3D(const GameTimer& timer)
 		if (auto* rb = GetComponent<RigidBody>())
 		{
 			rb->AddForce(DirectX::SimpleMath::Vector3::Up * JUMP_POWER, ForceMode::Impulse);
+
+			LOG_DEBUG("プレイヤーのジャンプ");
 		}
 	}
 }

@@ -122,8 +122,8 @@
       <AdditionalIncludeDirectories>$(ProjectDir);
 $(ProjectDir)ThirdParty;
 %(AdditionalIncludeDirectories)$(ProjectDir)src;$(ProjectDir)include;</AdditionalIncludeDirectories>
-      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -161,6 +161,7 @@ $(ProjectDir)ThirdParty;
   </ItemDefinitionGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />
+    <None Include="ErrorHandlingAudit.md" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
@@ -169,6 +170,10 @@ $(ProjectDir)ThirdParty;
       <SubType>
       </SubType>
     </ClCompile>
+    <ClCompile Include="src\Common\LogSystem\DxLog.cpp" />
+    <ClCompile Include="src\Common\LogSystem\FileLogSink.cpp" />
+    <ClCompile Include="src\Common\LogSystem\LogFatal.cpp" />
+    <ClCompile Include="src\Common\LogSystem\Logger.cpp" />
     <ClCompile Include="src\Components\UI\Canvas\CanvasScaler.cpp" />
     <ClCompile Include="src\Assets\Managers\AssetRegistry.cpp">
       <SubType>
@@ -185,6 +190,7 @@ $(ProjectDir)ThirdParty;
     </ClCompile>
     <ClCompile Include="src\Components\World\Renderer\SpriteRenderer.cpp" />
     <ClCompile Include="src\Editor\Editor\Windows\ImageWindow.cpp" />
+    <ClCompile Include="src\Editor\Editor\Windows\LogWindow.cpp" />
     <ClCompile Include="src\Editor\Editor\Windows\PerformanceWindow.cpp" />
     <ClCompile Include="src\Editor\Editor\Windows\ToolBarWindow.cpp" />
     <ClCompile Include="src\Managers\2DManagers\Collider\SpaceDivision\TreeManager2D.cpp" />
@@ -337,7 +343,6 @@ $(ProjectDir)ThirdParty;
       <SubType>
       </SubType>
     </ClCompile>
-    <ClCompile Include="src\Debug\DebugManager.cpp" />
     <ClCompile Include="src\Scene\UpdatePipeline.cpp" />
     <ClCompile Include="src\System\DeviceResources.cpp" />
     <ClCompile Include="src\System\EngineInitializer.cpp" />
@@ -351,7 +356,6 @@ $(ProjectDir)ThirdParty;
     <ClCompile Include="src\System\Render\RasterizerStateList.cpp" />
     <ClCompile Include="src\System\Render\RenderTarget.cpp" />
     <ClCompile Include="src\System\Render\SamplerList.cpp" />
-    <ClCompile Include="src\System\ResourceManager.cpp" />
     <ClCompile Include="src\System\WindowManager.cpp" />
     <ClCompile Include="src\Timer\GameTimer.cpp" />
     <ClCompile Include="src\Managers\UI\UIManager.cpp" />
@@ -445,6 +449,14 @@ $(ProjectDir)ThirdParty;
       <SubType>
       </SubType>
     </ClInclude>
+    <ClInclude Include="include\Common\LogSystem\DebugLogSink.h" />
+    <ClInclude Include="include\Common\LogSystem\DxLog.h" />
+    <ClInclude Include="include\Common\LogSystem\FileLogSink.h" />
+    <ClInclude Include="include\Common\LogSystem\ImGuiLogSink.h" />
+    <ClInclude Include="include\Common\LogSystem\Log.h" />
+    <ClInclude Include="include\Common\LogSystem\LogFatal.h" />
+    <ClInclude Include="include\Common\LogSystem\Logger.h" />
+    <ClInclude Include="include\Common\LogSystem\Logs.h" />
     <ClInclude Include="include\Common\Property\PropertyTypeIndex.h">
       <SubType>
       </SubType>
@@ -655,6 +667,7 @@ $(ProjectDir)ThirdParty;
     </ClInclude>
     <ClInclude Include="include\Scene\ObjectFactory.h" />
     <ClInclude Include="src\Editor\Editor\Windows\ImageWindow.h" />
+    <ClInclude Include="src\Editor\Editor\Windows\LogWindow.h" />
     <ClInclude Include="src\Editor\Editor\Windows\PerformanceWindow.h" />
     <ClInclude Include="src\Editor\Editor\Windows\Project\AssetFileDrawer.h" />
     <ClInclude Include="src\Editor\Editor\Windows\Project\ProjectWindowPopUp.h" />
@@ -817,10 +830,8 @@ $(ProjectDir)ThirdParty;
     <ClInclude Include="include\Settings\PhysicsSettings.h" />
     <ClInclude Include="include\Settings\TimeSettings.h" />
     <ClInclude Include="include\Settings\WorldSetting2D.h" />
-    <ClInclude Include="include\Debug\DebugManager.h" />
     <ClInclude Include="include\System\DeviceResources.h" />
     <ClInclude Include="include\System\EngineInitializer.h" />
-    <ClInclude Include="include\System\ResourceManager.h" />
     <ClInclude Include="include\System\WindowManager.h" />
     <ClInclude Include="include\Timer\GameTimer.h" />
     <ClInclude Include="include\Timer\StepTimer.h" />
