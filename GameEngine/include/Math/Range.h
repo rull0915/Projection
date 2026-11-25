@@ -26,7 +26,7 @@ namespace RHEngine
 		const float MAX;
 
 		/** @brief 実際の値 */
-		float m_value;	
+		float m_value;
 
 	public:
 

@@ -29,6 +29,9 @@ float4 main(PS_Input input) : SV_TARGET
     float3 totalDiffuse = float3(0.0f, 0.0f, 0.0f);
     float3 totalSpecular = float3(0.0f, 0.0f, 0.0f);
     
+    // 影の計算
+    float shadow = CalcShadow(input.worldPos, shadowInfo.LightVP, ShadowMap, ShadowSampler);
+    
     ///-------------- ポイントライトの計算 --------------///
     for (int i = 0; i < light.pointLightCount; i++)
     {
@@ -52,7 +55,7 @@ float4 main(PS_Input input) : SV_TARGET
 
         // 影響を指数関数化
         affect = pow(affect, 3.0f);
-        
+
         // 最終的な値を加算する
         totalDiffuse += affect * diffuse;
         totalSpecular += affect * specular;
@@ -64,12 +67,18 @@ float4 main(PS_Input input) : SV_TARGET
     {
         // 平行光源の取得
         DirectionalLight dLight = light.directionalLights[j];
-    
+           
+        // @仮実装 0番目のライトのみ影を考慮する
+        float shadow = lerp(
+        1.0f, 
+        CalcShadow(input.worldPos, shadowInfo.LightVP, ShadowMap, ShadowSampler), 
+        1.0f - step(1.0f, j));
+        
         // ディフューズの加算
-        totalDiffuse += CalcLembertDiffuse(-dLight.direction, dLight.color, dLight.intensity, normal);
+        totalDiffuse += CalcLembertDiffuse(-dLight.direction, dLight.color, dLight.intensity, normal) * shadow;
     
         // スペキュラの加算
-        totalSpecular += CalcBlinnPhongSpecular(-dLight.direction, dLight.color, dLight.intensity, camera.cameraPos, input.worldPos, normal, Shininess);
+        totalSpecular += CalcBlinnPhongSpecular(-dLight.direction, dLight.color, dLight.intensity, camera.cameraPos, input.worldPos, normal, Shininess) * shadow;
     }
     
     //-------------- スポットライトの計算 --------------//
@@ -116,9 +125,6 @@ float4 main(PS_Input input) : SV_TARGET
     // ライティングの合成
     float3 ambient = float3(0.2f, 0.2f, 0.2f); // テスト用環境光
     
-    // 影の計算
-    float shadow = CalcShadow(input.worldPos, shadowInfo.LightVP, ShadowMap, ShadowSampler);
-    
     // ベースカラーを計算
     float4 texColor = BaseColorMap.Sample(BaseColorSampler, input.uv);
 
@@ -128,8 +134,8 @@ float4 main(PS_Input input) : SV_TARGET
     float3 finalColor = 
     albedo.rgb * 
     (ambient + 
-    DiffuseIntensity * totalDiffuse * shadow) +
-    SpecularColor.rgb * SpecularIntensity * totalSpecular * shadow;
+    DiffuseIntensity * totalDiffuse) +
+    SpecularColor.rgb * SpecularIntensity * totalSpecular;
     
     return float4(finalColor, albedo.a);
 }
