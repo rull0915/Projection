@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <memory> 
 #include <Windows.h>
+#include <Audio.h>
 
 #include "System/DeviceResources.h"
 #include "Timer/StepTimer.h"
@@ -52,6 +53,9 @@ namespace RHEngine
 
 		/** @brief グラフィックマネージャー */
 		GraphicsManager m_graphicManager;
+
+		/** @brief オーディオエンジン */
+		std::unique_ptr<DirectX::AudioEngine> m_audioEngine;
 
 	public:
 

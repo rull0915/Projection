@@ -23,6 +23,7 @@ namespace RHEngine
 		, m_deviceResources{ std::make_unique<DX::DeviceResources>() }
 		, m_timer{}
 		, m_graphicManager{ m_deviceResources.get() }
+		, m_audioEngine{}
 	{
 		m_deviceResources->RegisterDeviceNotify(this);
 	}
@@ -39,6 +40,9 @@ namespace RHEngine
 		m_deviceResources->CreateDeviceResources();
 		m_deviceResources->CreateWindowSizeDependentResources();
 
+		// オーディオエンジンの作成
+		m_audioEngine = std::make_unique<DirectX::AudioEngine>();
+
 		// ウィンドウマネージャーにサイズを渡す
 		WindowManager::Instance().SetWindow(hwnd);
 		WindowManager::Instance().SetSize(width, height);
@@ -47,7 +51,7 @@ namespace RHEngine
 		m_graphicManager.Initialize();
 
 		// ゲームエンジンの初期化
-		m_gameEngine->Initialize(hwnd, false);
+		m_gameEngine->Initialize(hwnd, false, m_audioEngine.get());
 
 		// アプリ側の初期化
 		OnInitialize();

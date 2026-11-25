@@ -10,6 +10,7 @@
 
 #include <functional>
 #include <d3d11.h>
+#include <Audio.h>
 
 #include "AssetDataBase.h"
 #include "AssetRegistry.h"
@@ -25,6 +26,9 @@ namespace RHEngine
 
 		/** @brief デバイスポインタ */
 		ID3D11Device* m_pDevice;
+
+		/** @brief オーディオエンジン */
+		DirectX::AudioEngine* m_pAudioEngine;
 
 		/** @brief データベース */
 		AssetDataBase& m_dataBase;
@@ -45,8 +49,12 @@ namespace RHEngine
 		 * @param r アセットレジストリ
 		 * @param func UUIDからアセットを読み込む関数オブジェクト
 		 */
-		AssetContext(AssetDataBase& db, AssetRegistry& r, std::function<UnTypeHandle(UUID)> func)
-			: m_pDevice{ nullptr }
+		AssetContext(
+			ID3D11Device* pDevice, DirectX::AudioEngine* pAudioEngine,
+			AssetDataBase& db, AssetRegistry& r, std::function<UnTypeHandle(UUID)> func
+		)
+			: m_pDevice{ pDevice }
+			, m_pAudioEngine{ pAudioEngine }
 			, m_dataBase{ db }
 			, m_registry{ r }
 			, m_loadFromUUID{ func }
@@ -64,17 +72,14 @@ namespace RHEngine
 		 */
 		UnTypeHandle LoadFromUUID(UUID uuid) const { return m_loadFromUUID(uuid); }
 
-		/**
-		 * @brief デバイスポインタを設定する
-		 * @param pDevice 設定するデバイスポインタ
-		 */
-		void SetDevice(ID3D11Device* pDevice) { m_pDevice = pDevice; }
-
 		/// @name ゲッター
 		/// @{
 		 
 		/** @brief デバイスポインタ */
 		ID3D11Device* GetDevice() const { return m_pDevice; }
+
+		/** @brief オーディオエンジン */
+		DirectX::AudioEngine* GetAudioEngine() const { return m_pAudioEngine; }
 
 		/** @brief データベースの取得 */
 		AssetDataBase& GetDataBase() const { return m_dataBase; }
