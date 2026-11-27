@@ -10,7 +10,6 @@
 
 #include "Editor/SceneEditor.h"
 
-#include "System/Render/GraphicsManager.h"
 #include "System/WindowManager.h"
 #include "Scene/SceneManager.h"
 
@@ -123,6 +122,8 @@ namespace RHEngine
 
 		// パフォーマンスウィンドウを描画
 		m_gui.DrawPerformanceWindow();
+
+		//m_gui.DrawEditWindow();
 
 		// シーンビューを描画
 		bool canMove = m_gui.DrawSceneView(m_sceneView->GetShaderResourceView(), &m_sceneViewCamera);

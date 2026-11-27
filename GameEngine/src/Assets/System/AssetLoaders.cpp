@@ -15,8 +15,6 @@
 #include "Assets/Types/Prefab.h"
 #include "Assets/Types/AudioClip.h"
 
-#include "System/Render/GraphicsManager.h"
-
 namespace RHEngine
 {
 	LoadResult RHEngine::Loader::TextureLoader(const std::filesystem::path& path, AssetContext& ctx)

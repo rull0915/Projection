@@ -141,6 +141,15 @@ namespace RHEngine
 	{
 		m_performance->DrawWindow();
 	}
+
+	void EditGUI::DrawEditWindow()
+	{
+		if (ImGui::Begin("Style Editor"))
+		{
+			ImGui::ShowDemoWindow();
+		}
+		ImGui::End();
+	}
 }	// namespace RHEngine
 
 #endif // ENGINE_GUI
