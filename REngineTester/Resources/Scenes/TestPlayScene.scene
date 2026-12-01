@@ -371,7 +371,7 @@
                         "Data": {
                             "m_generateCount": 1000,
                             "m_generateType": "All",
-                            "m_isActive": true,
+                            "m_isActive": false,
                             "m_maxPos": [
                                 5.0,
                                 500.0,
@@ -546,6 +546,120 @@
                 "UUID": 4388282153975279375,
                 "m_isActive": false,
                 "m_name": "SpotLight",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                2.9721274375915527,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 1145076753088238577
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.0
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0,
+                            "m_radius": 0.5,
+                            "m_rotation": 0.0
+                        },
+                        "Type": "CircleCollider2D",
+                        "UUID": 15311448960873726554
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isStatic": false,
+                            "m_linearDamping": 0.0,
+                            "m_mass": 1.0,
+                            "m_useGravity": true
+                        },
+                        "Type": "RigidBody2D",
+                        "UUID": 3158610651602517181
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 16538992136753951026,
+                "m_isActive": true,
+                "m_name": "GameObject",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                1.8127365112304688,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 5983902116764654320
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.0
+                            ],
+                            "m_localSize": [
+                                7.300000190734863,
+                                1.5
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0,
+                            "m_rotation": 0.0
+                        },
+                        "Type": "BoxCollider2D",
+                        "UUID": 16382604145734791046
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 11152219583552795021,
+                "m_isActive": true,
+                "m_name": "GameObject",
                 "m_tag": ""
             }
         ]

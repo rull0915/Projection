@@ -57,6 +57,9 @@ namespace RHEngine
 
 			// 生成したAssetを取得
 			auto asset = job.asset.get();
+
+			// @TODO: delete
+			LOG_INFO("Loaded Asset: {}", job.asset->GetName());
 				
 			// Assetのステータスを読み込み済みに変更
 			asset->SetStatus(LoadStatus::Loaded);
