@@ -15,8 +15,6 @@
 #include "Assets/Types/Prefab.h"
 #include "Assets/Types/AudioClip.h"
 
-#include "System/Render/GraphicsManager.h"
-
 namespace RHEngine
 {
 	LoadResult RHEngine::Loader::TextureLoader(const std::filesystem::path& path, AssetContext& ctx)
@@ -66,9 +64,9 @@ namespace RHEngine
 		{
 			// Textureの生成
 			result.asset = std::make_unique<Texture>(std::move(texture));
-		}
 
-		result.success = true;
+			result.success = true;
+		}
 
 		return result;
 	}
@@ -115,13 +113,13 @@ namespace RHEngine
 	{
 		LoadResult result{};
 
-		//// AudioEngineを取得
-		//auto ae = ResourceManager::Instance().GetAudioEngine();
+		// AudioEngineを取得
+		auto ae = ctx.GetAudioEngine();
 
-		//// 生成
-		//auto sound = std::make_unique<DirectX::SoundEffect>(ae, path.c_str());
+		// 生成
+		auto sound = std::make_unique<DirectX::SoundEffect>(ae, path.c_str());
 
-		//result.asset = std::make_unique<AudioClip>(std::move(sound));
+		result.asset = std::make_unique<AudioClip>(std::move(sound));
 
 		result.success = true;
 

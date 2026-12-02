@@ -17,6 +17,7 @@
 #include "Assets/Types/Model/Model.h"
 #include "Assets/Types/Model/Mesh.h"
 #include "Assets/Types/Prefab.h"
+#include "Assets/Types/RenderTargetAsset.h"
 
 #include "Assets/Types/Shader/ShaderLoader.h"
 #include "Assets/System/Material/MaterialLoader.h"
@@ -110,5 +111,14 @@ namespace RHEngine
 			true,
 			false,
 			{ L".mat" });
+		
+		// RenderTargetの登録
+		assetManager.Registry<RenderTargetAsset>(
+			"RenderTarget",
+			[&assetManager](const std::filesystem::path& path, AssetContext& ctx) { return Loader::AssetLoaderAsProperty<RenderTargetAsset>(path, assetManager); },
+			[&assetManager](AssetBase* base, const std::filesystem::path& path, AssetContext& ctx) { return Saver::AssetSaverAsProperty(base, path, assetManager); },
+			true,
+			false,
+			{ L".rt" });
 	}
 }

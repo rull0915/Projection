@@ -20,11 +20,12 @@ namespace RHEngine
 		, m_inverseView{}
 		, m_inverseProj{}
 		, m_needUpdateProj{ true }
-		, m_pRenderTarget{ nullptr }
+		, m_renderTarget{ ERROR_HANDLE<RenderTargetAsset> }
 		, m_backColor{}
 	{
 		ADD_PROPERTY(CameraBase, m_materialHandle);
 		ADD_PROPERTY(CameraBase, m_backColor);
+		ADD_PROPERTY(CameraBase, m_renderTarget);
 	}
 
 	Ray CameraBase::GetRayToScreenPoint(const DirectX::SimpleMath::Vector2& point)

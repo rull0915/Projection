@@ -10,10 +10,10 @@
 
 #include "Editor/Loader/ComponentFactory.h"
 #include "GameObject/GameObject.h"
-#include "Components/ComponentInfo.h"
+#include "Components/ComponentSpace.h"
 
 // 生成関数登録マクロ
-#define REGIST_TO_FACTORY(Name) (RHEngine::ComponentFactory::Register(#Name, { RHEngine::ComponentProject::Game, Name::SPACE }, [](RHEngine::GameObject* o){ return o->AddComponent<Name>(); }))
+#define REGIST_TO_FACTORY(Name) (RHEngine::ComponentFactory::Register(#Name, [](RHEngine::GameObject* o){ return o->AddComponent<Name>(); }))
 
 class ComponentRegister
 {

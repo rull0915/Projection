@@ -37,7 +37,7 @@ namespace RHEngine
 	{
 	}
 
-	void GameEngine::Initialize(HWND window, bool edit)
+	void GameEngine::Initialize(HWND window, bool edit, DirectX::AudioEngine* pAudioEngine)
 	{
 		// デバイスリソースの取得
 		auto* pDeviceResources = m_graphicManager.GetDeviceResources();
@@ -70,7 +70,7 @@ namespace RHEngine
 		AssetInitializer::AssetInitialize(m_assetManager);
 
 		// アセット管理クラスの初期化
-		m_assetManager.Initialize(pDevice, L"Resources");
+		m_assetManager.Initialize(pDevice, pAudioEngine, L"Resources");
 
 		// デフォルトメッシュの作成
 		DefaultMeshManager::Instance().Initialize(pDevice);

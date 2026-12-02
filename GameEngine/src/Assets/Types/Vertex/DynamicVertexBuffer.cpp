@@ -11,6 +11,8 @@ namespace RHEngine
 {
 	bool DynamicVertexBuffer::Initialize(ID3D11Device* pDevice, size_t maxVertices, size_t vertexStride)
 	{
+		if (!pDevice) return false;
+
 		// 設定の初期化
 		m_maxVertices = maxVertices;
 		m_vertexStride = vertexStride;

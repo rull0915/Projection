@@ -11,7 +11,6 @@
 #include <WICTextureLoader.h> 
 
 #include "Assets/EngineDefaultAssets.h"
-#include "System/Render/GraphicsManager.h"
 #include "Assets/Embedded/DefaultTexture.h"
 #include "Assets/Embedded/RHEngine_Logo.h"
 

@@ -14,6 +14,7 @@
 #include <memory>
 #include <typeindex>
 #include <d3d11.h>
+#include <Audio.h>
 
 #include "Assets/Objects/AssetBase.h"
 #include "Assets/Objects/Handle.h"
@@ -58,10 +59,10 @@ namespace RHEngine
 		AssetTypeManager m_typeManager;
 
 		/** @brief Asset読み書き時に渡すコンテキスト */
-		AssetContext m_assetContext;
+		std::unique_ptr<AssetContext> m_assetContext;
 
 		/** @brief Asset非同期読み込み */
-		AssetAsyncLoader m_asyncLoader;
+		std::unique_ptr<AssetAsyncLoader> m_asyncLoader;
 
 		/** @brief タイプからロード関数への変換マップ */
 		std::unordered_map<std::type_index, Loader> m_loaders;
@@ -91,9 +92,11 @@ namespace RHEngine
 		/**
 		 * @brief 初期化関数
 		 * @details フォルダのスキャン・デフォルトアセットの登録を行う
+		 * @param pDevice デバイス
+		 * @param pAudioEngine オーディオエンジン
 		 * @param root スキャンしてUUIDの登録を行うルートフォルダ
 		 */
-		void Initialize(ID3D11Device* pDevice, const std::filesystem::path& root);
+		void Initialize(ID3D11Device* pDevice, DirectX::AudioEngine* pAudioEngine, const std::filesystem::path& root);
 
 		/**
 		 * @brief 更新関数

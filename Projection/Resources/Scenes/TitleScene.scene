@@ -39,7 +39,8 @@
                             "m_fov": 0.7850000262260437,
                             "m_isActive": true,
                             "m_materialHandle": 0,
-                            "m_nearZ": 0.10000000149011612
+                            "m_nearZ": 0.10000000149011612,
+                            "m_renderTarget": 0
                         },
                         "Type": "StandardCamera",
                         "UUID": 10604943555290506362
@@ -251,7 +252,7 @@
                                                 1.0
                                             ],
                                             "m_isActive": true,
-                                            "m_materialHandle": 0,
+                                            "m_material": 0,
                                             "m_mulColor": [
                                                 1.0,
                                                 1.0,
@@ -259,7 +260,8 @@
                                                 1.0
                                             ],
                                             "m_raycastTarget": true,
-                                            "m_textureHandle": 16832540059583752122
+                                            "m_texture": 16832540059583752122,
+                                            "m_textureType": "Texture"
                                         },
                                         "Type": "ImageUI",
                                         "UUID": 12637620052290604450
@@ -337,7 +339,7 @@
                                                 1.0
                                             ],
                                             "m_isActive": true,
-                                            "m_materialHandle": 0,
+                                            "m_material": 0,
                                             "m_mulColor": [
                                                 1.0,
                                                 1.0,
@@ -345,7 +347,8 @@
                                                 1.0
                                             ],
                                             "m_raycastTarget": false,
-                                            "m_textureHandle": 17647856136256602545
+                                            "m_texture": 17647856136256602545,
+                                            "m_textureType": "Texture"
                                         },
                                         "Type": "ImageUI",
                                         "UUID": 6263089558173464512
@@ -397,7 +400,7 @@
                                                 1.0
                                             ],
                                             "m_isActive": true,
-                                            "m_materialHandle": 0,
+                                            "m_material": 0,
                                             "m_mulColor": [
                                                 1.0,
                                                 1.0,
@@ -405,7 +408,8 @@
                                                 1.0
                                             ],
                                             "m_raycastTarget": true,
-                                            "m_textureHandle": 16832540059583752122
+                                            "m_texture": 16832540059583752122,
+                                            "m_textureType": "Texture"
                                         },
                                         "Type": "ImageUI",
                                         "UUID": 1971846012166433314
@@ -510,7 +514,7 @@
                                                         1.0
                                                     ],
                                                     "m_isActive": true,
-                                                    "m_materialHandle": 0,
+                                                    "m_material": 0,
                                                     "m_mulColor": [
                                                         1.0,
                                                         1.0,
@@ -518,7 +522,8 @@
                                                         1.0
                                                     ],
                                                     "m_raycastTarget": true,
-                                                    "m_textureHandle": 17840973401657329449
+                                                    "m_texture": 17840973401657329449,
+                                                    "m_textureType": "Texture"
                                                 },
                                                 "Type": "ImageUI",
                                                 "UUID": 1207105366604523367
@@ -570,7 +575,7 @@
                                                         1.0
                                                     ],
                                                     "m_isActive": true,
-                                                    "m_materialHandle": 0,
+                                                    "m_material": 0,
                                                     "m_mulColor": [
                                                         1.0,
                                                         1.0,
@@ -578,7 +583,8 @@
                                                         1.0
                                                     ],
                                                     "m_raycastTarget": true,
-                                                    "m_textureHandle": 8061482807877828185
+                                                    "m_texture": 8061482807877828185,
+                                                    "m_textureType": "Texture"
                                                 },
                                                 "Type": "ImageUI",
                                                 "UUID": 7550204322883472951
@@ -666,7 +672,7 @@
                                         0.47058823704719543
                                     ],
                                     "m_isActive": true,
-                                    "m_materialHandle": 0,
+                                    "m_material": 0,
                                     "m_mulColor": [
                                         1.0,
                                         1.0,
@@ -674,7 +680,8 @@
                                         1.0
                                     ],
                                     "m_raycastTarget": true,
-                                    "m_textureHandle": 16832540059583752122
+                                    "m_texture": 16832540059583752122,
+                                    "m_textureType": "Texture"
                                 },
                                 "Type": "ImageUI",
                                 "UUID": 7142204947497357432
@@ -878,7 +885,7 @@
                                                 1.0
                                             ],
                                             "m_isActive": true,
-                                            "m_materialHandle": 0,
+                                            "m_material": 0,
                                             "m_mulColor": [
                                                 1.0,
                                                 1.0,
@@ -886,7 +893,8 @@
                                                 1.0
                                             ],
                                             "m_raycastTarget": true,
-                                            "m_textureHandle": 16832540059583752122
+                                            "m_texture": 16832540059583752122,
+                                            "m_textureType": "Texture"
                                         },
                                         "Type": "ImageUI",
                                         "UUID": 3344131479101261893
@@ -964,7 +972,7 @@
                                                 1.0
                                             ],
                                             "m_isActive": true,
-                                            "m_materialHandle": 0,
+                                            "m_material": 0,
                                             "m_mulColor": [
                                                 1.0,
                                                 1.0,
@@ -972,7 +980,8 @@
                                                 1.0
                                             ],
                                             "m_raycastTarget": true,
-                                            "m_textureHandle": 16832540059583752122
+                                            "m_texture": 16832540059583752122,
+                                            "m_textureType": "Texture"
                                         },
                                         "Type": "ImageUI",
                                         "UUID": 8062562581668547182
@@ -1077,7 +1086,7 @@
                                                         1.0
                                                     ],
                                                     "m_isActive": true,
-                                                    "m_materialHandle": 0,
+                                                    "m_material": 0,
                                                     "m_mulColor": [
                                                         1.0,
                                                         1.0,
@@ -1085,7 +1094,8 @@
                                                         1.0
                                                     ],
                                                     "m_raycastTarget": true,
-                                                    "m_textureHandle": 17840973401657329449
+                                                    "m_texture": 17840973401657329449,
+                                                    "m_textureType": "Texture"
                                                 },
                                                 "Type": "ImageUI",
                                                 "UUID": 11634886065085872534
@@ -1137,7 +1147,7 @@
                                                         1.0
                                                     ],
                                                     "m_isActive": true,
-                                                    "m_materialHandle": 0,
+                                                    "m_material": 0,
                                                     "m_mulColor": [
                                                         1.0,
                                                         1.0,
@@ -1145,7 +1155,8 @@
                                                         1.0
                                                     ],
                                                     "m_raycastTarget": true,
-                                                    "m_textureHandle": 8061482807877828185
+                                                    "m_texture": 8061482807877828185,
+                                                    "m_textureType": "Texture"
                                                 },
                                                 "Type": "ImageUI",
                                                 "UUID": 14305333402631460235
@@ -1250,7 +1261,7 @@
                                         0.9490196108818054
                                     ],
                                     "m_isActive": true,
-                                    "m_materialHandle": 0,
+                                    "m_material": 0,
                                     "m_mulColor": [
                                         1.0,
                                         1.0,
@@ -1258,7 +1269,8 @@
                                         1.0
                                     ],
                                     "m_raycastTarget": true,
-                                    "m_textureHandle": 16832540059583752122
+                                    "m_texture": 16832540059583752122,
+                                    "m_textureType": "Texture"
                                 },
                                 "Type": "ImageUI",
                                 "UUID": 7726323183481341825
@@ -1849,20 +1861,20 @@
                         "Data": {
                             "m_isActive": true,
                             "m_localPosition": [
-                                -1.5799599885940552,
-                                0.6772252917289734,
-                                0.6866599917411804
+                                -2.0335936546325684,
+                                7.4944658279418945,
+                                -4.593386650085449
                             ],
                             "m_localRotation": [
-                                -0.03763066232204437,
-                                0.9600428342819214,
-                                0.2271912842988968,
-                                0.1590152084827423
+                                -0.005326545797288418,
+                                0.9164180755615234,
+                                0.3981429934501648,
+                                0.040393929928541183
                             ],
                             "m_localScale": [
-                                1.0000014305114746,
-                                0.999951958656311,
-                                1.0
+                                1.0000017881393433,
+                                0.9999523162841797,
+                                1.000001311302185
                             ]
                         },
                         "Type": "Transform",
@@ -1870,18 +1882,18 @@
                     },
                     {
                         "Data": {
-                            "innerAngle": 0.0,
-                            "length": 15.899999618530273,
                             "m_color": [
                                 1.0,
                                 1.0,
                                 1.0,
                                 1.0
                             ],
-                            "m_intensity": 5.0,
+                            "m_innerAngle": 0.7853981256484985,
+                            "m_intensity": 22.700000762939453,
                             "m_isActive": true,
+                            "m_length": 1.0,
                             "m_lightType": "Spot",
-                            "outerAngle": 0.699999988079071
+                            "m_outerAngle": 0.7853981256484985
                         },
                         "Type": "LightComponent",
                         "UUID": 17043242189945436840

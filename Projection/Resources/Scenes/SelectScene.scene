@@ -669,7 +669,8 @@
                             "m_fov": 0.7853981852531433,
                             "m_isActive": true,
                             "m_materialHandle": 0,
-                            "m_nearZ": 0.10000000149011612
+                            "m_nearZ": 0.10000000149011612,
+                            "m_renderTarget": 0
                         },
                         "Type": "StandardCamera",
                         "UUID": 115220203298954191
@@ -2081,10 +2082,10 @@
                                         1.0,
                                         1.0,
                                         1.0,
-                                        0.8313725590705872
+                                        0.615686297416687
                                     ],
                                     "m_isActive": true,
-                                    "m_materialHandle": 0,
+                                    "m_material": 0,
                                     "m_mulColor": [
                                         1.0,
                                         1.0,
@@ -2092,7 +2093,8 @@
                                         1.0
                                     ],
                                     "m_raycastTarget": true,
-                                    "m_textureHandle": 16832540059583752122
+                                    "m_texture": 16832540059583752122,
+                                    "m_textureType": "Texture"
                                 },
                                 "Type": "ImageUI",
                                 "UUID": 4193428811755830333

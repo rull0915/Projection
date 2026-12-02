@@ -8,20 +8,20 @@
                         "Data": {
                             "m_isActive": true,
                             "m_localPosition": [
-                                -1.097180962562561,
-                                20.544300079345703,
-                                30.83182716369629
+                                -1.991297960281372,
+                                51.36075210571289,
+                                35.245391845703125
                             ],
                             "m_localRotation": [
-                                -0.39138758182525635,
-                                -0.005118842702358961,
-                                -0.0021771653555333614,
-                                0.9202091097831726
+                                -0.25808829069137573,
+                                -0.013141288422048092,
+                                -0.0035108935553580523,
+                                0.9660255908966064
                             ],
                             "m_localScale": [
-                                1.0,
-                                1.0,
-                                1.000000238418579
+                                0.9999757409095764,
+                                1.0000001192092896,
+                                0.9999997615814209
                             ]
                         },
                         "Type": "Transform",
@@ -35,7 +35,7 @@
                                 0.8101266026496887,
                                 1.0
                             ],
-                            "m_farZ": 74.2020034790039,
+                            "m_farZ": 300.0,
                             "m_fov": 0.7853981852531433,
                             "m_isActive": true,
                             "m_materialHandle": 0,
@@ -371,10 +371,10 @@
                         "Data": {
                             "m_generateCount": 1000,
                             "m_generateType": "All",
-                            "m_isActive": true,
+                            "m_isActive": false,
                             "m_maxPos": [
                                 5.0,
-                                100.0,
+                                500.0,
                                 5.0
                             ],
                             "m_maxScale": [
@@ -384,7 +384,7 @@
                             ],
                             "m_minPos": [
                                 -5.0,
-                                500.0,
+                                100.0,
                                 -5.0
                             ],
                             "m_minScale": [
@@ -411,20 +411,20 @@
                         "Data": {
                             "m_isActive": true,
                             "m_localPosition": [
-                                7.11474609375,
-                                24.471515655517578,
-                                -2.25543212890625
+                                -4.503722190856934,
+                                38.29890060424805,
+                                -1.8073731660842896
                             ],
                             "m_localRotation": [
-                                0.3245414197444916,
-                                -0.048487111926078796,
-                                0.3521040380001068,
-                                0.8765527009963989
+                                0.37212803959846497,
+                                0.4582054615020752,
+                                0.7925909161567688,
+                                -0.15286633372306824
                             ],
                             "m_localScale": [
-                                4.999999046325684,
-                                4.999998569488525,
-                                4.999993324279785
+                                3.049994707107544,
+                                3.0499966144561768,
+                                3.0499942302703857
                             ]
                         },
                         "Type": "Transform",
@@ -493,6 +493,171 @@
                 ],
                 "IsWorld": true,
                 "UUID": 10842010312702146999,
+                "m_isActive": true,
+                "m_name": "GameObject",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                37.277748107910156,
+                                27.8107967376709,
+                                19.09107780456543
+                            ],
+                            "m_localRotation": [
+                                -0.20988576114177704,
+                                0.43776804208755493,
+                                -0.07265647500753403,
+                                0.8712222576141357
+                            ],
+                            "m_localScale": [
+                                0.9999869465827942,
+                                1.0,
+                                0.999999463558197
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 1479856283932347472
+                    },
+                    {
+                        "Data": {
+                            "innerAngle": 0.0,
+                            "length": 127.80000305175781,
+                            "m_color": [
+                                1.0,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "m_intensity": 69.0999984741211,
+                            "m_isActive": true,
+                            "m_lightType": "Spot",
+                            "outerAngle": 0.38600000739097595
+                        },
+                        "Type": "LightComponent",
+                        "UUID": 13752187137649734682
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 4388282153975279375,
+                "m_isActive": false,
+                "m_name": "SpotLight",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                2.9721274375915527,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 1145076753088238577
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.0
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0,
+                            "m_radius": 0.5,
+                            "m_rotation": 0.0
+                        },
+                        "Type": "CircleCollider2D",
+                        "UUID": 15311448960873726554
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isStatic": false,
+                            "m_linearDamping": 0.0,
+                            "m_mass": 1.0,
+                            "m_useGravity": true
+                        },
+                        "Type": "RigidBody2D",
+                        "UUID": 3158610651602517181
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 16538992136753951026,
+                "m_isActive": true,
+                "m_name": "GameObject",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                1.8127365112304688,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 5983902116764654320
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.0
+                            ],
+                            "m_localSize": [
+                                7.300000190734863,
+                                1.5
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0,
+                            "m_rotation": 0.0
+                        },
+                        "Type": "BoxCollider2D",
+                        "UUID": 16382604145734791046
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 11152219583552795021,
                 "m_isActive": true,
                 "m_name": "GameObject",
                 "m_tag": ""

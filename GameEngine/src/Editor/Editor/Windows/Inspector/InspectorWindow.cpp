@@ -174,7 +174,7 @@ namespace RHEngine
 					if (ImGui::Selectable(factory.first.c_str()))
 					{
 						// 押されたら追加
-						factory.second.second(pObject);
+						factory.second(pObject);
 					}
 				}
 

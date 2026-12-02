@@ -15,7 +15,6 @@
 #include "GameObject/GameObject.h"
 #include "Assets/Objects/AssetBase.h"
 
-#include "Components/ComponentInfo.h"
 #include "Editor/Editor/SelectedOnGUI.h"
 
 namespace RHEngine

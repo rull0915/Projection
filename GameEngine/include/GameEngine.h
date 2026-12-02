@@ -11,6 +11,7 @@
 #include <memory>
 #include <string>
 #include <Windows.h>
+#include <Audio.h>
 
 #include "Renderer/Renderer.h"
 #include "Timer/GameTimer.h"
@@ -79,7 +80,7 @@ namespace RHEngine
 		 * @param window ウィンドウハンドル
 		 * @param edit 開始時にシーンエディタを起動するかどうか
 		 */
-		void Initialize(HWND window, bool edit);
+		void Initialize(HWND window, bool edit, DirectX::AudioEngine* pAudioEngine);
 
 		/**
 		 * @brief フレーム開始時の処理

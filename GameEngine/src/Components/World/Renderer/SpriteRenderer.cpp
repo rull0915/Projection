@@ -15,7 +15,9 @@ namespace RHEngine
 {
 	SpriteRenderer::SpriteRenderer(IComponentOwner* pOwner)
 		: RendererBase(pOwner)
+		, m_textureType{ TextureType::None }
 		, m_texture{}
+		, m_renderTarget{}
 		, m_color{ 1.0f, 1.0f, 1.0f, 1.0f }
 		, m_minUvRect{ 0.0f, 0.0f }
 		, m_maxUvRect{ 1.0f, 1.0f }
@@ -27,7 +29,7 @@ namespace RHEngine
 		// Quadメッシュを取得
 		m_pMesh = DefaultMeshManager::Instance().GetMesh(DefaultMeshType::Quad);
 
-		ADD_PROPERTY(SpriteRenderer, m_texture);
+		ADD_PROPERTY(SpriteRenderer, m_textureType);
 		ADD_PROPERTY(SpriteRenderer, m_color);
 		ADD_PROPERTY(SpriteRenderer, m_minUvRect);
 		ADD_PROPERTY(SpriteRenderer, m_maxUvRect);
@@ -50,13 +52,65 @@ namespace RHEngine
 		m_fixedAxis.Normalize();
 	}
 
+	std::vector<Property> SpriteRenderer::GetProperties()
+	{	
+		// デフォルトのプロパティを取得
+		std::vector<Property> properties = PropertyObject::GetProperties();
+		
+		switch (m_textureType)
+		{
+		case RHEngine::SpriteRenderer::TextureType::None:
+			properties.push_back(CREATE_PROPERTY(m_texture));
+			properties.push_back(CREATE_PROPERTY(m_renderTarget));
+			break;
+		case RHEngine::SpriteRenderer::TextureType::Texture:
+			properties.push_back(CREATE_PROPERTY(m_texture));
+			break;
+		case RHEngine::SpriteRenderer::TextureType::RenderTarget:
+			properties.push_back(CREATE_PROPERTY(m_renderTarget));
+			break;
+		default:
+			break;
+		}
+
+		return properties;
+	}
+
 	void SpriteRenderer::Draw(Renderer& renderer)
 	{
 		if (!m_pAssetManager) return;
 
-		// テクスチャを取得する
-		auto pTexture = m_pAssetManager->Get(m_texture);
-		if (!pTexture) return;
+		ID3D11ShaderResourceView* pSrv = nullptr;
+
+		switch (m_textureType)
+		{
+		case RHEngine::SpriteRenderer::TextureType::Texture:
+		{
+			// テクスチャを取得する
+			auto pTexture = m_pAssetManager->Get(m_texture);
+
+			if (pTexture) pSrv = pTexture->Get();
+		}
+			break;
+		case RHEngine::SpriteRenderer::TextureType::RenderTarget:
+		{
+			// レンダーターゲットを取得する
+			auto pTarget = m_pAssetManager->Get(m_renderTarget);
+
+			if (pTarget)
+			{
+				// 現在書き込み中なら描画不可
+				if (pTarget->IsDrawing()) return;
+
+				pSrv = pTarget->GetShaderResourceView();
+			}
+		}
+			break;
+		default:
+			break;
+		}
+
+		if (!pSrv) return;
 
 		// World行列を作成する
 		DirectX::SimpleMath::Matrix world{};
@@ -105,7 +159,7 @@ namespace RHEngine
 
 		// 描画コマンドを発行
 		renderer.Draw().Sprite().DrawInWorld(
-			pTexture->Get(), m_pMesh, world, { m_minUvRect.x, m_minUvRect.y, m_maxUvRect.x, m_maxUvRect.y }, m_color
+			pSrv, m_pMesh, world, { m_minUvRect.x, m_minUvRect.y, m_maxUvRect.x, m_maxUvRect.y }, m_color
 		);
 	};
 }	// namespace RHEngine

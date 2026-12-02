@@ -11,11 +11,6 @@
 
 namespace RHEngine
 {
-	//====================================================//
-	// 関数の実体宣言
-	//====================================================//
-
-	// コンストラクタ
 	AudioSource::AudioSource(IComponentOwner* pOwner)
 		: BothComponentBase(pOwner)
 		, m_soundInstance{ nullptr }
@@ -26,6 +21,7 @@ namespace RHEngine
 		, m_playOnStart{ false }
 		, m_use3DAudio{ false }
 		, m_pAssetManager{ nullptr }
+		, m_pendingPlay{ false }
 	{
 		ADD_PROPERTY(AudioSource, m_audioClip);
 		ADD_PROPERTY(AudioSource, m_volume);
@@ -44,6 +40,78 @@ namespace RHEngine
 		// ハンドルの切り替え
 		m_audioClip = handle;
 
+		RebuildSoundInstance();
+	}
+
+	// 最初のUpdate関数の直線に一度呼ばれます
+	void AudioSource::Start()
+	{
+		// 開始時に鳴らすフラグがオンなら
+		if (m_playOnStart)
+		{
+			m_pendingPlay = true;
+		}
+
+		// 設定の反映
+		ReflectSetting();
+	}
+
+	void AudioSource::Update(const GameTimer& timer)
+	{
+		// インスタンスがなければ生成を試みる
+		if (!m_soundInstance)
+		{
+			RebuildSoundInstance();
+		}
+
+		// 再生待ちなら再生
+		if (m_pendingPlay && m_soundInstance)
+		{
+			m_soundInstance->Play(m_loop);
+			m_pendingPlay = false;
+		}
+	}
+
+	void AudioSource::OnValidate()
+	{
+		// 再読み込み
+		Load(m_audioClip);
+
+		// 設定の反映
+		ReflectSetting();
+	}
+
+	void AudioSource::Play()
+	{
+		// インスタンスが生成されていなければ再生待ちフラグを立てる
+		if (!m_soundInstance)
+		{
+			m_pendingPlay = true;
+			return;
+		}
+
+		m_soundInstance->Stop();
+		m_soundInstance->Play(m_loop);
+	}
+
+	void AudioSource::Stop() const
+	{
+		m_soundInstance->Stop();
+	}
+
+	void AudioSource::ReflectSetting()
+	{
+		m_volume = std::clamp(m_volume, 0.0f, 1.0f);
+		m_pan = std::clamp(m_pan, -1.0f, 1.0f);
+		m_pitch = std::clamp(m_pitch, -1.0f, 1.0f);
+
+		if (m_soundInstance) m_soundInstance->SetVolume(m_volume);
+		if (m_soundInstance) m_soundInstance->SetPan(m_pan);
+		if (m_soundInstance) m_soundInstance->SetPitch(m_pitch);
+	}
+
+	void AudioSource::RebuildSoundInstance()
+	{
 		// AudioClipの取得
 		AudioClip* clip = m_pAssetManager->Get<AudioClip>(m_audioClip);
 
@@ -65,61 +133,5 @@ namespace RHEngine
 				}
 			}
 		}
-	}
-
-	// 最初のUpdate関数の直線に一度呼ばれます
-	void AudioSource::Start()
-	{
-		// 開始時に鳴らすフラグがオンなら
-		if (m_playOnStart)
-		{
-			// インスタンスが生成されていたら
-			if (m_soundInstance)
-			{
-				// 再生
-				m_soundInstance->Play(m_loop);
-			}
-		}
-
-		// 設定の反映
-		ReflectSetting();
-	}
-
-	void AudioSource::OnValidate()
-	{
-		// 再読み込み
-		Load(m_audioClip);
-
-		// 設定の反映
-		ReflectSetting();
-	}
-
-	void AudioSource::Play() const
-	{
-		// 音が設定されていれば
-		if (m_soundInstance)
-		{
-			// 停止
-			m_soundInstance->Stop();
-
-			// 再生
-			m_soundInstance->Play(m_loop);
-		}
-	}
-
-	void AudioSource::Stop() const
-	{
-		m_soundInstance->Stop();
-	}
-
-	void AudioSource::ReflectSetting()
-	{
-		m_volume = std::clamp(m_volume, 0.0f, 1.0f);
-		m_pan = std::clamp(m_pan, -1.0f, 1.0f);
-		m_pitch = std::clamp(m_pitch, -1.0f, 1.0f);
-
-		if (m_soundInstance) m_soundInstance->SetVolume(m_volume);
-		if (m_soundInstance) m_soundInstance->SetPan(m_pan);
-		if (m_soundInstance) m_soundInstance->SetPitch(m_pitch);
 	}
 }	// namespace RHEngine

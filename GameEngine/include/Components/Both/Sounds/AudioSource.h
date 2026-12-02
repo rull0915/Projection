@@ -59,6 +59,9 @@ namespace RHEngine
 		/** @brief 3D空間で再生するかどうか */
 		bool m_use3DAudio;
 
+		/** @brief 再生待ちフラグ */
+		bool m_pendingPlay;
+
 	public:
 		
 		/// @name ライフサイクル
@@ -95,12 +98,18 @@ namespace RHEngine
 		/**
 		 * @brief サウンドを再生する
 		 */
-		void Play() const;
+		void Play();
 
 		/**
 		 * @brief 再生中のサウンドを停止する
 		 */
 		void Stop() const;
+
+		/**
+		 * @brief 毎フレーム呼ばれる
+		 * @details 再生待ちをチェックし再生する
+		 */
+		void Update(const GameTimer& timer) override;
 
 		/**
 		 * @brief GUI上で値が変更された際に呼ばれる
@@ -175,5 +184,12 @@ namespace RHEngine
 		void SetUse3D(bool f) { m_use3DAudio = f; }
 
 		/// @}
+
+	private:
+
+		/**
+		 * @brief サウンドインスタンスを再構築する
+		 */
+		void RebuildSoundInstance();
 	};
 } // namespace RHEngine

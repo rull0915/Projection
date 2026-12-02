@@ -12,7 +12,6 @@
 #include "Assets/Managers/AssetManager.h"
 #include "Assets/Types/Vertex/VertexTypes.h"
 #include "Assets/EngineDefaultAssets.h"
-#include "System/Render/GraphicsManager.h"
 
 namespace RHEngine
 {
@@ -51,17 +50,18 @@ namespace RHEngine
 
 	void DrawCommandExecutor::Initialize()
 	{
-		// デバイスリソースの取得
-		DX::DeviceResources* dr = m_graphicsManager.GetDeviceResources();
-
-		m_pDevice = dr->GetD3DDevice();
-
-		m_pContext = dr->GetD3DDeviceContext();
+		// Devcice, Contextの取得
+		m_pDevice = m_graphicsManager.GetDeviceResources()->GetD3DDevice();
+		m_pContext = m_graphicsManager.GetDeviceResources()->GetD3DDeviceContext();
 
 		// 動的頂点バッファの初期化
-		m_dynamicVertexBuffer.Initialize(
+		if (!m_dynamicVertexBuffer.Initialize(
 			m_pDevice, DrawPrimitiveCommand::MAX_VERTEX_COUNT, sizeof(VertexPositionColorTexture)
-		);
+		))
+		{
+			// 初期化失敗
+			LOG_FATAL("DrawCommandExecutor::Initialize() : Failed to initialize dynamic vertex buffer.");
+		}
 
 		// デフォルトマテリアルのロード
 		m_defaultMaterial = m_assetManager.LoadFromUUID(DefaultAsset::PRIMITIVE_MATERIAL).As<MaterialAsset>();
@@ -72,6 +72,10 @@ namespace RHEngine
 
 	void DrawCommandExecutor::DrawCommandExecute(DrawCommandContainer& container)
 	{
+		// Devcice, Contextの取得
+		m_pDevice = m_graphicsManager.GetDeviceResources()->GetD3DDevice();
+		m_pContext = m_graphicsManager.GetDeviceResources()->GetD3DDeviceContext();
+
 		// 各コマンドの実行
 		DrawMeshCommandExecute(container.GetDrawMeshCommands());
 		DrawSkyboxCommandExecute(container.GetDrawSkyboxCommands());
@@ -159,13 +163,13 @@ namespace RHEngine
 
 					// 定数バッファの更新
 					batch.material->UpdateConstantBuffers(m_pDevice, m_pContext);
+
+					// トポロジーを設定
+					m_pContext->IASetPrimitiveTopology(batch.topology);
+
+					// 描画
+					m_pContext->Draw(batch.vertexCount, batch.startVertex);
 				}
-
-				// トポロジーを設定
-				m_pContext->IASetPrimitiveTopology(batch.topology);
-
-				// 描画
-				m_pContext->Draw(batch.vertexCount, batch.startVertex);
 			};
 
 		//-------------- 遮蔽部分を半透明描画 --------------//
@@ -227,7 +231,7 @@ namespace RHEngine
 				// アセットのPSが使用可能か調べるラムダ
 				auto isPsReady = [this](MaterialAsset* m)
 					{
-						if (!m || !m->IsValid()) return false;	// 無効アセットならfalse
+						if (!m || !m->IsValid()) return false;				// 無効アセットならfalse
 						auto* ps = m->GetShaderAsset(ShaderType::Pixel);	// PSが取得できなければfalse
 						return ps && ps->GetStatus() == LoadStatus::Loaded;	// PSのロードが未完了ならfalse
 					};
@@ -295,6 +299,9 @@ namespace RHEngine
 		// 全コマンドを描画
 		for (auto& c : commands)
 		{
+			// メッシュが不正な場合はスキップ
+			if (!c.pMesh || c.subMeshIndex >= c.pMesh->GetSubMeshCount()) continue;
+
 			// マテリアルを取得
 			auto* material = m_assetManager.Get(c.material);
 
@@ -423,8 +430,8 @@ namespace RHEngine
 
 		for (auto& command : commands)
 		{
-			// テクスチャがなければ次へ
-			if (!command.pTexture) continue;
+			// テクスチャかメッシュがなければ次へ
+			if (!command.pTexture || !command.pMesh) continue;
 
 			// マテリアルの取得
 			auto* material = m_assetManager.Get(command.material);

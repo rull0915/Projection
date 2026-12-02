@@ -13,9 +13,8 @@
 
 #include "Editor/Loader/ComponentFactory.h"
 #include "GameObject/GameObject.h"
-#include "Components/ComponentInfo.h"
 
-#define ADD_FACTORY(type) ComponentFactory::Register(#type, { ComponentProject::Engine, type::SPACE }, [](GameObject* o) { return o->AddComponent<type>(); });
+#define ADD_FACTORY(type) do { ComponentFactory::Register(#type, [](GameObject* pOwner) -> ComponentBase* { return pOwner->AddComponent<type>(); }); } while(0)
 
 namespace RHEngine
 {

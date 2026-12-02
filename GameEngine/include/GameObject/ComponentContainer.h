@@ -19,7 +19,7 @@
 #include "Components/UI/RectTransform/RectTransform.h"
 #include "Components/ComponentTypeId.h"
 #include "System/UUIDRegistry.h"
-#include "Components/ComponentInfo.h"
+#include "Components/ComponentSpace.h"
 
 namespace RHEngine
 {

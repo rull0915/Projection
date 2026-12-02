@@ -17,8 +17,8 @@ namespace RHEngine
 		: m_dataBase{ m_typeManager }
 		, m_registry{}
 		, m_typeManager{}
-		, m_assetContext{ m_dataBase, m_registry, [this](UUID uuid) { return LoadFromUUID(uuid); } }
-		, m_asyncLoader{ m_assetContext }
+		, m_assetContext{ nullptr }
+		, m_asyncLoader{ nullptr }
 		, m_loaders{}
 		, m_savers{}
 		, m_creators{}
@@ -30,23 +30,25 @@ namespace RHEngine
 		m_registry.Reset();
 	}
 
-	void AssetManager::Initialize(ID3D11Device* pDevice, const std::filesystem::path& root)
+	void AssetManager::Initialize(ID3D11Device* pDevice, DirectX::AudioEngine* pAudioEngine, const std::filesystem::path& root)
 	{
-		m_assetContext.SetDevice(pDevice);
+		m_assetContext = std::make_unique<AssetContext>(pDevice, pAudioEngine, m_dataBase, m_registry, [this](UUID uuid) { return LoadFromUUID(uuid); });
+
+		m_asyncLoader = std::make_unique<AssetAsyncLoader>(*m_assetContext.get());
 
 		// スキャン
 		m_dataBase.ScanFile(root);
 
 		// デフォルトアセットの登録
-		DefaultAssetManager defaultAssetManager{ m_assetContext };
+		DefaultAssetManager defaultAssetManager{ *m_assetContext };
 
-		defaultAssetManager.CreateAndRegister(m_assetContext.GetDevice());
+		defaultAssetManager.CreateAndRegister(m_assetContext->GetDevice());
 	}
 
 	void AssetManager::Update()
 	{
 		//　ロードが完了したJobを取得する
-		auto completedJobs = m_asyncLoader.PopCompletedJobs();
+		auto completedJobs = m_asyncLoader->PopCompletedJobs();
 
 		for (auto& job : completedJobs)
 		{
@@ -55,6 +57,9 @@ namespace RHEngine
 
 			// 生成したAssetを取得
 			auto asset = job.asset.get();
+
+			// @TODO: delete
+			LOG_INFO("Loaded Asset: {}", job.asset->GetName());
 				
 			// Assetのステータスを読み込み済みに変更
 			asset->SetStatus(LoadStatus::Loaded);
@@ -157,7 +162,7 @@ namespace RHEngine
 			if (saver->second)
 			{
 				// 保存
-				saver->second(asset.get(), path, m_assetContext);
+				saver->second(asset.get(), path, *m_assetContext);
 			}
 
 			// スキャンさせる
@@ -200,7 +205,7 @@ namespace RHEngine
 		if (!asset) return;
 
 		// 保存
-		it->second(asset, path, m_assetContext);
+		it->second(asset, path, *m_assetContext);
 	}
 
 	UnTypeHandle AssetManager::LoadFromPath(const std::filesystem::path& path)
@@ -214,7 +219,7 @@ namespace RHEngine
 			UnTypeHandle handle = m_registry.Register(m_dataBase.GetUUID(path));
 
 			// 非同期ロードリクエスト
-			m_asyncLoader.RequestLoad(path, handle, loader);
+			m_asyncLoader->RequestLoad(path, handle, loader);
 
 			// 生成したHandleを返す
 			return handle;

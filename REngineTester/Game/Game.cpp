@@ -21,7 +21,7 @@
 #include "GameObject/GameObject.h"
 #include "Editor/Loader/ComponentFactory.h"
 
-#define REGIST_TO_FACTORY(Name) (RHEngine::ComponentFactory::Register(#Name, { RHEngine::ComponentProject::Game, Name::SPACE }, [](RHEngine::GameObject* o){ return o->AddComponent<Name>(); }))
+#define REGIST_TO_FACTORY(Name) (RHEngine::ComponentFactory::Register(#Name, [](RHEngine::GameObject* o){ return o->AddComponent<Name>(); }))
 
 void Game::OnInitialize()
 {

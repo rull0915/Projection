@@ -123,6 +123,11 @@ namespace RHEngine
 		 */
 		void DrawPerformanceWindow();
 
+		/**
+		 * @brief 見た目変更ウィンドウを表示する
+		 */
+		void DrawEditWindow();
+
 		PropertyObject* GetSelected()
 		{
 			return m_selected.GetSelected();

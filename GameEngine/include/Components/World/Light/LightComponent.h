@@ -13,6 +13,7 @@
 
 #include "Components/World/WorldComponentBase.h"
 #include "Components/Interface/IDebugRenderable.h"
+#include "Math/Range.h"
 
 namespace RHEngine
 {
@@ -67,10 +68,10 @@ namespace RHEngine
 		float m_length;
 
 		/** @brief 減衰が始まる角度 */
-		float m_innerAngle;
+		Range m_innerAngle;
 
 		/** @brief 光が届く最大の角度 */
-		float m_outerAngle;
+		Range m_outerAngle;
 
 		/// @}
 
@@ -165,5 +166,15 @@ namespace RHEngine
 		 * @brief ポイントライトのデバッグ描画
 		 */
 		void DebugDrawPointLight(Renderer& renderer);
+
+		/**
+		 * @brief スポットライトのデバッグ描画
+		 */
+		void DebugDrawSpotLight(Renderer& renderer);
+
+		/**
+		 * @brief ディレクショナルライトのデバッグ描画
+		 */
+		void DebugDrawDirectionalLight(Renderer& renderer);
 	};
 }	// namespace RHEngine

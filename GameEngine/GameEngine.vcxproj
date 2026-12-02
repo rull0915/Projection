@@ -114,7 +114,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;ENGINE_GUI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions);ENGINE_GUI;</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -140,7 +140,7 @@ $(ProjectDir)ThirdParty;
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions);ENGINE_GUI</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions);</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(ProjectDir);
@@ -166,6 +166,7 @@ $(ProjectDir)ThirdParty;
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Assets\Types\Models\DefaultMeshManager.cpp" />
+    <ClCompile Include="src\Assets\Types\RenderTargetAsset.cpp" />
     <ClCompile Include="src\Assets\Types\Texture.cpp">
       <SubType>
       </SubType>
@@ -441,6 +442,7 @@ $(ProjectDir)ThirdParty;
       <SubType>
       </SubType>
     </ClInclude>
+    <ClInclude Include="include\Assets\Types\RenderTargetAsset.h" />
     <ClInclude Include="include\Assets\Types\Vertex\DynamicVertexBuffer.h">
       <SubType>
       </SubType>
@@ -621,7 +623,7 @@ $(ProjectDir)ThirdParty;
     <ClInclude Include="include\Components\World\Collider\ColliderCommon.h" />
     <ClInclude Include="include\Assets\Types\PhysicsMaterial.h" />
     <ClInclude Include="include\Components\ComponentBase.h" />
-    <ClInclude Include="include\Components\ComponentInfo.h" />
+    <ClInclude Include="include\Components\ComponentSpace.h" />
     <ClInclude Include="include\Components\World\Components.h" />
     <ClInclude Include="include\Components\World\Renderer\MeshRenderer.h" />
     <ClInclude Include="include\Components\World\Renderer\RendererBase.h" />

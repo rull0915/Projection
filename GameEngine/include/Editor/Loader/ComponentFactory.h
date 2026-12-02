@@ -14,7 +14,7 @@
 #include <utility>
 
 #include "Components/ComponentBase.h"
-#include "Components/ComponentInfo.h"
+#include "Components/ComponentSpace.h"
 
 namespace RHEngine
 {
@@ -33,17 +33,16 @@ namespace RHEngine
 		/**
 		 * @brief コンポーネント名をキーとした生成関数マップ
 		 */
-		static inline std::unordered_map<std::string, std::pair<ComponentInfo, CreateFunc>> m_creatorMap;
+		static inline std::unordered_map<std::string, CreateFunc> m_creatorMap;
 
 	public:
 
 		/**
 		 * @brief コンポーネントを登録する
 		 * @param name コンポーネント名
-		 * @param space コンポーネントの所属空間
 		 * @param func 生成関数オブジェクト
 		 */
-		static void Register(const std::string& name, ComponentInfo space, CreateFunc func);
+		static void Register(const std::string& name, CreateFunc func);
 
 		/**
 		 * @brief 作成する
