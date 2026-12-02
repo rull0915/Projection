@@ -9,7 +9,7 @@
 
 namespace RHEngine
 {
-	void ComponentFactory::Register(const std::string& name, ComponentInfo space, CreateFunc func)
+	void ComponentFactory::Register(const std::string& name, CreateFunc func)
 	{
 		// イテレータを取得
 		auto it = m_creatorMap.find(name);
@@ -22,7 +22,7 @@ namespace RHEngine
 		}
 
 		// 新規のキーなら追加
-		m_creatorMap.insert({ name, { space, func} });
+		m_creatorMap.insert({ name, func });
 	}
 
 	ComponentBase* ComponentFactory::Create(const std::string& name, GameObject* pOwner)
@@ -38,6 +38,6 @@ namespace RHEngine
 		}
 
 		// あれば実行
-		return it->second.second(pOwner);
+		return it->second(pOwner);
 	}
 }	// namespace RHEngine

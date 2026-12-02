@@ -9,10 +9,13 @@
 
 namespace RHEngine
 {
-	Mesh::Mesh(const Microsoft::WRL::ComPtr<ID3D11Buffer>& vertexBuffer, const Microsoft::WRL::ComPtr<ID3D11Buffer>& indexBuffer, std::vector<SubMesh> subMeshes)
+	Mesh::Mesh(const Microsoft::WRL::ComPtr<ID3D11Buffer>& vertexBuffer, int vertexCount, int polygonCount, const Microsoft::WRL::ComPtr<ID3D11Buffer>& indexBuffer, std::vector<SubMesh> subMeshes)
 		: m_vertexBuffer{ vertexBuffer }
 		, m_indexBuffer{ indexBuffer }
 		, m_subMeshes{ subMeshes }
+		, m_vertexCount{ vertexCount }
+		, m_polygonCount{ polygonCount }
+		, m_subMeshCount{ static_cast<int>(subMeshes.size()) }
 	{
 	}
 

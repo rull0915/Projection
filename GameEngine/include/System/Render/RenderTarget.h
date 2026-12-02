@@ -118,7 +118,6 @@ namespace RHEngine
 		 */
 		void Begin(ID3D11DeviceContext* pContext);
 
-
 		/**
 		 * @brief レンダーターゲットへの描画を終了する
 		 * @param pContext コンテキスト

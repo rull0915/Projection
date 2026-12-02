@@ -9,7 +9,7 @@
 #pragma once
 
 #include "Components/ComponentBase.h"
-#include "Components/ComponentInfo.h"
+#include "Components/ComponentSpace.h"
 
 namespace RHEngine
 {

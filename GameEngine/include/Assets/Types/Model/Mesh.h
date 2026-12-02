@@ -61,6 +61,8 @@ namespace RHEngine
 		 */
 		Mesh(
 			const Microsoft::WRL::ComPtr<ID3D11Buffer>& vertexBuffer,
+			int vertexCount,
+			int polygonCount,
 			const Microsoft::WRL::ComPtr<ID3D11Buffer>& indexBuffer,
 			std::vector<SubMesh> subMeshes
 		);
@@ -85,6 +87,15 @@ namespace RHEngine
 
 		// インデックスバッファ
 		ID3D11Buffer* GetIndexBuffer() const { return m_indexBuffer.Get(); }
+
+		// 頂点数
+		int GetVertexCount() const { return m_vertexCount; }
+
+		// ポリゴン数
+		int GetPolygonCount() const { return m_polygonCount; }
+
+		// サブメッシュ数
+		int GetSubMeshCount() const { return m_subMeshCount; }
 
 		/// @}
 	};

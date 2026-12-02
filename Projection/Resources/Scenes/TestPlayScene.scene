@@ -52,39 +52,6 @@
                 "m_tag": ""
             },
             {
-                "Children": [],
-                "Components": [
-                    {
-                        "Data": {
-                            "m_isActive": true,
-                            "m_localPosition": [
-                                0.0,
-                                0.0,
-                                7.0
-                            ],
-                            "m_localRotation": [
-                                -0.0,
-                                0.0,
-                                -0.0,
-                                1.0
-                            ],
-                            "m_localScale": [
-                                1.0,
-                                1.0,
-                                1.0
-                            ]
-                        },
-                        "Type": "Transform",
-                        "UUID": 10651375284141270780
-                    }
-                ],
-                "IsWorld": true,
-                "UUID": 10710928390516439349,
-                "m_isActive": true,
-                "m_name": "",
-                "m_tag": ""
-            },
-            {
                 "Children": [
                     {
                         "Children": [],
@@ -920,7 +887,7 @@
                             "m_isActive": true,
                             "m_localPosition": [
                                 -1.0747079849243164,
-                                0.04266515374183655,
+                                15.347742080688477,
                                 -1.0288289785385132
                             ],
                             "m_localRotation": [
@@ -937,6 +904,34 @@
                         },
                         "Type": "Transform",
                         "UUID": 11624473714141932337
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isStatic": false,
+                            "m_linearDamping": 0.0,
+                            "m_mass": 1.0,
+                            "m_useGravity": true
+                        },
+                        "Type": "RigidBody",
+                        "UUID": 14224737832931832062
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0,
+                            "m_radius": 1.0
+                        },
+                        "Type": "SphereCollider",
+                        "UUID": 2985053150547780932
                     }
                 ],
                 "IsWorld": true,
@@ -1025,6 +1020,27 @@
                         },
                         "Type": "Transform",
                         "UUID": 9085947540664861225
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localSize": [
+                                20.0,
+                                0.10000000149011612,
+                                20.0
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0
+                        },
+                        "Type": "BoxCollider",
+                        "UUID": 12476429245580326120
                     }
                 ],
                 "IsWorld": true,
@@ -1067,7 +1083,7 @@
                                 0.0,
                                 1.0
                             ],
-                            "m_intensity": 1.7000000476837158,
+                            "m_intensity": 2.0,
                             "m_isActive": true,
                             "m_lightType": "Point",
                             "radius": 6.0

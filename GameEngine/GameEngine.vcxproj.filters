@@ -945,7 +945,7 @@
     <ClInclude Include="include\Components\ComponentBase.h">
       <Filter>include\Components</Filter>
     </ClInclude>
-    <ClInclude Include="include\Components\ComponentInfo.h">
+    <ClInclude Include="include\Components\ComponentSpace.h">
       <Filter>include\Components</Filter>
     </ClInclude>
     <ClInclude Include="include\Components\ComponentTypeId.h">

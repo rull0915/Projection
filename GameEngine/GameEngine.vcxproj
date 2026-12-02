@@ -621,7 +621,7 @@ $(ProjectDir)ThirdParty;
     <ClInclude Include="include\Components\World\Collider\ColliderCommon.h" />
     <ClInclude Include="include\Assets\Types\PhysicsMaterial.h" />
     <ClInclude Include="include\Components\ComponentBase.h" />
-    <ClInclude Include="include\Components\ComponentInfo.h" />
+    <ClInclude Include="include\Components\ComponentSpace.h" />
     <ClInclude Include="include\Components\World\Components.h" />
     <ClInclude Include="include\Components\World\Renderer\MeshRenderer.h" />
     <ClInclude Include="include\Components\World\Renderer\RendererBase.h" />

@@ -144,7 +144,10 @@ namespace RHEngine
 
 		return std::make_unique<Mesh>(
 			std::move(vertexBuffer),
+			static_cast<int>(vertices.size()),
+			static_cast<int>(indices.size() / 3),
 			std::move(indexBuffer),
-			std::move(subMeshes));
+			std::move(subMeshes)
+		);
 	}
 }	// namespace RHEngine
