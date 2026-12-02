@@ -10,6 +10,7 @@
 #include "Components/World/Transform/Transform.h"
 #include "System/WindowManager.h"
 #include "Renderer/Renderer.h"
+#include "Assets/Managers/AssetManager.h"
 
 namespace RHEngine
 {
@@ -22,6 +23,9 @@ namespace RHEngine
 		, m_needUpdateProj{ true }
 		, m_renderTarget{ ERROR_HANDLE<RenderTargetAsset> }
 		, m_backColor{}
+		, m_pAssetManager{ nullptr }
+		, m_aspect{ 1.0f }
+		, m_isDirty{ true }
 	{
 		ADD_PROPERTY(CameraBase, m_materialHandle);
 		ADD_PROPERTY(CameraBase, m_backColor);
@@ -106,5 +110,35 @@ namespace RHEngine
 				points[i], points[i + 4], DEBUG_COLOR
 			);
 		}
+	}
+
+	float CameraBase::GetAspect() const
+	{
+		// 変更されていなければそのまま返す
+		if (!m_isDirty) return m_aspect;
+
+		m_isDirty = false;
+
+		// 描画先指定がない場合ウィンドウのアスペクト比を返す
+		if (m_renderTarget == ERROR_HANDLE<RenderTargetAsset>)
+		{
+			m_aspect = WindowManager::Instance().GetAspect();
+
+			return m_aspect;
+		}
+
+		// 描画先がある場合は描画先のアスペクト比を返す
+
+		// RenderTargetを取得
+		if (m_pAssetManager)
+		{
+			auto renderTarget = m_pAssetManager->Get(m_renderTarget);
+
+			if (!renderTarget) m_aspect = WindowManager::Instance().GetAspect();
+
+			else m_aspect = renderTarget->GetAspect();
+		}
+
+		return m_aspect;
 	}
 }	// namespace RHEngine

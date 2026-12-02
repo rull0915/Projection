@@ -73,11 +73,11 @@ namespace RHEngine
 			pObj->AddComponent<RectTransform>();
 		}
 
-		// UUIDを生成
-		pObj->SetUUID(UUIDRegistry::Instance().GenerateUUID());
-
 		// jsonからロード
 		loader.LoadObject(pPrefab->GetImpl()->GetJson(), pObj, m_pScene);
+
+		// UUIDを生成
+		pObj->SetUUID(UUIDRegistry::Instance().GenerateUUID());
 
 		return pObj;
 	}

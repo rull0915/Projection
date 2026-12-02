@@ -23,26 +23,26 @@ namespace RHEngine
 	 */
 	struct RenderTargetDesc : public PropertyObject
 	{
-		int m_width = 256;		///< スクリーンの幅
+		int width = 256;		///< スクリーンの幅
 
-		int m_height = 256;	///< スクリーンの高さ
+		int height = 256;	///< スクリーンの高さ
 
-		bool m_useDepth = true;			///< 深度バッファを使用するか
+		bool useDepth = true;			///< 深度バッファを使用するか
 
-		DXGI_FORMAT m_colorFormat = DXGI_FORMAT_R8G8B8A8_UNORM;		///< カラーチャンネルのフォーマット
+		DXGI_FORMAT colorFormat = DXGI_FORMAT_R8G8B8A8_UNORM;		///< カラーチャンネルのフォーマット
 
-		DXGI_FORMAT m_depthFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;	///< 深度バッファのフォーマット
+		DXGI_FORMAT depthFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;	///< 深度バッファのフォーマット
 
 		/// @name ライフサイクル
 		/// @{
 		
 		RenderTargetDesc()
 		{
-			ADD_PROPERTY(RenderTargetDesc, m_width);
-			ADD_PROPERTY(RenderTargetDesc, m_height);
-			ADD_PROPERTY(RenderTargetDesc, m_useDepth);
-			ADD_PROPERTY(RenderTargetDesc, m_colorFormat);
-			ADD_PROPERTY(RenderTargetDesc, m_depthFormat);
+			ADD_PROPERTY(RenderTargetDesc, width);
+			ADD_PROPERTY(RenderTargetDesc, height);
+			ADD_PROPERTY(RenderTargetDesc, useDepth);
+			ADD_PROPERTY(RenderTargetDesc, colorFormat);
+			ADD_PROPERTY(RenderTargetDesc, depthFormat);
 		}
 
 		/// @}
@@ -98,6 +98,11 @@ namespace RHEngine
 		ID3D11ShaderResourceView* GetShaderResourceView() const;
 
 		bool IsDrawing() const;
+
+		float GetAspect() const
+		{
+			return static_cast<float>(m_desc.width) / m_desc.height;
+		}
 
 		/// @}	
 	};

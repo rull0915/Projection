@@ -480,5 +480,13 @@ namespace RHEngine
 			auto& sub = command.pMesh->GetSubMeshes()[0];
 			m_pContext->DrawIndexed(sub.indexCount, sub.indexOffset, sub.vertexOffset);
 		}
+
+		// テクスチャのバインドを解除
+		static ID3D11ShaderResourceView* nullSRV = nullptr;
+		m_pContext->PSSetShaderResources(11, 1, &nullSRV);
+
+		// サンプラーのバインドを解除
+		static ID3D11SamplerState* nullSampler = nullptr;
+		m_pContext->PSSetSamplers(11, 1, &nullSampler);
 	}
 }	// namespace RHEngine

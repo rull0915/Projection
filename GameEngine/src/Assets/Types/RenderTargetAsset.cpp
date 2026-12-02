@@ -22,8 +22,8 @@ namespace RHEngine
 	void RenderTargetAsset::OnValidate()
 	{
 		// サイズをクランプする
-		m_desc.m_width = std::clamp(m_desc.m_width, 1, MAX_WIDTH);
-		m_desc.m_height = std::clamp(m_desc.m_height, 1, MAX_HEIGHT);
+		m_desc.width = std::clamp(m_desc.width, 1, MAX_WIDTH);
+		m_desc.height = std::clamp(m_desc.height, 1, MAX_HEIGHT);
 
 		m_isDirty = true;
 	}
@@ -36,11 +36,11 @@ namespace RHEngine
 
 		m_renderTarget->Create(
 			pDevice,
-			m_desc.m_width,
-			m_desc.m_height,
-			m_desc.m_useDepth,
-			m_desc.m_colorFormat,
-			m_desc.m_depthFormat
+			m_desc.width,
+			m_desc.height,
+			m_desc.useDepth,
+			m_desc.colorFormat,
+			m_desc.depthFormat
 		);
 	}
 

@@ -13,6 +13,8 @@
 #include "Components/World/WorldComponentBase.h"
 #include "Components/Interface/IDebugRenderable.h"
 #include "Components/Interface/IWindowSizeDependent.h"
+#include "Components/Interface/IAssetDependent.h"
+
 #include "Physics/Ray.h"
 #include "Assets/Objects/Handle.h"
 #include "Assets/Types/Material/MaterialAsset.h"
@@ -37,7 +39,7 @@ namespace RHEngine
 	/**
 	 * @brief カメラの基底
 	 */
-	class CameraBase : public WorldComponentBase, public IDebugRenderable, public IWindowSizeDependent
+	class CameraBase : public WorldComponentBase, public IDebugRenderable, public IWindowSizeDependent, public IAssetDependent
 	{
 	public:
 		DECLARE_COMPONENT_TYPE(WorldComponentBase);
@@ -66,6 +68,9 @@ namespace RHEngine
 		/** @brief 射影行列の更新が必要かどうか */
 		bool m_needUpdateProj;
 
+		/** @brief アセットマネージャ */
+		AssetManager* m_pAssetManager;
+
 		/** @brief 描画時に使用するマテリアルアセットのハンドル */
 		Handle<MaterialAsset> m_materialHandle;
 
@@ -74,6 +79,12 @@ namespace RHEngine
 
 		/** @brief 背景カラー */
 		DirectX::SimpleMath::Color m_backColor;
+
+		/** @brief アスペクト比 */
+		mutable float m_aspect;
+
+		/** @brief 変更フラグ */
+		mutable bool m_isDirty;
 
 	public:
 
@@ -88,6 +99,15 @@ namespace RHEngine
 		virtual ~CameraBase() = default;
 
 		/// @}
+
+		/**
+		 * @brief アセットマネージャを受け取る
+		 * @param pAssetManager アセットマネージャの参照
+		 */
+		void ReceiveAssetManager(AssetManager& pAssetManager) override
+		{
+			m_pAssetManager = &pAssetManager;
+		}
 
 		/**
 		 * @brief ビュー行列を更新する
@@ -112,6 +132,8 @@ namespace RHEngine
 		void OnValidate() override
 		{
 			m_needUpdateProj = true;
+
+			m_isDirty = true;
 		}
 
 		/**
@@ -167,6 +189,8 @@ namespace RHEngine
 
 		/** @brief 背景色 */
 		DirectX::SimpleMath::Color GetBackColor() const { return m_backColor; }
+
+		float GetAspect() const;
 
 		/// @}
 
