@@ -39,7 +39,8 @@
                             "m_fov": 0.7853981852531433,
                             "m_isActive": true,
                             "m_materialHandle": 0,
-                            "m_nearZ": 0.0010000000474974513
+                            "m_nearZ": 0.0010000000474974513,
+                            "m_renderTarget": 0
                         },
                         "Type": "StandardCamera",
                         "UUID": 5766962533219240220
@@ -49,6 +50,39 @@
                 "UUID": 5841945044368571313,
                 "m_isActive": true,
                 "m_name": "MainCamera",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                0.0,
+                                7.0
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 10651375284141270780
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 10710928390516439349,
+                "m_isActive": true,
+                "m_name": "",
                 "m_tag": ""
             },
             {
@@ -504,7 +538,7 @@
                             "m_intensity": 1.7000000476837158,
                             "m_isActive": true,
                             "m_lightType": "Point",
-                            "radius": 6.0
+                            "m_radius": 1.0
                         },
                         "Type": "LightComponent",
                         "UUID": 11155950298342473367
@@ -545,8 +579,8 @@
                             {
                                 "Data": {
                                     "m_anchor": [
-                                        0.5,
-                                        0.5
+                                        0.949999988079071,
+                                        0.05000000074505806
                                     ],
                                     "m_anchoredPosition": [
                                         0.0,
@@ -554,8 +588,8 @@
                                     ],
                                     "m_isActive": true,
                                     "m_pivot": [
-                                        0.5,
-                                        0.5
+                                        1.0,
+                                        0.0
                                     ],
                                     "m_rotation": 0.0,
                                     "m_scale": [
@@ -563,8 +597,8 @@
                                         1.0
                                     ],
                                     "m_size": [
-                                        100.0,
-                                        100.0
+                                        480.0,
+                                        240.0
                                     ]
                                 },
                                 "Type": "RectTransform",
@@ -579,7 +613,7 @@
                                         1.0
                                     ],
                                     "m_isActive": true,
-                                    "m_materialHandle": 14986829223232533644,
+                                    "m_material": 0,
                                     "m_mulColor": [
                                         1.0,
                                         1.0,
@@ -587,7 +621,8 @@
                                         1.0
                                     ],
                                     "m_raycastTarget": true,
-                                    "m_textureHandle": 16832540059583752122
+                                    "m_renderTarget": 3766322689696814700,
+                                    "m_textureType": "RenderTarget"
                                 },
                                 "Type": "ImageUI",
                                 "UUID": 10639123094190510757
@@ -887,7 +922,7 @@
                             "m_isActive": true,
                             "m_localPosition": [
                                 -1.0747079849243164,
-                                15.347742080688477,
+                                0.04266515374183655,
                                 -1.0288289785385132
                             ],
                             "m_localRotation": [
@@ -904,34 +939,6 @@
                         },
                         "Type": "Transform",
                         "UUID": 11624473714141932337
-                    },
-                    {
-                        "Data": {
-                            "m_isActive": true,
-                            "m_isStatic": false,
-                            "m_linearDamping": 0.0,
-                            "m_mass": 1.0,
-                            "m_useGravity": true
-                        },
-                        "Type": "RigidBody",
-                        "UUID": 14224737832931832062
-                    },
-                    {
-                        "Data": {
-                            "m_isActive": true,
-                            "m_isTrigger": false,
-                            "m_layerNum": 0,
-                            "m_localCenterPos": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ],
-                            "m_needInfo": false,
-                            "m_physicsMaterial": 0,
-                            "m_radius": 1.0
-                        },
-                        "Type": "SphereCollider",
-                        "UUID": 2985053150547780932
                     }
                 ],
                 "IsWorld": true,
@@ -1020,27 +1027,6 @@
                         },
                         "Type": "Transform",
                         "UUID": 9085947540664861225
-                    },
-                    {
-                        "Data": {
-                            "m_isActive": true,
-                            "m_isTrigger": false,
-                            "m_layerNum": 0,
-                            "m_localCenterPos": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ],
-                            "m_localSize": [
-                                20.0,
-                                0.10000000149011612,
-                                20.0
-                            ],
-                            "m_needInfo": false,
-                            "m_physicsMaterial": 0
-                        },
-                        "Type": "BoxCollider",
-                        "UUID": 12476429245580326120
                     }
                 ],
                 "IsWorld": true,
@@ -1083,10 +1069,10 @@
                                 0.0,
                                 1.0
                             ],
-                            "m_intensity": 2.0,
+                            "m_intensity": 1.7000000476837158,
                             "m_isActive": true,
                             "m_lightType": "Point",
-                            "radius": 6.0
+                            "m_radius": 1.0
                         },
                         "Type": "LightComponent",
                         "UUID": 11155950298342473367
@@ -1117,6 +1103,119 @@
                 "UUID": 14851800184510239779,
                 "m_isActive": true,
                 "m_name": "PointLight",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.5083167552947998,
+                                0.27136117219924927,
+                                2.1001832485198975
+                            ],
+                            "m_localRotation": [
+                                -0.3293713927268982,
+                                0.36806875467300415,
+                                0.14130368828773499,
+                                0.857947051525116
+                            ],
+                            "m_localScale": [
+                                4.4200005531311035,
+                                2.2199995517730713,
+                                2.220001697540283
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 17223622683947423189
+                    },
+                    {
+                        "Data": {
+                            "m_color": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ],
+                            "m_fixedAxis": [
+                                0.0,
+                                1.0,
+                                0.0
+                            ],
+                            "m_isActive": true,
+                            "m_maxUvRect": [
+                                1.0,
+                                1.0
+                            ],
+                            "m_minUvRect": [
+                                0.0,
+                                0.0
+                            ],
+                            "m_mode": "World",
+                            "m_renderTarget": 3766322689696814700,
+                            "m_textureType": "RenderTarget"
+                        },
+                        "Type": "SpriteRenderer",
+                        "UUID": 16152078286281211258
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 10538777148672327131,
+                "m_isActive": true,
+                "m_name": "SpriteTest",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                -0.11711752414703369,
+                                10.662700653076172,
+                                1.3724008798599243
+                            ],
+                            "m_localRotation": [
+                                0.7073882222175598,
+                                -8.429368136830817e-08,
+                                -8.429367426288081e-08,
+                                -0.7068251967430115
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                0.9998422265052795,
+                                0.9998422265052795
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 4308319172714891906
+                    },
+                    {
+                        "Data": {
+                            "m_backColor": [
+                                0.5411764979362488,
+                                0.34117648005485535,
+                                0.34117648005485535,
+                                0.0
+                            ],
+                            "m_farZ": 1000.0,
+                            "m_fov": 0.7853981852531433,
+                            "m_isActive": true,
+                            "m_materialHandle": 0,
+                            "m_nearZ": 0.10000000149011612,
+                            "m_renderTarget": 3766322689696814700
+                        },
+                        "Type": "StandardCamera",
+                        "UUID": 14180850724466391819
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 16452119984517337114,
+                "m_isActive": true,
+                "m_name": "SubCamera",
                 "m_tag": ""
             }
         ]

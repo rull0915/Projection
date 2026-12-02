@@ -16,6 +16,7 @@
 #include "Physics/Ray.h"
 #include "Assets/Objects/Handle.h"
 #include "Assets/Types/Material/MaterialAsset.h"
+#include "Assets/Types/RenderTargetAsset.h"
 #include "Scene/SceneInfo.h"
 
 namespace RHEngine
@@ -69,7 +70,7 @@ namespace RHEngine
 		Handle<MaterialAsset> m_materialHandle;
 
 		/** @brief 描画先 nullの場合はメインディスプレイ */
-		RenderTarget* m_pRenderTarget;
+		Handle<RenderTargetAsset> m_renderTarget;
 
 		/** @brief 背景カラー */
 		DirectX::SimpleMath::Color m_backColor;
@@ -162,7 +163,7 @@ namespace RHEngine
 		Handle<MaterialAsset> GetMaterial() const { return m_materialHandle; }
 
 		/** @brief 描画先 */
-		RenderTarget* GetRenderTarget() const { return m_pRenderTarget; }
+		Handle<RenderTargetAsset> GetRenderTarget() const { return m_renderTarget; }
 
 		/** @brief 背景色 */
 		DirectX::SimpleMath::Color GetBackColor() const { return m_backColor; }
@@ -176,7 +177,7 @@ namespace RHEngine
 		void SetMaterial(Handle<MaterialAsset> mat) { m_materialHandle = mat; }
 
 		/** @brief 描画先 */
-		void SetTarget(RenderTarget* pTarget) { m_pRenderTarget = pTarget; }
+		void SetTarget(Handle<RenderTargetAsset> target) { m_renderTarget = target; }
 
 		/** @brief 背景色 */
 		void SetBackColor(DirectX::SimpleMath::Color color) { m_backColor = color; }

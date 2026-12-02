@@ -31,6 +31,9 @@ namespace RHEngine
 		/** @brief ビューポート */
 		D3D11_VIEWPORT m_viewPort;
 
+		/** @brief 現在書き込み先として使用中かどうか */
+		bool m_isDrawing;
+
 		/// @name カラーチャンネル
 		/// @{
 		
@@ -142,5 +145,10 @@ namespace RHEngine
 		 * @brief SRVを取得する
 		 */
 		ID3D11ShaderResourceView* GetShaderResourceView() const { return m_srv.Get(); }
+
+		/**
+		 * @brief 現在書き込み中かどうか
+		 */
+		bool IsDrawing() const { return m_isDrawing; }
 	};
 }	// namespace RHEngine

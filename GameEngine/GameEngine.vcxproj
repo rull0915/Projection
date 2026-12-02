@@ -166,6 +166,7 @@ $(ProjectDir)ThirdParty;
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Assets\Types\Models\DefaultMeshManager.cpp" />
+    <ClCompile Include="src\Assets\Types\RenderTargetAsset.cpp" />
     <ClCompile Include="src\Assets\Types\Texture.cpp">
       <SubType>
       </SubType>
@@ -441,6 +442,7 @@ $(ProjectDir)ThirdParty;
       <SubType>
       </SubType>
     </ClInclude>
+    <ClInclude Include="include\Assets\Types\RenderTargetAsset.h" />
     <ClInclude Include="include\Assets\Types\Vertex\DynamicVertexBuffer.h">
       <SubType>
       </SubType>

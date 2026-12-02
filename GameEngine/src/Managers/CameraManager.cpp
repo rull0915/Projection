@@ -24,7 +24,7 @@ namespace RHEngine
 		for (auto it = cameras.rbegin(); it != cameras.rend(); ++it)
 		{
 			// レンダーターゲットが設定されていなければ
-			if (!(*it)->GetRenderTarget())
+			if ((*it)->GetRenderTarget() == ERROR_HANDLE<RenderTargetAsset>)
 			{
 				// メインカメラとして返す
 				return (*it);

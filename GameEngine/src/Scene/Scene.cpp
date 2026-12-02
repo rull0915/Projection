@@ -26,6 +26,7 @@
 #include "System/Render/GraphicsManager.h"
 #include "System/WindowManager.h"
 #include "Scene/ObjectFactory.h"
+#include "Assets/Managers/AssetManager.h"
 
 namespace RHEngine
 {
@@ -110,14 +111,23 @@ namespace RHEngine
 		// 全カメラを取得
 		for (auto& camera : m_updatePipeline->GetCameraManager()->GetObjects())
 		{
+			auto target = camera->GetRenderTarget();
+
 			// RenderTargetが設定されていれば
-			if (auto target = camera->GetRenderTarget())
+			if (target != ERROR_HANDLE<RenderTargetAsset>)
 			{
+				// アセット本体を取得
+				auto pRenderTargetAsset = m_assetManager.Get(target);
+				if (!pRenderTargetAsset) continue;
+
+				// 設定の反映
+				pRenderTargetAsset->ApplySettings(m_graphicsManager.GetDeviceResources()->GetD3DDevice());
+
 				// RenderContextを作成
 				RenderContext& ctx = m_renderContexts.emplace_back();
 
 				ctx.cameraData = camera->CreateCameraData();
-				ctx.target = target;
+				ctx.target = pRenderTargetAsset->GetRenderTarget();
 				ctx.clearTarget = true;
 				ctx.backColor = camera->GetBackColor();
 			}

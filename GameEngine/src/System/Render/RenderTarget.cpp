@@ -13,6 +13,7 @@ namespace RHEngine
 		: m_width{ 0 }
 		, m_height{ 0 }
 		, m_viewPort{}
+		, m_isDrawing{ false }
 		, m_texture{}
 		, m_srv{}
 		, m_rtv{}
@@ -144,6 +145,8 @@ namespace RHEngine
 		context->RSSetViewports(
 			1,
 			&m_viewPort);
+
+		m_isDrawing = true;
 	}
 
 	void RenderTarget::End(ID3D11DeviceContext* context)
@@ -164,6 +167,8 @@ namespace RHEngine
 		// 保存していたCOM参照を解放
 		m_prevRTV.Reset();
 		m_prevDSV.Reset();
+
+		m_isDrawing = false;
 	}
 
 	void RenderTarget::Clear(ID3D11DeviceContext* context, const DirectX::SimpleMath::Color& color)

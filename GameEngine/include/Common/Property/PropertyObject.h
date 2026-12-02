@@ -25,6 +25,7 @@
 #include "AssetPropertyRegistry.h"
 
 #define ADD_PROPERTY(Class, Property) (AddProperty(#Property, &Class::Property))
+#define CREATE_PROPERTY(Property) (CreateProperty(#Property, &Property))
 #define ADD_HEADER(Name) (AddDecoration(Name, RHEngine::PropertyType::Header))
 
 namespace RHEngine
@@ -96,6 +97,28 @@ namespace RHEngine
 
 			// 配列に追加
 			m_properties.push_back(prop);
+		}
+
+		/**
+		 * @brief メンバ変数からプロパティを作成する
+		 * @tparam T メンバの型
+		 * @param p 本体へのポインタ
+		 * @return 作成したプロパティ
+		 */
+		template<typename T>
+		Property CreateProperty(const std::string& name, T* p)
+		{
+			// 型の登録
+			RegisterType<T>();
+
+			Property property{};
+
+			property.name = name;
+			property.type = GetPropertyType<T>();
+			property.typeIndex = PropertyTypeIndex::GetTypeIndex<T>();
+			property.value = static_cast<void*>(p);
+
+			return property;
 		}
 
 		/**

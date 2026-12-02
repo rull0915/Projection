@@ -35,50 +35,30 @@ namespace RHEngine
 		// デフォルトのプロパティを取得
 		properties = PropertyObject::GetProperties();
 
-		// 1つのfloat変数を追加するラムダ式
-		auto addOnceFloat = [&properties](const std::string& name, void* pValue)
-			{
-				properties.push_back(
-					Property(
-						name, PropertyType::Float, pValue
-					)
-				);
-			};
-
-		// 1つのRange変数を追加するラムダ式
-		auto addOnceRange = [&properties](const std::string& name, void* pValue)
-			{
-				properties.push_back(
-					Property(
-						name, PropertyType::Range, pValue
-					)
-				);
-			};
-
 		// ライトタイプで分岐
 		switch (m_lightType)
 		{
 		case RHEngine::LightType::Spot:
 
-			addOnceFloat("length", &m_length);
-			addOnceRange("innerAngle", &m_innerAngle);
-			addOnceRange("outerAngle", &m_outerAngle);
+			properties.push_back(CREATE_PROPERTY(m_length));
+			properties.push_back(CREATE_PROPERTY(m_innerAngle));
+			properties.push_back(CREATE_PROPERTY(m_outerAngle));
 
 			break;
 		case RHEngine::LightType::Point:
 
 			// 半径を追加
-			addOnceFloat("radius", &m_radius);
+			properties.push_back(CREATE_PROPERTY(m_radius));
 
 			break;
 
 			// 平行光源は追加変数なし
 		case RHEngine::LightType::None:
 
-			addOnceFloat("length", &m_length);
-			addOnceRange("innerAngle", &m_innerAngle);
-			addOnceRange("outerAngle", &m_outerAngle);
-			addOnceFloat("radius", &m_radius);
+			properties.push_back(CREATE_PROPERTY(m_length));
+			properties.push_back(CREATE_PROPERTY(m_innerAngle));
+			properties.push_back(CREATE_PROPERTY(m_outerAngle));
+			properties.push_back(CREATE_PROPERTY(m_radius));
 
 			break;
 		default:

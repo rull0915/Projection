@@ -796,6 +796,7 @@
     <ClCompile Include="src\Common\LogSystem\LogFatal.cpp" />
     <ClCompile Include="src\Common\LogSystem\FileLogSink.cpp" />
     <ClCompile Include="src\Common\LogSystem\DxLog.cpp" />
+    <ClCompile Include="src\Assets\Types\RenderTargetAsset.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Application.h">
@@ -1497,6 +1498,7 @@
     <ClInclude Include="include\Common\LogSystem\DebugLogSink.h" />
     <ClInclude Include="include\Common\LogSystem\FileLogSink.h" />
     <ClInclude Include="include\Common\LogSystem\DxLog.h" />
+    <ClInclude Include="include\Assets\Types\RenderTargetAsset.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
