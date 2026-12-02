@@ -17,6 +17,9 @@
 #include "Components/RandomGenerator.h"
 #include "Components/JumpComponent.h"
 #include "Components/RangeTester.h"
+#include "Components/Player.h"
+#include "Components/TPSCamera.h"
+#include "Components/Mirror.h"
 
 #include "GameObject/GameObject.h"
 #include "Editor/Loader/ComponentFactory.h"
@@ -29,6 +32,9 @@ void Game::OnInitialize()
 	REGIST_TO_FACTORY(RandomGenerator);
 	REGIST_TO_FACTORY(JumpComponent);
 	REGIST_TO_FACTORY(RangeTester);
+	REGIST_TO_FACTORY(TPSCamera);
+	REGIST_TO_FACTORY(Player);
+	REGIST_TO_FACTORY(Mirror);
 
 	// ====== シーンの登録 ====== //
 	RHEngine::SceneManager::Instance().RegisterScene("Title", L"Resources/Scenes/Title.scene");
