@@ -59,5 +59,6 @@
     <FxCompile Include="Shaders\ShadowMap.vs.hlsl" />
     <FxCompile Include="Shaders\PrimitiveShader.vs.hlsl" />
     <FxCompile Include="Shaders\PrimitiveShader.ps.hlsl" />
+    <FxCompile Include="Shaders\Mirror.ps.hlsl" />
   </ItemGroup>
 </Project>

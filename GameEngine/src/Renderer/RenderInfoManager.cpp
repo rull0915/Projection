@@ -8,6 +8,7 @@
 #include "Renderer/RenderInfoManager.h"
 
 #include "Renderer/CBufferSlot.h"
+#include "System/WindowManager.h"
 
 namespace RHEngine
 {
@@ -82,6 +83,11 @@ namespace RHEngine
 		// 時間情報の設定
 		m_perFrame.time.time = data.timeData.time;
 		m_perFrame.time.elapsedTime = data.timeData.elapsedTime;
+
+		// ウィンドウ情報の設定
+		auto& windowManager = WindowManager::Instance();
+		m_perFrame.window.aspect = windowManager.GetAspect();
+		m_perFrame.window.size = windowManager.GetSize();
 
 		// 影情報の設定
 		m_perFrame.shadow.lightVP =

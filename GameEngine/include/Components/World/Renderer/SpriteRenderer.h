@@ -13,6 +13,7 @@
 #include "Assets/Objects/Handle.h"
 #include "Assets/Types/Texture.h"
 #include "Assets/Types/RenderTargetAsset.h"
+#include "Assets/Types/Material/MaterialAsset.h"
 #include "Assets/Types/Model/Mesh.h"
 #include "Components/Interface/IAssetDependent.h"
 
@@ -57,6 +58,9 @@ namespace RHEngine
 
 		/** @brief 使うテクスチャの種類 */
 		TextureType m_textureType;
+		
+		/** @brief 使うマテリアルハンドル */
+		Handle<MaterialAsset> m_material;
 
 		/** @brief 使うテクスチャハンドル */
 		Handle<Texture> m_texture;

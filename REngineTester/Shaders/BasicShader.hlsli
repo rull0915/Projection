@@ -38,10 +38,18 @@ struct TimeInfo
     float2 padding;
 };
 
+struct WindowInfo
+{
+    float aspect;
+    float2 size;
+    float padding;
+};
+
 cbuffer PerFrame : register(b0)
 {
     LightInfo light;
     TimeInfo time;
+    WindowInfo window;
     ShadowInfo shadowInfo;
 }
 

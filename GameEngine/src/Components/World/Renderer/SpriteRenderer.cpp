@@ -16,6 +16,7 @@ namespace RHEngine
 	SpriteRenderer::SpriteRenderer(IComponentOwner* pOwner)
 		: RendererBase(pOwner)
 		, m_textureType{ TextureType::None }
+		, m_material{}
 		, m_texture{}
 		, m_renderTarget{}
 		, m_color{ 1.0f, 1.0f, 1.0f, 1.0f }
@@ -29,6 +30,7 @@ namespace RHEngine
 		// Quadメッシュを取得
 		m_pMesh = DefaultMeshManager::Instance().GetMesh(DefaultMeshType::Quad);
 
+		ADD_PROPERTY(SpriteRenderer, m_material);
 		ADD_PROPERTY(SpriteRenderer, m_textureType);
 		ADD_PROPERTY(SpriteRenderer, m_color);
 		ADD_PROPERTY(SpriteRenderer, m_minUvRect);
@@ -157,9 +159,15 @@ namespace RHEngine
 			break;
 		}
 
+		// マテリアルを変更
+		renderer.SetMaterial(m_material);
+
 		// 描画コマンドを発行
 		renderer.Draw().Sprite().DrawInWorld(
 			pSrv, m_pMesh, world, { m_minUvRect.x, m_minUvRect.y, m_maxUvRect.x, m_maxUvRect.y }, m_color
 		);
+
+		// マテリアルをリセット
+		renderer.SetMaterial(ERROR_HANDLE<MaterialAsset>);
 	};
 }	// namespace RHEngine

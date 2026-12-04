@@ -247,8 +247,18 @@ namespace RHEngine
 		/** @brief ワールド座標系での位置 */
 		void SetWorldPosition(const DirectX::SimpleMath::Vector3& pos);
 
+		/** @brief ワールド座標系での回転 */
+		void SetWorldRotation(const DirectX::SimpleMath::Quaternion& rot);
+
 		/** @brief ワールド行列 */
 		void SetWorldMatrix(const DirectX::SimpleMath::Matrix& mat);
+
+		/**
+		 * @brief 特定の点を向くように回転する
+		 * @param target 目標点
+		 * @param up 上ベクトル
+		 */
+		void LookAt(const DirectX::SimpleMath::Vector3& target, const DirectX::SimpleMath::Vector3& up = { 0, 1, 0 });
 
 		/// @}
 

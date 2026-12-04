@@ -446,10 +446,10 @@ namespace RHEngine
 				// デフォルトマテリアル用の情報をバインドする
 				material->SetParam(ShaderType::Vertex, "uv", command.uv);
 				material->SetParam(ShaderType::Pixel, "color", command.color);
-
-				m_pContext->PSSetShaderResources(11, 1, &command.pTexture);
-				m_pContext->PSSetSamplers(11, 1, m_graphicsManager.GetSamplerList().GetSampler(SamplerType::LinearWrap).GetAddressOf());
 			}
+
+			m_pContext->PSSetShaderResources(11, 1, &command.pTexture);
+			m_pContext->PSSetSamplers(11, 1, m_graphicsManager.GetSamplerList().GetSampler(SamplerType::LinearWrap).GetAddressOf());
 
 			material->UpdateConstantBuffers(m_pDevice, m_pContext);
 			if (!material->Apply(m_pContext, m_graphicsManager.GetSamplerList())) continue;

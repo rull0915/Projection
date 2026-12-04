@@ -52,27 +52,26 @@ void Mirror::Update(const RHEngine::GameTimer& gameTimer)
 	// 鏡の反射位置を計算
 	DirectX::SimpleMath::Vector3 mirrorCameraPos = mainCameraPos - 2.0f * mainCameraDistance * mirrorNormal;
 
-	// 鏡の向きの計算
-	DirectX::SimpleMath::Vector3 mirrorCameraForward = mirrorPos - mirrorCameraPos;
+	// 反射カメラの各軸ベクトルを求める
+	DirectX::SimpleMath::Vector3 reflectedForward =
+		mainCameraForward -
+		2.0f * mainCameraForward.Dot(mirrorNormal) * mirrorNormal;
 
+	DirectX::SimpleMath::Vector3 reflectedUp =
+		mainCameraUp -
+		2.0f * mainCameraUp.Dot(mirrorNormal) * mirrorNormal;
+
+	DirectX::SimpleMath::Vector3 reflectedRight = reflectedForward.Cross(reflectedUp);
+
+	// 回転行列を作成
 	DirectX::SimpleMath::Matrix rotationMatrix;
-	//rotationMatrix.Right(mirrorCameraRight);
-	//rotationMatrix.Up(mirrorCameraUp);
-	rotationMatrix.Forward(mirrorCameraForward);
+	rotationMatrix.Right(reflectedRight);
+	rotationMatrix.Up(reflectedUp);
+	rotationMatrix.Forward(reflectedForward);
 
 	DirectX::SimpleMath::Quaternion rotation = DirectX::SimpleMath::Quaternion::CreateFromRotationMatrix(rotationMatrix);
 
 	// 鏡のカメラに設定
 	m_mirrorCameraTransform->SetWorldPosition(mirrorCameraPos);
-	m_mirrorCameraTransform->SetLocalRotation(rotation);
-
-	//--------------------- カメラの設定の計算 ----------------------//
-
-	// 焦点距離と表示したい鏡面サイズから画角(FOV)を計算する
-	float distance = (mirrorCameraPos - mirrorPos).Length();
-	float size = m_pOwnTransform->GetWorldScale().x;
-
-	float mirrorFieldOfView = 2 * std::atan(size / (2 * distance));
-
-	m_mirrorCamera->SetFov(mirrorFieldOfView);
+	m_mirrorCameraTransform->SetWorldRotation(rotation);
 }
