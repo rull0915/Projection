@@ -85,7 +85,13 @@ namespace RHEngine
 	void ShadowRenderer::ExecuteCommands(const SceneCameraData& data)
 	{
 		// 使用不可ならスキップ
-		if (!m_usable) return;
+		if (!m_usable)
+		{
+			// 描画コマンドのクリア
+			m_drawMeshCommands.clear();
+
+			return;
+		}
 
 		// シャドウマップを使用していない場合スキップ
 		if (!m_currentShadowMap)

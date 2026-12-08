@@ -32,7 +32,7 @@ void Mirror::Update(const RHEngine::GameTimer& gameTimer)
 	// 警告回避
 	gameTimer;
 
-	//--------------- カメラのTransformの計算 --------------------//
+	//--------------- カメラのTransformの計算 ---------------//
 
 	// 各カメラのトランスフォームが設定されていなければ何もしない
 	if (!m_mainCameraTransform || !m_mirrorCameraTransform || !m_pOwnTransform) return;

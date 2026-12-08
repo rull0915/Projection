@@ -138,7 +138,7 @@ namespace RHEngine
 		 * @return 取得したコンポーネントリスト
 		 */
 		template<typename T>
-		const std::vector<ComponentBase*>& GetComponents() { m_pOwner->GetComponents<T>(); }
+		const std::vector<ComponentBase*>& GetComponents() { return m_pOwner->GetComponents<T>(); }
 
 		/// @name タイプシステム
 		/// @{
