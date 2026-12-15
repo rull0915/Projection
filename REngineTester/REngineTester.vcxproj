@@ -194,6 +194,8 @@
     <Manifest Include="settings.manifest" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameLib\EasingConfig.h" />
+    <ClInclude Include="GameLib\EasingTestComponent.h" />
     <ClInclude Include="GameLib\GameMath.h" />
     <ClInclude Include="Game\Components\JumpComponent.h" />
     <ClInclude Include="Game\Components\Mirror.h" />
@@ -205,6 +207,7 @@
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="GameLib\EasingTestComponent.cpp" />
     <ClCompile Include="GameLib\GameMath.cpp" />
     <ClCompile Include="Game\Components\JumpComponent.cpp" />
     <ClCompile Include="Game\Components\Mirror.cpp" />

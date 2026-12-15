@@ -40,6 +40,7 @@
                             "m_isActive": true,
                             "m_materialHandle": 0,
                             "m_nearZ": 0.0010000000474974513,
+                            "m_projectionType": "Perspective",
                             "m_renderTarget": 0
                         },
                         "Type": "StandardCamera",
@@ -1145,6 +1146,7 @@
                                 0.0
                             ],
                             "m_isActive": true,
+                            "m_material": 0,
                             "m_maxUvRect": [
                                 1.0,
                                 1.0
@@ -1206,6 +1208,7 @@
                             "m_isActive": true,
                             "m_materialHandle": 0,
                             "m_nearZ": 0.10000000149011612,
+                            "m_projectionType": "Perspective",
                             "m_renderTarget": 3766322689696814700
                         },
                         "Type": "StandardCamera",

@@ -32,6 +32,8 @@
     <ClInclude Include="Game\Components\Player.h" />
     <ClInclude Include="Game\Components\Mirror.h" />
     <ClInclude Include="GameLib\GameMath.h" />
+    <ClInclude Include="GameLib\EasingTestComponent.h" />
+    <ClInclude Include="GameLib\EasingConfig.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
@@ -43,6 +45,7 @@
     <ClCompile Include="Game\Components\Player.cpp" />
     <ClCompile Include="Game\Components\Mirror.cpp" />
     <ClCompile Include="GameLib\GameMath.cpp" />
+    <ClCompile Include="GameLib\EasingTestComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
