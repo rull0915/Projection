@@ -1,0 +1,823 @@
+{
+    "World": {
+        "GameObjects": [
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                7.269763946533203,
+                                25.98079490661621
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 17276107453062659895
+                    },
+                    {
+                        "Data": {
+                            "m_distance": 10.0,
+                            "m_isActive": true,
+                            "m_pTargetTransform": 1208627370548783502,
+                            "m_sensitivity": 0.5
+                        },
+                        "Type": "TPSCamera",
+                        "UUID": 5492665405431176949
+                    },
+                    {
+                        "Data": {
+                            "m_backColor": [
+                                0.006499565206468105,
+                                0.5611493587493896,
+                                0.8416988253593445,
+                                1.0
+                            ],
+                            "m_farZ": 100.0,
+                            "m_fov": 0.7853981852531433,
+                            "m_isActive": true,
+                            "m_materialHandle": 0,
+                            "m_nearZ": 0.10000000149011612,
+                            "m_projectionType": "Perspective",
+                            "m_renderTarget": 0
+                        },
+                        "Type": "StandardCamera",
+                        "UUID": 1165345670267943899
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 13413510440553546433,
+                "m_isActive": true,
+                "m_name": "MainCamera",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                -0.31887680292129517,
+                                0.0,
+                                -0.0,
+                                0.9477961659431458
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                0.9999998211860657,
+                                0.9999998211860657
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 5499653837315786868
+                    },
+                    {
+                        "Data": {
+                            "m_color": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ],
+                            "m_intensity": 1.0,
+                            "m_isActive": true,
+                            "m_lightType": "Directional"
+                        },
+                        "Type": "LightComponent",
+                        "UUID": 6652242151145787393
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 10746856416163027228,
+                "m_isActive": true,
+                "m_name": "DirectionalLight",
+                "m_tag": ""
+            },
+            {
+                "Children": [
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_localPosition": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_localRotation": [
+                                        -0.0,
+                                        0.0,
+                                        -0.0,
+                                        1.0
+                                    ],
+                                    "m_localScale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "Type": "Transform",
+                                "UUID": 12569447091510650438
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_mesh": 3960837701782852154
+                                },
+                                "Type": "MeshFilter",
+                                "UUID": 7194934317523833399
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_materials": {
+                                        "array": [
+                                            6521443723091485434
+                                        ],
+                                        "size": 1
+                                    }
+                                },
+                                "Type": "MeshRenderer",
+                                "UUID": 1972800793836191408
+                            }
+                        ],
+                        "IsWorld": true,
+                        "UUID": 7089770681690823908,
+                        "m_isActive": true,
+                        "m_name": "Cube",
+                        "m_tag": ""
+                    }
+                ],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                0.5,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 1208627370548783502
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localSize": [
+                                2.0,
+                                2.0,
+                                2.0
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0
+                        },
+                        "Type": "BoxCollider",
+                        "UUID": 5754166850936575744
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isStatic": false,
+                            "m_linearDamping": 0.0,
+                            "m_mass": 1.0,
+                            "m_useGravity": true
+                        },
+                        "Type": "RigidBody",
+                        "UUID": 9650304940981167300
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true
+                        },
+                        "Type": "Player",
+                        "UUID": 3289614130229076466
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": true,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                -1.0499999523162842,
+                                0.0
+                            ],
+                            "m_localSize": [
+                                2.0,
+                                0.10000000149011612,
+                                2.0
+                            ],
+                            "m_needInfo": true,
+                            "m_physicsMaterial": 0
+                        },
+                        "Type": "BoxCollider",
+                        "UUID": 16787342037513046559
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 9701972763160994851,
+                "m_isActive": true,
+                "m_name": "Player",
+                "m_tag": ""
+            },
+            {
+                "Children": [
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_localPosition": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_localRotation": [
+                                        -0.0,
+                                        0.0,
+                                        -0.0,
+                                        1.0
+                                    ],
+                                    "m_localScale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "Type": "Transform",
+                                "UUID": 12569447091510650438
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_mesh": 3960837701782852154
+                                },
+                                "Type": "MeshFilter",
+                                "UUID": 7194934317523833399
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_materials": {
+                                        "array": [
+                                            13167894609641853879
+                                        ],
+                                        "size": 1
+                                    }
+                                },
+                                "Type": "MeshRenderer",
+                                "UUID": 1972800793836191408
+                            }
+                        ],
+                        "IsWorld": true,
+                        "UUID": 7089770681690823908,
+                        "m_isActive": true,
+                        "m_name": "Cube",
+                        "m_tag": ""
+                    }
+                ],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                -0.5,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                10.0,
+                                0.5,
+                                10.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 1208627370548783502
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localSize": [
+                                2.0,
+                                2.0,
+                                2.0
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0
+                        },
+                        "Type": "BoxCollider",
+                        "UUID": 3745013363199559360
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 16791258552554894303,
+                "m_isActive": true,
+                "m_name": "Floor",
+                "m_tag": "Floor"
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                5.054281711578369,
+                                1.9545745849609375,
+                                -3.751955270767212
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                3.848705768585205,
+                                3.8487062454223633,
+                                3.8487062454223633
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 2732605306800943127
+                    },
+                    {
+                        "Data": {
+                            "m_color": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ],
+                            "m_fixedAxis": [
+                                0.0,
+                                1.0,
+                                0.0
+                            ],
+                            "m_isActive": true,
+                            "m_material": 1798508605488339422,
+                            "m_maxUvRect": [
+                                1.0,
+                                1.0
+                            ],
+                            "m_minUvRect": [
+                                0.0,
+                                0.0
+                            ],
+                            "m_mode": "World",
+                            "m_renderTarget": 6547304573734631934,
+                            "m_textureType": "RenderTarget"
+                        },
+                        "Type": "SpriteRenderer",
+                        "UUID": 11006444881272861627
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_mainCameraTransform": 17276107453062659895,
+                            "m_mirrorCamera": 6546688240442927983
+                        },
+                        "Type": "Mirror",
+                        "UUID": 16518657459594118779
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localSize": [
+                                1.0,
+                                1.0,
+                                0.05000000074505806
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0
+                        },
+                        "Type": "BoxCollider",
+                        "UUID": 829782205721061620
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 12887118586901593924,
+                "m_isActive": true,
+                "m_name": "Mirror",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                1.6201485395431519,
+                                0.9740924835205078,
+                                5.561354160308838
+                            ],
+                            "m_localRotation": [
+                                -0.053483907133340836,
+                                0.0,
+                                -0.0,
+                                0.9985687732696533
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 13698398757007345931
+                    },
+                    {
+                        "Data": {
+                            "m_backColor": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "m_farZ": 1000.0,
+                            "m_fov": 0.7853981852531433,
+                            "m_isActive": true,
+                            "m_materialHandle": 0,
+                            "m_nearZ": 0.10000000149011612,
+                            "m_projectionType": "Perspective",
+                            "m_renderTarget": 6547304573734631934
+                        },
+                        "Type": "StandardCamera",
+                        "UUID": 6546688240442927983
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 12072640331954795473,
+                "m_isActive": true,
+                "m_name": "MirrorCamera",
+                "m_tag": ""
+            },
+            {
+                "Children": [
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_localPosition": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_localRotation": [
+                                        -0.0,
+                                        0.0,
+                                        -0.0,
+                                        1.0
+                                    ],
+                                    "m_localScale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "Type": "Transform",
+                                "UUID": 514311142894404940
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_mesh": 17035978388635070642
+                                },
+                                "Type": "MeshFilter",
+                                "UUID": 15730522388020207392
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_materials": {
+                                        "array": [
+                                            10859184148142634555,
+                                            15018969775685416058,
+                                            17307896081958932506,
+                                            14354792931669617005
+                                        ],
+                                        "size": 4
+                                    }
+                                },
+                                "Type": "MeshRenderer",
+                                "UUID": 6993848196941386776
+                            }
+                        ],
+                        "IsWorld": true,
+                        "UUID": 6618174082060249640,
+                        "m_isActive": true,
+                        "m_name": "Sword_Cube.027",
+                        "m_tag": ""
+                    },
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_localPosition": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_localRotation": [
+                                        -0.0,
+                                        0.0,
+                                        -0.0,
+                                        1.0
+                                    ],
+                                    "m_localScale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "Type": "Transform",
+                                "UUID": 29374920341679606
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_mesh": 6634224034155273398
+                                },
+                                "Type": "MeshFilter",
+                                "UUID": 9366293785431223457
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_materials": {
+                                        "array": [
+                                            13645614873368855505,
+                                            10859184148142634555,
+                                            9647602995885068637
+                                        ],
+                                        "size": 3
+                                    }
+                                },
+                                "Type": "MeshRenderer",
+                                "UUID": 3596446085940114662
+                            }
+                        ],
+                        "IsWorld": true,
+                        "UUID": 13595182823620127779,
+                        "m_isActive": true,
+                        "m_name": "Cube.007_Cube.025",
+                        "m_tag": ""
+                    },
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_localPosition": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_localRotation": [
+                                        -0.0,
+                                        0.0,
+                                        -0.0,
+                                        1.0
+                                    ],
+                                    "m_localScale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "Type": "Transform",
+                                "UUID": 16559541331358707591
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_mesh": 1570799950229612554
+                                },
+                                "Type": "MeshFilter",
+                                "UUID": 6128088145416913922
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_materials": {
+                                        "array": [
+                                            17573762682360409291
+                                        ],
+                                        "size": 1
+                                    }
+                                },
+                                "Type": "MeshRenderer",
+                                "UUID": 16383822384519573477
+                            }
+                        ],
+                        "IsWorld": true,
+                        "UUID": 18247208875719554932,
+                        "m_isActive": true,
+                        "m_name": "Cube.000",
+                        "m_tag": ""
+                    },
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_localPosition": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_localRotation": [
+                                        -0.0,
+                                        0.0,
+                                        -0.0,
+                                        1.0
+                                    ],
+                                    "m_localScale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "Type": "Transform",
+                                "UUID": 5945050476761346653
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_mesh": 16353186056550435266
+                                },
+                                "Type": "MeshFilter",
+                                "UUID": 16062204440967897858
+                            },
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_materials": {
+                                        "array": [
+                                            14354792931669617005,
+                                            10859184148142634555
+                                        ],
+                                        "size": 2
+                                    }
+                                },
+                                "Type": "MeshRenderer",
+                                "UUID": 3184683729869131602
+                            }
+                        ],
+                        "IsWorld": true,
+                        "UUID": 14980117922805284501,
+                        "m_isActive": true,
+                        "m_name": "Cube.009_Cube.014",
+                        "m_tag": ""
+                    }
+                ],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                5.862730979919434,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                0.0,
+                                0.9373239278793335,
+                                0.0,
+                                -0.34845924377441406
+                            ],
+                            "m_localScale": [
+                                2.5100021362304688,
+                                2.509999990463257,
+                                2.5100021362304688
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 3725103407872825157
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 6892923046637258690,
+                "m_isActive": true,
+                "m_name": "Character",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                5.708236217498779,
+                                2.3658313751220703,
+                                -2.0954294204711914
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 1627364880407914070
+                    },
+                    {
+                        "Data": {
+                            "m_color": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ],
+                            "m_intensity": 5.099999904632568,
+                            "m_isActive": true,
+                            "m_lightType": "Point",
+                            "m_radius": 3.799999952316284
+                        },
+                        "Type": "LightComponent",
+                        "UUID": 1019382745465764821
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 5812314518102111946,
+                "m_isActive": true,
+                "m_name": "PointLight",
+                "m_tag": ""
+            }
+        ]
+    }
+}

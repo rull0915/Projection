@@ -40,6 +40,7 @@
                             "m_isActive": true,
                             "m_materialHandle": 0,
                             "m_nearZ": 0.10000000149011612,
+                            "m_projectionType": "Perspective",
                             "m_renderTarget": 0
                         },
                         "Type": "StandardCamera",

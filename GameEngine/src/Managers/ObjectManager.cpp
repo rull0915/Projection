@@ -49,8 +49,6 @@ namespace RHEngine
 			// アクティブチェック
 			if (!pObject->IsActive()) continue;
 
-			// Start処理
-
 			// 更新処理
 			if (playing)
 			{

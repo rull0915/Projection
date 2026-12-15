@@ -8,7 +8,6 @@
 #include "Components/World/Camera/Derived/StandardCamera.h"
 
 #include "Components/World/Transform/Transform.h"
-#include "System/WindowManager.h"
 
 namespace RHEngine
 {
@@ -63,7 +62,7 @@ namespace RHEngine
 	void StandardCamera::UpdateProj()
 	{
 		// アスペクト比を取得
-		float aspect = WindowManager::Instance().GetAspect();
+		float aspect = GetAspect();
 
 		switch (m_projectionType)
 		{

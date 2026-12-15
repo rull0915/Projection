@@ -20,6 +20,7 @@
 #include "Input/PadInput.h"
 #include "Assets/Types/Model/DefaultMeshManager.h"
 #include "Common/LogSystem/Logger.h"
+#include "System/Render/GraphicsManager.h"
 
 namespace RHEngine
 {

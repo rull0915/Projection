@@ -194,16 +194,27 @@
     <Manifest Include="settings.manifest" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameLib\EasingConfig.h" />
+    <ClInclude Include="GameLib\EasingTestComponent.h" />
+    <ClInclude Include="GameLib\GameMath.h" />
     <ClInclude Include="Game\Components\JumpComponent.h" />
+    <ClInclude Include="Game\Components\Mirror.h" />
+    <ClInclude Include="Game\Components\Player.h" />
     <ClInclude Include="Game\Components\RandomGenerator.h" />
     <ClInclude Include="Game\Components\RangeTester.h" />
+    <ClInclude Include="Game\Components\TPSCamera.h" />
     <ClInclude Include="Game\Game.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="GameLib\EasingTestComponent.cpp" />
+    <ClCompile Include="GameLib\GameMath.cpp" />
     <ClCompile Include="Game\Components\JumpComponent.cpp" />
+    <ClCompile Include="Game\Components\Mirror.cpp" />
+    <ClCompile Include="Game\Components\Player.cpp" />
     <ClCompile Include="Game\Components\RandomGenerator.cpp" />
     <ClCompile Include="Game\Components\RangeTester.cpp" />
+    <ClCompile Include="Game\Components\TPSCamera.cpp" />
     <ClCompile Include="Game\Game.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -239,6 +250,15 @@
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="Shaders\Mirror.ps.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Resources/Materials/Shaders/%(Filename).cso</ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Shaders\PrimitiveShader.ps.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>

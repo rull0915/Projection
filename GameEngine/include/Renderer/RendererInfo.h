@@ -49,6 +49,13 @@ namespace RHEngine
 		DirectX::SimpleMath::Vector2 padding;
 	};
 
+	struct alignas(16) WindowInfo
+	{
+		float aspect;	///< ウィンドウのアスペクト比
+		DirectX::SimpleMath::Vector2 size;	///< ウィンドウサイズ
+		float padding;
+	};
+
 	/**
 	 * @brief 影情報
 	 */
@@ -66,6 +73,7 @@ namespace RHEngine
 	{
 		LightInfo light;	///< ライト情報
 		TimeInfo time;		///< 時間情報
+		WindowInfo window;	///< ウィンドウ情報
 		ShadowInfo shadow;	///< 影情報
 	};
 

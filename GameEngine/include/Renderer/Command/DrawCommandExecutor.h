@@ -17,10 +17,6 @@
 #include "Assets/Types/Material/MaterialAsset.h"
 #include "Assets/Objects/Handle.h"
 #include "Assets/Types/Vertex/DynamicVertexBuffer.h"
-#include "System/Render/GraphicsManager.h"
-#include "System/Render/BlendStateList.h"
-#include "System/Render/DepthStencilStateList.h"
-#include "System/Render/RasterizerStateList.h"
 
 namespace RHEngine
 {

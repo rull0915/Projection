@@ -28,6 +28,12 @@
     <ClInclude Include="Game\Components\RandomGenerator.h" />
     <ClInclude Include="Game\Components\JumpComponent.h" />
     <ClInclude Include="Game\Components\RangeTester.h" />
+    <ClInclude Include="Game\Components\TPSCamera.h" />
+    <ClInclude Include="Game\Components\Player.h" />
+    <ClInclude Include="Game\Components\Mirror.h" />
+    <ClInclude Include="GameLib\GameMath.h" />
+    <ClInclude Include="GameLib\EasingTestComponent.h" />
+    <ClInclude Include="GameLib\EasingConfig.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
@@ -35,6 +41,11 @@
     <ClCompile Include="Game\Components\RandomGenerator.cpp" />
     <ClCompile Include="Game\Components\JumpComponent.cpp" />
     <ClCompile Include="Game\Components\RangeTester.cpp" />
+    <ClCompile Include="Game\Components\TPSCamera.cpp" />
+    <ClCompile Include="Game\Components\Player.cpp" />
+    <ClCompile Include="Game\Components\Mirror.cpp" />
+    <ClCompile Include="GameLib\GameMath.cpp" />
+    <ClCompile Include="GameLib\EasingTestComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -51,5 +62,6 @@
     <FxCompile Include="Shaders\ShadowMap.vs.hlsl" />
     <FxCompile Include="Shaders\PrimitiveShader.vs.hlsl" />
     <FxCompile Include="Shaders\PrimitiveShader.ps.hlsl" />
+    <FxCompile Include="Shaders\Mirror.ps.hlsl" />
   </ItemGroup>
 </Project>

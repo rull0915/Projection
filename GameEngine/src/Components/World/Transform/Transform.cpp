@@ -159,6 +159,25 @@ namespace RHEngine
 		SetDirty();
 	}
 
+	void Transform::SetWorldRotation(const DirectX::SimpleMath::Quaternion& rot)
+	{
+		if (m_pParent == nullptr) {
+			// 親がいなければワールド＝ローカル
+			m_localRotation = rot;
+		}
+		else {
+			// 親のワールド回転を取得
+			DirectX::SimpleMath::Quaternion parentWorldRotation = m_pParent->GetWorldRotation();
+			DirectX::SimpleMath::Quaternion invParentRotation;
+
+			parentWorldRotation.Inverse(invParentRotation);
+
+			m_localRotation = rot * invParentRotation;
+		}
+		// 行列の再計算フラグを立てる
+		SetDirty();
+	}
+
 	void Transform::SetWorldMatrix(const DirectX::SimpleMath::Matrix& mat)
 	{
 		// 親がいる場合
@@ -191,6 +210,32 @@ namespace RHEngine
 		}
 
 		SetDirty();
+	}
+
+	void Transform::LookAt(const DirectX::SimpleMath::Vector3& target, const DirectX::SimpleMath::Vector3& up)
+	{
+		DirectX::SimpleMath::Vector3 currentPos = GetWorldPosition();
+
+		// 前方向を算出
+		DirectX::SimpleMath::Vector3 forward = target - currentPos;
+		forward.Normalize();
+
+		// 前方向に対するUpの平行成分を除去
+		DirectX::SimpleMath::Vector3 realUp = up - forward * up.Dot(forward);
+		realUp.Normalize();
+
+		// 右方向を算出
+		DirectX::SimpleMath::Vector3 right = forward.Cross(realUp);
+		right.Normalize();
+
+		DirectX::SimpleMath::Matrix rotationMatrix;
+		rotationMatrix.Right(right);
+		rotationMatrix.Up(realUp);
+		rotationMatrix.Forward(forward);
+
+		DirectX::SimpleMath::Quaternion rotation = DirectX::SimpleMath::Quaternion::CreateFromRotationMatrix(rotationMatrix);
+
+		SetWorldRotation(rotation);
 	}
 
 	void Transform::ReflectCache()

@@ -40,6 +40,7 @@
                             "m_isActive": true,
                             "m_materialHandle": 0,
                             "m_nearZ": 0.10000000149011612,
+                            "m_projectionType": "Perspective",
                             "m_renderTarget": 0
                         },
                         "Type": "StandardCamera",
@@ -596,27 +597,6 @@
                         },
                         "Type": "LightComponent",
                         "UUID": 11155950298342473367
-                    },
-                    {
-                        "Data": {
-                            "m_isActive": true,
-                            "m_mesh": 3960837701782852154
-                        },
-                        "Type": "MeshFilter",
-                        "UUID": 16784757873372262543
-                    },
-                    {
-                        "Data": {
-                            "m_isActive": true,
-                            "m_materials": {
-                                "array": [
-                                    13167894609641853879
-                                ],
-                                "size": 1
-                            }
-                        },
-                        "Type": "MeshRenderer",
-                        "UUID": 4681161254923193518
                     }
                 ],
                 "IsWorld": true,

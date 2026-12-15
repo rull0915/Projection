@@ -1,0 +1,93 @@
+﻿/**
+ * @file    Player.cpp
+ * @author  Hoshino Ryunosuke
+ * @date    2026/05/29
+ */
+
+#include "pch.h"
+#include "Player.h"
+
+#include "Components/World/RigidBody/RigidBody.h"
+#include "Input/InputSystem.h"
+
+#include "Physics/HitContact.h"
+#include "Common/LogSystem/Logs.h"
+
+using namespace RHEngine;
+
+Player::Player(IComponentOwner* owner)
+	: WorldComponentBase(owner)
+	, m_pTransform{ GetComponent<Transform>() }
+	, m_canJump{ false }
+{
+}
+
+Player::~Player()
+{
+}
+
+void Player::Start()
+{
+}
+
+void Player::Update(const GameTimer& gameTimer)
+{
+	// ----- 移動 ----- //
+
+	// 移動方向の入力を取得
+	float x = static_cast<float>(Input::Custom::GetAxis("Horizontal"));
+	float z = static_cast<float>(Input::Custom::GetAxis("Vertical"));
+
+	// 移動方向を作成
+	DirectX::SimpleMath::Vector3 movingDirecion{ x * m_pTransform->GetRight() + z * m_pTransform->GetForward() };
+	movingDirecion.y = 0;
+
+	// 移動量を一定にするために正規化
+	movingDirecion.Normalize();
+
+	// 速度を算出
+	DirectX::SimpleMath::Vector3 movingVelocity = movingDirecion * MOVE_SPEED;
+
+	// 速度を変更
+	if (auto* rb = GetComponent<RigidBody>())
+	{
+		rb->SetVelocity({ movingVelocity.x, rb->GetVelocity().y, movingVelocity.z });
+	}
+
+	// ----- ジャンプ ----- //
+
+	// 入力があれば
+	if (m_canJump && (Input::Custom::GetButtonDown("Jump")))
+	{
+		// 力を加える
+		if (auto* rb = GetComponent<RigidBody>())
+		{
+			rb->AddForce(DirectX::SimpleMath::Vector3::Up * JUMP_POWER, ForceMode::Impulse);
+
+			LOG_DEBUG("プレイヤーのジャンプ");
+		}
+	}
+}
+
+void Player::OnTriggerStay(HitContact& contact)
+{
+	// 床にぶつかっていた場合
+	if (contact.other->GetTag() == "Floor")
+	{
+		// 衝突した法線が上方向に近いかどうかを判定
+		float val = DirectX::SimpleMath::Vector3::Up.Dot(-contact.normal);
+		if (val >= CAN_JUMP_BORDER)
+		{
+			m_canJump = true;
+		}
+	}
+}
+
+void Player::OnTriggerExit(HitContact & contact)
+{
+	// 床にぶつかっていた場合
+	if (contact.other->GetTag() == "Floor")
+	{
+		m_canJump = false;
+	}
+}

@@ -446,10 +446,10 @@ namespace RHEngine
 				// デフォルトマテリアル用の情報をバインドする
 				material->SetParam(ShaderType::Vertex, "uv", command.uv);
 				material->SetParam(ShaderType::Pixel, "color", command.color);
-
-				m_pContext->PSSetShaderResources(11, 1, &command.pTexture);
-				m_pContext->PSSetSamplers(11, 1, m_graphicsManager.GetSamplerList().GetSampler(SamplerType::LinearWrap).GetAddressOf());
 			}
+
+			m_pContext->PSSetShaderResources(11, 1, &command.pTexture);
+			m_pContext->PSSetSamplers(11, 1, m_graphicsManager.GetSamplerList().GetSampler(SamplerType::LinearWrap).GetAddressOf());
 
 			material->UpdateConstantBuffers(m_pDevice, m_pContext);
 			if (!material->Apply(m_pContext, m_graphicsManager.GetSamplerList())) continue;
@@ -480,5 +480,13 @@ namespace RHEngine
 			auto& sub = command.pMesh->GetSubMeshes()[0];
 			m_pContext->DrawIndexed(sub.indexCount, sub.indexOffset, sub.vertexOffset);
 		}
+
+		// テクスチャのバインドを解除
+		static ID3D11ShaderResourceView* nullSRV = nullptr;
+		m_pContext->PSSetShaderResources(11, 1, &nullSRV);
+
+		// サンプラーのバインドを解除
+		static ID3D11SamplerState* nullSampler = nullptr;
+		m_pContext->PSSetSamplers(11, 1, &nullSampler);
 	}
 }	// namespace RHEngine
