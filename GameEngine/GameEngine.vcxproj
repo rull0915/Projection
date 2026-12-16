@@ -194,6 +194,7 @@ $(ProjectDir)ThirdParty;
     <ClCompile Include="src\Editor\Editor\Windows\LogWindow.cpp" />
     <ClCompile Include="src\Editor\Editor\Windows\PerformanceWindow.cpp" />
     <ClCompile Include="src\Editor\Editor\Windows\ToolBarWindow.cpp" />
+    <ClCompile Include="src\Editor\TestPlayManager.cpp" />
     <ClCompile Include="src\Managers\2DManagers\Collider\SpaceDivision\TreeManager2D.cpp" />
     <ClCompile Include="src\Managers\3DManagers\Collider\SpaceDivision\TreeManager.cpp" />
     <ClCompile Include="src\Renderer\Command\DrawCommandContainer.cpp">
@@ -501,6 +502,10 @@ $(ProjectDir)ThirdParty;
       <SubType>
       </SubType>
     </ClInclude>
+    <ClInclude Include="include\Scene\SceneTypes.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
     <ClInclude Include="include\System\PerformanceStats.h">
       <SubType>
       </SubType>
@@ -674,6 +679,7 @@ $(ProjectDir)ThirdParty;
     <ClInclude Include="src\Editor\Editor\Windows\Project\AssetFileDrawer.h" />
     <ClInclude Include="src\Editor\Editor\Windows\Project\ProjectWindowPopUp.h" />
     <ClInclude Include="src\Editor\Editor\Windows\ToolBarWindow.h" />
+    <ClInclude Include="src\Editor\TestPlayManager.h" />
     <ClInclude Include="src\Managers\Renderer\LightManager.h" />
     <ClInclude Include="src\Managers\ReserveContainer.h" />
     <ClInclude Include="src\Scene\ReferenceRegistry.h">
@@ -681,10 +687,6 @@ $(ProjectDir)ThirdParty;
       </SubType>
     </ClInclude>
     <ClInclude Include="include\Scene\SceneRenderer.h" />
-    <ClInclude Include="include\Scene\UpdateMode.h">
-      <SubType>
-      </SubType>
-    </ClInclude>
     <ClInclude Include="include\Components\Both\BothComponentBase.h" />
     <ClInclude Include="include\GameEngine.h" />
     <ClInclude Include="include\System\Render\GraphicsManager.h">

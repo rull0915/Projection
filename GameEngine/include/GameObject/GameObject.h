@@ -60,14 +60,17 @@ namespace RHEngine
 		/** @brief 所属するシーンのポインタ */
 		Scene* m_pScene;
 
+		/** @brief アクティブフラグ */
+		bool m_isActive;
+
 		/** @brief アクティブフラグが変更されたかどうか */
 		bool m_changedActive;
 
 		/** @brief 親がアクティブかどうか */
 		bool m_parentIsActive;
 
-		/** @brief アクティブフラグ */
-		bool m_isActive;
+		/** @brief シーンロード時に破棄されないかどうか */
+		bool m_dontDestroyOnLoad;
 
 		/** @brief 削除フラグ */
 		bool m_isDead;
@@ -137,6 +140,9 @@ namespace RHEngine
 
 		/** @brief 自身を削除する */
 		void Destroy() override;
+
+		/** @brief 自身をロード時に破棄しないよう設定する */
+		void DontDestroyOnLoad() override;
 
 		/// @name 衝突コールバック
 		/// @{
@@ -248,6 +254,9 @@ namespace RHEngine
 
 		/** @brief 死亡フラグ */
 		bool IsDead() const { return m_isDead; }
+
+		/** @brief ロード時に破棄するかどうか */
+		bool IsDontDestroyOnLoad() const override { return m_dontDestroyOnLoad; }
 
 		/** @brief 所属しているシーン */
 		Scene* GetScene() const { return m_pScene; }

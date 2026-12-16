@@ -201,6 +201,8 @@ namespace RHEngine
 
 #ifdef ENGINE_GUI
 
+		m_editor->Finalize();
+
 		// Imguiの終了
 		ImguiManager::Finalize();
 

@@ -13,12 +13,12 @@
 #include <cstdint>
 #include <d3d11.h>
 
-#include "UpdateMode.h"
 #include "Common/ObjectReference.h"
 #include "System/Render/RenderTarget.h"
 #include "System/Render/RenderContext.h"
 #include "Renderer/Shadow/ShadowMap.h"
 #include "SceneInfo.h"
+#include "SceneTypes.h"
 
 namespace RHEngine
 {
@@ -155,12 +155,7 @@ namespace RHEngine
 		/**
 		 * @brief 終了処理
 		 */
-		void Finalize();
-
-		/**
-		 * @brief 全オブジェクトを削除する
-		 */
-		void ResetObjects();
+		void Finalize(SceneResetMode type = SceneResetMode::PreservePersistent);
 
 		/**
 		 * @brief コンポーネントを登録する

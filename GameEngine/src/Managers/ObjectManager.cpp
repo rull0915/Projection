@@ -87,9 +87,9 @@ namespace RHEngine
 	/// <summary>
 	/// 終了処理
 	/// </summary>
-	void ObjectManager::Finalize()
+	void ObjectManager::Finalize(SceneResetMode mode)
 	{
-		AllDestroy();
+		AllDestroy(mode);
 		RemoveDeadObject();
 	}
 
@@ -102,12 +102,17 @@ namespace RHEngine
 		}
 	}
 
-	void ObjectManager::AllDestroy()
+	void ObjectManager::AllDestroy(SceneResetMode mode)
 	{
-		// 管理リストを全て調べる
 		for (auto& pObject : m_objects)
 		{
-			// 削除
+			// ルートオブジェクト以外はスキップ
+			if (pObject->GetParent()) continue;
+
+			// ロード時破棄しない場合スキップ
+			if (mode == SceneResetMode::PreservePersistent && pObject->IsDontDestroyOnLoad()) continue;
+
+			// ルートオブジェクトから再帰的に破棄
 			pObject->Destroy();
 		}
 	}

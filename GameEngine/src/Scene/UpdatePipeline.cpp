@@ -35,20 +35,19 @@ namespace RHEngine
 		// 各オブジェクトの更新
 		m_objectManager->Update(gameTimer, playing);
 
+		// 各管理クラスの予約反映
 		m_rendererManager->ReflectReserves();
 		m_lightManager->ReflectReserves();
 		m_uiManager->ReflectReserves();
 		m_cameraManager->ReflectReserves();
+		m_physicsManager->ReflectReserves();
+		m_physicsManager->GetCollideManager()->ReflectReserves();
+		m_physicsManager2D->ReflectReserves();
+		m_physicsManager2D->GetCollideManager()->ReflectReserves();
+		m_soundManager->ReflectReserves();
 
 		if (playing)
 		{
-			// 各管理クラスの予約反映
-			m_physicsManager->ReflectReserves();
-			m_physicsManager->GetCollideManager()->ReflectReserves();
-			m_physicsManager2D->ReflectReserves();
-			m_physicsManager2D->GetCollideManager()->ReflectReserves();
-			m_soundManager->ReflectReserves();
-
 			// リジッドボディの更新
 			m_physicsManager->Update(gameTimer.GetElapsedTime());
 
@@ -76,7 +75,7 @@ namespace RHEngine
 		// UIの更新
 		if (playing)
 		{
-			// To Refactor
+			// @TODO シーンエディット時にウィンドウサイズや位置に応じて渡すマウスの座標を変えるように
 			m_uiManager->CheckHitRay(Input::Mouse::GetMousePoint());
 			m_uiManager->CheckEvent();
 		}
@@ -102,24 +101,23 @@ namespace RHEngine
 		m_uiManager->DebugDraw(renderer, color);
 	}
 
-	void UpdatePipeline::Finalize()
+	void UpdatePipeline::Finalize(SceneResetMode mode)
 	{
 		// オブジェクトのリセット
-		m_objectManager->Finalize();
+		m_objectManager->Finalize(mode);
 
-		m_uiManager->Reset();
+		m_uiManager->RemoveReserved();
 
 		// 各マネージャーから全削除
 		m_rendererManager->RemoveReserved();
 		m_lightManager->RemoveReserved();
-
 		m_physicsManager->RemoveReserved();
 		m_physicsManager->GetCollideManager()->ReflectReserves();
-
 		m_physicsManager2D->RemoveReserved();
 		m_physicsManager2D->GetCollideManager()->ReflectReserves();
-
-		m_colEvent->ResetEvent();
 		m_cameraManager->RemoveReserved();
+
+		// 衝突イベントをリセット
+		m_colEvent->ResetEvent();
 	}
 }	// namespace RHEngine

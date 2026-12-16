@@ -12,6 +12,7 @@
 #include <memory>
 
 #include "GameObject/GameObject.h"
+#include "Scene/SceneTypes.h"
 
 namespace RHEngine
 {
@@ -63,7 +64,7 @@ namespace RHEngine
 		/**
 		 * @brief 終了時に全てのオブジェクトを解放する
 		 */
-		void Finalize();
+		void Finalize(SceneResetMode mode);
 
 		/**
 		 * @brief 衝突判定で蓄積したキャッシュを適用する
@@ -93,7 +94,7 @@ namespace RHEngine
 		/**
 		 * @brief 全オブジェクトを削除する
 		 */
-		void AllDestroy();
+		void AllDestroy(SceneResetMode mode);
 
 		/**
 		 * @brief 死亡オブジェクトを全て削除する

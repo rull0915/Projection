@@ -53,7 +53,7 @@ namespace RHEngine
 		m_graphicManager.Initialize();
 
 		// ゲームエンジンの初期化
-		m_gameEngine->Initialize(hwnd, true, m_audioEngine.get());
+		m_gameEngine->Initialize(hwnd, false, m_audioEngine.get());
 
 		// アプリ側の初期化
 		OnInitialize();

@@ -24,6 +24,7 @@ namespace RHEngine
 	class AssetManager;
 	class Renderer;
 	class GameTimer;
+	class TestPlayManager;
 
 	/**
 	 * @brief シーンエディタ
@@ -38,11 +39,11 @@ namespace RHEngine
 		/** @brief エディットが実行中かどうか */
 		bool m_isActive;
 
-		/** @brief 再生中かどうか */
-		bool m_isPlaying;
-
 		/** @brief GUI本体 */
 		EditGUI m_gui;
+
+		/** @brief テストプレイ管理者 */
+		std::unique_ptr<TestPlayManager> m_testPlayManager;
 
 		/** @brief シーンビューのテクスチャ */
 		std::unique_ptr<RenderTarget> m_sceneView;

@@ -21,7 +21,7 @@
 #include "Managers/UI/UIManager.h"
 #include "Managers/System/CollideEventSystem.h"
 
-#include "Scene/UpdateMode.h"
+#include "Scene/SceneTypes.h"
 
 namespace RHEngine
 {
@@ -91,7 +91,7 @@ namespace RHEngine
 		/**
 		 * @brief 終了時に各マネージャーを解放する
 		 */
-		void Finalize();
+		void Finalize(SceneResetMode mode);
 
 		/// @name ゲッター
 		/// @{

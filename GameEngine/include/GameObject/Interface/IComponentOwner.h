@@ -35,6 +35,9 @@ namespace RHEngine
 		// 自身の削除
 		virtual void Destroy() = 0;
 
+		// ロード時破棄対象外化
+		virtual void DontDestroyOnLoad() = 0;
+
 		/**
 		 * @brief コンポーネントを取得する
 		 * @tparam T 取得したいコンポーネントの型
@@ -68,6 +71,9 @@ namespace RHEngine
 		
 		/** @brief アクティブフラグ */
 		virtual bool IsActive() const = 0;
+
+		/** @brief ロード時破棄対象外かどうか */
+		virtual bool IsDontDestroyOnLoad() const = 0;
 
 		/// @}
 

@@ -18,6 +18,7 @@ namespace RHEngine
 		: m_isActive{ true }
 		, m_changedActive{ false }
 		, m_parentIsActive{ true }
+		, m_dontDestroyOnLoad{ false }
 		, m_isDead{ false }
 		, m_pScene{ nullptr }
 		, m_components{ this }
@@ -193,6 +194,20 @@ namespace RHEngine
 		{
 			pChild->Destroy();
 		}
+	}
+
+	void GameObject::DontDestroyOnLoad()
+	{
+		// 親がいる場合許可しない
+		if (GetParent())
+		{
+			LOG_WARN("DontDestroyOnLoad can only be called on root GameObjects.");
+
+			return;
+		}
+
+		// フラグをセット
+		m_dontDestroyOnLoad = true;
 	}
 
 	void GameObject::OnCollisionEnter(HitContact& contact)
