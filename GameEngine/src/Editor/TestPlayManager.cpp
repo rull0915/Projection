@@ -7,6 +7,8 @@
 #include "pch.h"
 #include "TestPlayManager.h"
 
+#ifdef ENGINE_GUI
+
 #include "Editor/Saver/ObjectSaver.h"
 #include "Editor/Loader/ObjectLoader.h"
 
@@ -70,3 +72,5 @@ void RHEngine::TestPlayManager::Reset(Scene* pScene)
 
 	pScene->Initialize();
 }
+
+#endif 

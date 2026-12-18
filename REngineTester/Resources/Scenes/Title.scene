@@ -29,7 +29,6 @@
                     },
                     {
                         "Data": {
-                            "m_aspect": 1.7777777910232544,
                             "m_backColor": [
                                 0.0,
                                 0.5742670297622681,
@@ -40,7 +39,9 @@
                             "m_fov": 0.7853981852531433,
                             "m_isActive": true,
                             "m_materialHandle": 0,
-                            "m_nearZ": 0.10000000149011612
+                            "m_nearZ": 0.10000000149011612,
+                            "m_projectionType": "Perspective",
+                            "m_renderTarget": 0
                         },
                         "Type": "StandardCamera",
                         "UUID": 9592256411421457474
@@ -108,13 +109,13 @@
                             "m_isActive": true,
                             "m_localPosition": [
                                 0.0,
-                                0.0,
+                                1.4975392818450928,
                                 0.0
                             ],
                             "m_localRotation": [
+                                -0.0,
                                 0.0,
-                                0.0,
-                                0.0,
+                                -0.0,
                                 1.0
                             ],
                             "m_localScale": [
@@ -178,13 +179,6 @@
                         },
                         "Type": "BoxCollider",
                         "UUID": 10880228437213363582
-                    },
-                    {
-                        "Data": {
-                            "m_isActive": true
-                        },
-                        "Type": "JumpComponent",
-                        "UUID": 6659994197333766327
                     }
                 ],
                 "IsWorld": true,
