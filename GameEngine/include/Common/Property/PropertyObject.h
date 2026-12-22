@@ -25,6 +25,7 @@
 #include "AssetPropertyRegistry.h"
 
 #define ADD_PROPERTY(Class, Property) (AddProperty(#Property, &Class::Property))
+#define ADD_PROPERTY_IF(Class, Property, Condition) (AddPropertyIf(#Property, &Class::Property, Condition))
 #define CREATE_PROPERTY(Property) (CreateProperty(#Property, &Property))
 #define ADD_HEADER(Name) (AddDecoration(Name, RHEngine::PropertyType::Header))
 
@@ -68,6 +69,11 @@ namespace RHEngine
 			return properties;
 		}
 
+		/**
+		 * @brief GUIでの値変更時に呼ばれる
+		 */
+		virtual void OnValidate() {};
+
 	protected:
 
 		/**
@@ -97,6 +103,32 @@ namespace RHEngine
 
 			// 配列に追加
 			m_properties.push_back(prop);
+		}
+
+		/**
+		 * @brief 表示条件付きプロパティを追加する
+		 * @tparam Class 
+		 * @tparam T 
+		 * @tparam Pred 
+		 * @param name 
+		 * @param memberPtr 
+		 * @param condition 
+		 */
+		template<typename Class, typename T, typename Pred>
+		void AddPropertyIf(const std::string& name, T Class::* memberPtr, Pred condition)
+		{
+			// 戻り値がboolに変換可能なClass引数で呼び出し可能な型のみを扱う
+			static_assert(std::is_invocable_r_v<bool, Pred, const Class&>,
+				"condition must be callable as bool(const Class&)");
+
+			// 通常通りプロパティを追加
+			AddProperty(name, memberPtr);
+
+			// 条件を追加
+			m_properties.back().isVisible = [condition](const PropertyObject& obj) -> bool
+				{
+					return std::invoke(condition, static_cast<const Class&>(obj));
+				};
 		}
 
 		/**
@@ -160,14 +192,13 @@ namespace RHEngine
 			// vectorなら
 			else if constexpr (is_vector<T>::value)
 			{
-				// 配列のテンプレート型
-				using ElementType = typename T::value_type;
+				using VecType = T::value_type;
 
 				// 登録
-				ArrayRegistry::Instance().Register<T>(GetPropertyType<ElementType>());
+				ArrayRegistry::Instance().Register<T>(GetPropertyType<VecType>());
 
 				// 管理対象の型も登録
-				RegisterType<ElementType>();
+				RegisterType<VecType>();
 			}
 		}
 

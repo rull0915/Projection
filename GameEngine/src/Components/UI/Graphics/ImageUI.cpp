@@ -80,28 +80,4 @@ namespace RHEngine
 		// マテリアルのリセット
 		renderer.SetMaterial(ERROR_HANDLE<MaterialAsset>);
 	}
-
-	std::vector<Property> ImageUI::GetProperties()
-	{
-		// デフォルトのプロパティを取得
-		std::vector<Property> properties = PropertyObject::GetProperties();
-
-		switch (m_textureType)
-		{
-		case RHEngine::ImageUI::TextureType::None:
-			properties.push_back(CREATE_PROPERTY(m_texture));
-			properties.push_back(CREATE_PROPERTY(m_renderTarget));
-			break;
-		case RHEngine::ImageUI::TextureType::Texture:
-			properties.push_back(CREATE_PROPERTY(m_texture));
-			break;
-		case RHEngine::ImageUI::TextureType::RenderTarget:
-			properties.push_back(CREATE_PROPERTY(m_renderTarget));
-			break;
-		default:
-			break;
-		}
-
-		return properties;
-	}
 }	// namespace RHEngine

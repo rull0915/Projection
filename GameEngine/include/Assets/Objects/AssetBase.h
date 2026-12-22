@@ -50,11 +50,6 @@ namespace RHEngine
 
 		/// @}
 
-		/** 
-		 * @brief GUI上で値が変更されたときに呼ばれる 
-		 */
-		virtual void OnValidate() {}
-
 		/**
 		 * @brief ロード時にアセットマネージャーが渡される
 		 * @param  アセットマネージャーポインタ

@@ -28,7 +28,6 @@ namespace RHEngine
 	{
 		enum class TextureType
 		{
-			None,
 			Texture,
 			RenderTarget,
 		};
@@ -66,7 +65,7 @@ namespace RHEngine
 		 */
 		ImageUI(IComponentOwner* pOwner)
 			: UIGraphicBase(pOwner)
-			, m_textureType{ TextureType::None }
+			, m_textureType{ TextureType::Texture }
 			, m_texture{}
 			, m_material{}
 			, m_raycastTarget{ true }
@@ -75,6 +74,8 @@ namespace RHEngine
 			ADD_PROPERTY(ImageUI, m_textureType);
 			ADD_PROPERTY(ImageUI, m_material);
 			ADD_PROPERTY(ImageUI, m_raycastTarget);
+			ADD_PROPERTY_IF(ImageUI, m_texture, [](const ImageUI& c) { return c.m_textureType == TextureType::Texture; });
+			ADD_PROPERTY_IF(ImageUI, m_renderTarget, [](const ImageUI& c) { return c.m_textureType == TextureType::RenderTarget; });
 		}
 
 		~ImageUI() = default;
@@ -85,13 +86,6 @@ namespace RHEngine
 		 * @brief 画像の描画を行う
 		 */
 		void Draw(Renderer& renderer) override;
-
-		/**
-		 * @brief プロパティを取得する
-		 * @details テクスチャタイプに応じてGUI表示を変えるため実装
-		 * @return 
-		 */
-		std::vector<Property> GetProperties() override;
 
 		/**
 		 * @brief アセットマネージャーを受け取る

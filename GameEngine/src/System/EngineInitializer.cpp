@@ -50,12 +50,6 @@ namespace RHEngine
 		RegistCustomKeys();
 
 		FactoryRegister::RegistFactories();
-
-		// サンプラーリスト列挙型を登録 マテリアルが使用する際にADD_PROPERTYから追加されない可能性があるため手動
-		EnumRegistry::Instance().Register<SamplerType>();
-
-		// テクスチャアセットを登録 同上
-		AssetPropertyRegistry::Instance().Register<Texture>();
 	}
 
 	void EngineInitializer::Regist3DCollisions()

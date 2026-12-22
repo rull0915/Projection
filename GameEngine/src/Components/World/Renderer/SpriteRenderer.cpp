@@ -15,7 +15,7 @@ namespace RHEngine
 {
 	SpriteRenderer::SpriteRenderer(IComponentOwner* pOwner)
 		: RendererBase(pOwner)
-		, m_textureType{ TextureType::None }
+		, m_textureType{ TextureType::Texture }
 		, m_material{}
 		, m_texture{}
 		, m_renderTarget{}
@@ -37,6 +37,8 @@ namespace RHEngine
 		ADD_PROPERTY(SpriteRenderer, m_maxUvRect);
 		ADD_PROPERTY(SpriteRenderer, m_mode);
 		ADD_PROPERTY(SpriteRenderer, m_fixedAxis);
+		ADD_PROPERTY_IF(SpriteRenderer, m_texture, [](const SpriteRenderer& c) { return c.m_textureType == TextureType::Texture; });
+		ADD_PROPERTY_IF(SpriteRenderer, m_renderTarget, [](const SpriteRenderer& c) { return c.m_textureType == TextureType::RenderTarget; });
 	}
 
 	void SpriteRenderer::OnValidate()
@@ -52,30 +54,6 @@ namespace RHEngine
 
 		// 固定軸を正規化
 		m_fixedAxis.Normalize();
-	}
-
-	std::vector<Property> SpriteRenderer::GetProperties()
-	{	
-		// デフォルトのプロパティを取得
-		std::vector<Property> properties = PropertyObject::GetProperties();
-		
-		switch (m_textureType)
-		{
-		case RHEngine::SpriteRenderer::TextureType::None:
-			properties.push_back(CREATE_PROPERTY(m_texture));
-			properties.push_back(CREATE_PROPERTY(m_renderTarget));
-			break;
-		case RHEngine::SpriteRenderer::TextureType::Texture:
-			properties.push_back(CREATE_PROPERTY(m_texture));
-			break;
-		case RHEngine::SpriteRenderer::TextureType::RenderTarget:
-			properties.push_back(CREATE_PROPERTY(m_renderTarget));
-			break;
-		default:
-			break;
-		}
-
-		return properties;
 	}
 
 	void SpriteRenderer::Draw(Renderer& renderer)

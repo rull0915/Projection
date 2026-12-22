@@ -7,7 +7,7 @@
 #include "pch.h"
 #include "TestPlayManager.h"
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include "Editor/Saver/ObjectSaver.h"
 #include "Editor/Loader/ObjectLoader.h"

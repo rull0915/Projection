@@ -19,11 +19,11 @@
 #include "Assets/Managers/AssetManager.h"
 #include "Renderer/Shadow/ShadowRenderer.h"
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include "Editor/SceneEditor.h"
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 
 namespace RHEngine
 {		
@@ -54,7 +54,7 @@ namespace RHEngine
 		/** @brief 影描画担当*/
 		ShadowRenderer m_shadowRenderer;
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 		/** @brief シーンエディタが起動しているかどうか */
 		bool m_sceneEdit;
@@ -62,7 +62,7 @@ namespace RHEngine
 		/** @brief シーンエディタの本体 */
 		std::unique_ptr<SceneEditor> m_editor;
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 
 	public:
 
@@ -108,7 +108,7 @@ namespace RHEngine
 		 */
 		void Finalize();
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 		/**
 		 * @brief シーンエディタを開始する
@@ -121,7 +121,7 @@ namespace RHEngine
 		 */
 		void EndEditor(std::string initSceneName);
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 
 		/// @name ゲッター
 		/// @{

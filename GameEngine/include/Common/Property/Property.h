@@ -61,6 +61,8 @@ namespace RHEngine
 		void* value = nullptr;	///< 本体のアドレス
 
 		std::type_index typeIndex = std::type_index(typeid(void));	///< プロパティ型のtype_index
+
+		bool visible = true;	///< GUI上に表示するかどうか
 	};
 
 	class PropertyObject;
@@ -73,10 +75,12 @@ namespace RHEngine
 		std::string name = "";	///< プロパティ名
 
 		PropertyType type = PropertyType::None;	///< プロパティタイプ
-		
+
 		std::type_index typeIndex = std::type_index(typeid(void));	///< プロパティ型のタイプインデックス
 
 		std::function<void* (PropertyObject*)> getAddress;	///< インスタンスを渡して実アドレスを取得する関数オブジェクト
+
+		std::function<bool(const PropertyObject&)> isVisible = nullptr;	///< プロパティをGUI上に表示するかどうかを返す関数
 
 		/**
 		 * @brief プロパティ型へ解決する
@@ -85,7 +89,14 @@ namespace RHEngine
 		 */
 		Property Resolve(PropertyObject* obj) const
 		{
-			return Property{ name, type, getAddress ? getAddress(obj) : nullptr, typeIndex };
+			return Property
+			{ 
+				name, 
+				type, 
+				getAddress ? getAddress(obj) : nullptr, 
+				typeIndex,
+				isVisible ? isVisible(*obj) : true
+			};
 		}
 	};
 }	// namespace RHEngine

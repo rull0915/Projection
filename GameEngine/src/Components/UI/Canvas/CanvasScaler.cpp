@@ -23,6 +23,10 @@ namespace RHEngine
 		, m_matchWidthOrHeight{ 0.0f }
 	{
 		ADD_PROPERTY(CanvasScaler, m_mode);
+		ADD_PROPERTY_IF(CanvasScaler, m_scaleFactor, [](const CanvasScaler& c) { return c.m_mode == CanvasMode::ConstantPixelSize; });
+		ADD_PROPERTY_IF(CanvasScaler, m_referenceResolution, [](const CanvasScaler& c) { return c.m_mode == CanvasMode::ScaleWithScreenSize; });
+		ADD_PROPERTY_IF(CanvasScaler, m_screenMatchMode, [](const CanvasScaler& c) { return c.m_mode == CanvasMode::ScaleWithScreenSize; });
+		ADD_PROPERTY_IF(CanvasScaler, m_matchWidthOrHeight, [](const CanvasScaler& c) { return c.m_mode == CanvasMode::ScaleWithScreenSize && c.m_screenMatchMode == ScreenMatchMode::MatchWidthOrHeight; });
 
 		// 列挙型をレジスタに登録
 		EnumRegistry::Instance().Register<ScreenMatchMode>();
@@ -40,58 +44,6 @@ namespace RHEngine
 		{
 			ResetRectTransform();
 		}
-	}
-
-	std::vector<Property> CanvasScaler::GetProperties()
-	{
-		// 既存のプロパティを取得
-		std::vector<Property> properties = PropertyObject::GetProperties();
-
-		// プロパティを追加するラムダ式
-		auto addProperty = [&properties](
-				const std::string& name,
-				PropertyType type,
-				std::type_index typeindex,
-				void* value
-			)
-			{
-				properties.push_back({ name, type, value, typeindex });
-			};
-
-		// モードで分岐
-		switch (m_mode)
-		{
-			// ロード時用に全プロパティを追加
-		case RHEngine::CanvasScaler::CanvasMode::None:
-
-			addProperty("m_scaleFactor", PropertyType::Float, std::type_index(typeid(float)), &m_scaleFactor);
-			addProperty("m_referenceResolution", PropertyType::Vector2, std::type_index(typeid(DirectX::SimpleMath::Vector2)), &m_referenceResolution);
-			addProperty("m_screenMatchMode", PropertyType::Enum, std::type_index(typeid(ScreenMatchMode)), &m_screenMatchMode);
-			addProperty("m_matchWidthOrHeight", PropertyType::Float, std::type_index(typeid(float)), &m_matchWidthOrHeight);
-
-			break;
-		case RHEngine::CanvasScaler::CanvasMode::ConstantPixelSize: 
-
-			// プロパティを追加
-			addProperty("m_scaleFactor", PropertyType::Float, std::type_index(typeid(float)), &m_scaleFactor);
-			break;
-
-		case RHEngine::CanvasScaler::CanvasMode::ScaleWithScreenSize: {
-
-			// プロパティを追加
-			addProperty("m_referenceResolution", PropertyType::Vector2, std::type_index(typeid(DirectX::SimpleMath::Vector2)), &m_referenceResolution);
-			addProperty("m_screenMatchMode", PropertyType::Enum, std::type_index(typeid(ScreenMatchMode)), &m_screenMatchMode);
-			if (m_screenMatchMode == ScreenMatchMode::MatchWidthOrHeight)
-			{
-				addProperty("m_matchWidthOrHeight", PropertyType::Float, std::type_index(typeid(float)), &m_matchWidthOrHeight);
-			}
-
-			break;
-		}
-		default:
-			break;
-		}
-		return properties;
 	}
 
 	void CanvasScaler::CorrectRectTransform()

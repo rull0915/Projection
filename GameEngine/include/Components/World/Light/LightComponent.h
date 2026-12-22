@@ -26,7 +26,6 @@ namespace RHEngine
 	 */
 	enum class LightType
 	{
-		None,
 		Point,
 		Spot,
 		Directional,
@@ -88,13 +87,6 @@ namespace RHEngine
 		~LightComponent();
 
 		/// @}
-
-		/**
-		 * @brief プロパティリストを取得する
-		 * @details ライトタイプに応じてシリアライズする変数を変える
-		 * @return 生成したプロパティリスト
-		 */
-		std::vector<Property> GetProperties() override;
 
 		/**
 		 * @brief GUI上で値が変更された際に制限を適用する

@@ -46,7 +46,6 @@ namespace RHEngine
 		 */
 		enum class TextureType
 		{
-			None,
 			Texture,
 			RenderTarget
 		};
@@ -101,13 +100,6 @@ namespace RHEngine
 		/// @}
 
 		void OnValidate() override;
-
-		/**
-		 * @brief プロパティを取得する
-		 * @details テクスチャタイプに応じてGUI表示を変えるため実装
-		 * @return 
-		 */
-		std::vector<Property> GetProperties() override;
 
 		/**
 		 * @brief アセットマネージャーを受け取る
