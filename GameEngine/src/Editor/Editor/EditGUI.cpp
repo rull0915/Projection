@@ -6,7 +6,7 @@
 
 #include "pch.h"
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include "Editor/Editor/EditGUI.h"
 #include "ThirdParty/imgui/imgui.h"
@@ -152,4 +152,4 @@ namespace RHEngine
 	}
 }	// namespace RHEngine
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR

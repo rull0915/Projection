@@ -8,7 +8,7 @@
 
 #pragma once
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include <filesystem>
 
