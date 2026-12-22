@@ -29,7 +29,7 @@ namespace RHEngine
 		static std::type_index GetTypeIndex()
 		{
 			// アセットハンドルの場合
-			if constexpr (IsHandle_v<T>)
+			if constexpr (is_handle_v<T>)
 			{
 				// アセットの型を返す
 				return std::type_index(typeid(T::value_type));

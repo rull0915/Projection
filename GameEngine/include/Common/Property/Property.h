@@ -39,6 +39,8 @@ namespace RHEngine
 		Array,		///< 配列
 		Range,		///< 範囲
 
+		Variant,	///< 複合型
+
 		/// @}
 
 		/// @name 装飾

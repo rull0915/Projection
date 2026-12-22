@@ -184,7 +184,7 @@ namespace RHEngine
 				EnumRegistry::Instance().Register<T>();
 			}
 			// AssetHandleなら
-			else if constexpr (IsHandle_v<T>)
+			else if constexpr (is_handle_v<T>)
 			{
 				// 登録
 				AssetPropertyRegistry::Instance().Register<typename T::value_type> ();
@@ -233,9 +233,9 @@ namespace RHEngine
 			// 列挙型
 			else if constexpr (std::is_enum_v<T>) return PropertyType::Enum;
 			// Handle
-			else if constexpr (IsHandle_v<T>) return PropertyType::AssetHandle;
+			else if constexpr (is_handle_v<T>) return PropertyType::AssetHandle;
 			// Ref
-			else if constexpr (IsRef_v<T>) return PropertyType::ObjectRef;
+			else if constexpr (is_ref_v<T>) return PropertyType::ObjectRef;
 			// vector
 			else if constexpr (is_vector<T>::value) return PropertyType::Array;
 			// Range

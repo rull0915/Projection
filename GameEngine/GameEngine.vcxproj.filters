@@ -1499,6 +1499,7 @@
     <ClInclude Include="include\Assets\Types\RenderTargetAsset.h" />
     <ClInclude Include="src\Editor\TestPlayManager.h" />
     <ClInclude Include="include\Scene\SceneTypes.h" />
+    <ClInclude Include="include\Common\Property\VariantRegister.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

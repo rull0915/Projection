@@ -464,6 +464,7 @@ $(ProjectDir)ThirdParty;
       <SubType>
       </SubType>
     </ClInclude>
+    <ClInclude Include="include\Common\Property\VariantRegister.h" />
     <ClInclude Include="include\Components\Interface\IWindowSizeDependent.h">
       <SubType>
       </SubType>

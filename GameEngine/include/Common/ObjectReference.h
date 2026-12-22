@@ -178,16 +178,16 @@ namespace RHEngine
 	 * @brief 型がRef型かどうか調べる
 	 */
 	template<typename>
-	struct IsRef : std::false_type {};
+	struct is_ref : std::false_type {};
 
 	/**
 	 * @brief 型がRef型かどうか調べる
 	 */	template<typename U>
-	struct IsRef<Ref<U>> : std::true_type {};
+	struct is_ref<Ref<U>> : std::true_type {};
 
 	/**
 	 * @brief 型がRef型かどうか調べる (結果を直接返すインスタンス)
 	 */
 	template<typename T>
-	inline constexpr bool IsRef_v = IsRef<T>::value;
+	inline constexpr bool is_ref_v = is_ref<T>::value;
 }	// namespace RHEngine
