@@ -9,9 +9,9 @@
 
 #include "Scene/SceneManager.h"
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 #include "Editor/Editor/ImguiManager.h"
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 
 #include "System/EngineInitializer.h"
 #include "Assets/System/AssetInitializer.h"
@@ -31,10 +31,10 @@ namespace RHEngine
 		, m_graphicManager{ graphicsManager }
 		, m_renderer{ m_assetManager, graphicsManager }
 		, m_shadowRenderer{ m_assetManager, graphicsManager }
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 		, m_editor{}
 		, m_sceneEdit{}
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 	{
 	}
 
@@ -80,7 +80,7 @@ namespace RHEngine
 		m_renderer.Initialize();
 		m_shadowRenderer.Initialize();
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 		// imguiの初期化
 		ImguiManager::Initialize(window, pDevice, pContext);
@@ -95,7 +95,7 @@ namespace RHEngine
 			// 初期化
 			m_editor->Initialize();
 		}
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 	}
 
 	void GameEngine::BeginFrame()
@@ -103,7 +103,7 @@ namespace RHEngine
 		// ロガーにフレームの更新を通知
 		Logger::Instance().NextFrame();
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 		if (m_modeChange)
 		{
@@ -121,7 +121,7 @@ namespace RHEngine
 			ImguiManager::Update();
 		}
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 	}
 
 	void GameEngine::Update(float elapsedTime)
@@ -140,7 +140,7 @@ namespace RHEngine
 		// 各シーンの更新
 		SceneManager::Instance().Update(*m_gameTimer);
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 		if (m_sceneEdit)
 		{
@@ -156,7 +156,7 @@ namespace RHEngine
 			m_modeChange = true;
 		}
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 	}
 
 	void GameEngine::OnWindowSizeChanged(int width, int height)
@@ -164,12 +164,12 @@ namespace RHEngine
 		// シーンマネージャーに通知
 		SceneManager::Instance().OnWindowSizeChanged(width, height);
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 		// シーンエディタに通知
 		if (m_editor) m_editor->OnWindowSizeChanged(width, height);
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 	}
 
 	void GameEngine::Render()
@@ -177,7 +177,7 @@ namespace RHEngine
 		// 現在のシーンの描画
 		SceneManager::Instance().Render(m_renderer, m_shadowRenderer);
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 		if (m_sceneEdit)
 		{
@@ -188,7 +188,7 @@ namespace RHEngine
 			RHEngine::ImguiManager::Render();
 		}
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 	}
 
 	void GameEngine::Finalize()
@@ -199,15 +199,17 @@ namespace RHEngine
 		// デフォルトメッシュの破棄
 		DefaultMeshManager::Instance().Shutdown();
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
+
+		m_editor->Finalize();
 
 		// Imguiの終了
 		ImguiManager::Finalize();
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 	}
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 	void GameEngine::StartEditor()
 	{
@@ -234,6 +236,6 @@ namespace RHEngine
 		SceneManager::Instance().RequestSceneChange(initSceneName);
 	}
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR
 
 }	// namespace RHEngine

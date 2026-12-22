@@ -7,7 +7,7 @@
 #include "pch.h"
 #include "LogWindow.h"
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include "ThirdParty/imgui/imgui.h"
 #include "Common/LogSystem/Logger.h"
@@ -119,4 +119,4 @@ namespace RHEngine
 	}
 }
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR

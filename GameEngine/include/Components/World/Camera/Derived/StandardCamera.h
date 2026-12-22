@@ -21,7 +21,6 @@ namespace RHEngine
 	{
 		enum class ProjectionType
 		{
-			None,
 			Perspective,
 			Orthographic
 		};
@@ -69,13 +68,6 @@ namespace RHEngine
 		~StandardCamera() {};
 
 		/// @}
-
-		/**
-		 * @brief プロパティを取得する
-		 * @details 投影タイプに応じてGUI表示を変えるため実装
-		 * @return 
-		 */
-		std::vector<Property> GetProperties() override;
 
 		/**
 		 * @brief ビュー行列を更新する

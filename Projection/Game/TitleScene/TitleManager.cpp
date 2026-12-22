@@ -46,6 +46,7 @@ void TitleManager::Start()
 			RHEngine::SceneManager::Instance().RequestSceneChange(m_targetScene, std::make_unique<RHEngine::Transition::Fade>(), std::make_unique<RHEngine::Transition::Fade>()); }
 		);
 	}
+
 	// 押下時処理を追加
 	if (m_exitAcceptButton)
 	{

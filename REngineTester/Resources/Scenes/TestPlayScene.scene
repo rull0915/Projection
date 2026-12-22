@@ -438,6 +438,13 @@
                         },
                         "Type": "MeshRenderer",
                         "UUID": 6268749153604463238
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true
+                        },
+                        "Type": "TestComponent",
+                        "UUID": 11920420708429775643
                     }
                 ],
                 "IsWorld": true,

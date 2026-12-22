@@ -239,17 +239,11 @@ namespace RHEngine
 	/// <summary>
 	/// 基底終了関数
 	/// </summary>
-	void Scene::Finalize()
+	void Scene::Finalize(SceneResetMode type)
 	{
-		ResetObjects();
+		m_updatePipeline->Finalize(type);
 
 		m_waitingRefBases.clear();
-	}
-
-	// オブジェクトのリセット関数
-	void Scene::ResetObjects()
-	{
-		m_updatePipeline->Finalize();
 	}
 
 	void Scene::RegisterComponent(ComponentBase* component)

@@ -24,7 +24,7 @@ namespace RHEngine
 
 		auto app = reinterpret_cast<Application*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 		if (ImguiManager::ProcessMessage(hWnd, message, wParam, lParam))
 		{
 			return true;

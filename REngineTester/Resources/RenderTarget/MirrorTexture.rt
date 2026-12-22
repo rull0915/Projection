@@ -4,6 +4,6 @@
         "depthFormat": "DXGI_FORMAT_D24_UNORM_S8_UINT",
         "height": 720,
         "useDepth": true,
-        "width": 1260
+        "width": 720
     }
 }

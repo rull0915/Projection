@@ -16,7 +16,7 @@
 class RangeTester : public RHEngine::WorldComponentBase
 {
 public:
-	DECLARE_COMPONENT_TYPE(RangeTester);
+	DECLARE_COMPONENT_TYPE(WorldComponentBase);
 
 private:
 

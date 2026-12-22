@@ -797,6 +797,7 @@
     <ClCompile Include="src\Common\LogSystem\FileLogSink.cpp" />
     <ClCompile Include="src\Common\LogSystem\DxLog.cpp" />
     <ClCompile Include="src\Assets\Types\RenderTargetAsset.cpp" />
+    <ClCompile Include="src\Editor\TestPlayManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Application.h">
@@ -1234,9 +1235,6 @@
     <ClInclude Include="include\Scene\Transition\TransitionManager.h">
       <Filter>include\Scene\Transition</Filter>
     </ClInclude>
-    <ClInclude Include="include\Scene\UpdateMode.h">
-      <Filter>include\Scene</Filter>
-    </ClInclude>
     <ClInclude Include="include\Settings\PhysicsSettings.h">
       <Filter>include\Settings</Filter>
     </ClInclude>
@@ -1499,6 +1497,8 @@
     <ClInclude Include="include\Common\LogSystem\FileLogSink.h" />
     <ClInclude Include="include\Common\LogSystem\DxLog.h" />
     <ClInclude Include="include\Assets\Types\RenderTargetAsset.h" />
+    <ClInclude Include="src\Editor\TestPlayManager.h" />
+    <ClInclude Include="include\Scene\SceneTypes.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

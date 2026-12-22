@@ -13,7 +13,7 @@ namespace RHEngine
 {
 	StandardCamera::StandardCamera(IComponentOwner* pOwner)
 		: CameraBase(pOwner)
-		, m_projectionType{ ProjectionType::None }
+		, m_projectionType{ ProjectionType::Perspective }
 		, m_nearZ{ 0.1f }
 		, m_farZ{ 1000.0f }
 		, m_fov{ DirectX::XM_PI / 4 }
@@ -22,33 +22,11 @@ namespace RHEngine
 		ADD_PROPERTY(StandardCamera, m_projectionType);
 		ADD_PROPERTY(StandardCamera, m_nearZ);
 		ADD_PROPERTY(StandardCamera, m_farZ);
+		ADD_PROPERTY_IF(StandardCamera, m_fov, [](const StandardCamera& c) { return c.m_projectionType == ProjectionType::Perspective; });
+		ADD_PROPERTY_IF(StandardCamera, m_size, [](const StandardCamera& c) { return c.m_projectionType == ProjectionType::Orthographic; });
 
 		UpdateView();
 		UpdateProj();
-	}
-
-	std::vector<Property> StandardCamera::GetProperties()
-	{
-		// デフォルトのプロパティを取得
-		std::vector<Property> properties = PropertyObject::GetProperties();
-
-		switch (m_projectionType)
-		{
-		case RHEngine::StandardCamera::ProjectionType::None:
-			properties.push_back(CREATE_PROPERTY(m_fov));
-			properties.push_back(CREATE_PROPERTY(m_size));
-			break;
-		case RHEngine::StandardCamera::ProjectionType::Perspective:
-			properties.push_back(CREATE_PROPERTY(m_fov));
-			break;
-		case RHEngine::StandardCamera::ProjectionType::Orthographic:
-			properties.push_back(CREATE_PROPERTY(m_size));
-			break;
-		default:
-			break;
-		}
-
-		return properties;
 	}
 
 	void StandardCamera::UpdateView()

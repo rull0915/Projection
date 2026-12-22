@@ -116,13 +116,6 @@ namespace RHEngine
 			CorrectRectTransform();
 		}
 
-		/**
-		 * @brief プロパティリストを取得する
-		 * @details モードに応じてシリアライズするパラメータを変更する
-		 * @return プロパティリスト
-		 */
-		std::vector<Property> GetProperties() override;
-
 	private:
 
 		/** @brief RectTransformの値をスケーリングモードに応じて補正する */

@@ -137,5 +137,7 @@ namespace RHEngine
 		}
 
 		void ResetDirty() { m_isDirty = false; }
+
+		/// @}
 	};
 }	// namespace RHEngine

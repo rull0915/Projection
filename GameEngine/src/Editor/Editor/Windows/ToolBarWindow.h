@@ -8,7 +8,7 @@
 
 #pragma once
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include <functional>
 #include <d3d11.h>
@@ -108,4 +108,4 @@ namespace RHEngine
 	};
 }	// namespace RHEngine
 
-#endif	// ENGINE_GUI
+#endif	// RH_EDITOR

@@ -217,11 +217,29 @@ namespace RHEngine
 
 	void RectTransform::SetParent(RectTransform* pParent)
 	{
-		// 自分か自分の子孫を親にしようとしていたら
-		if (pParent == this || IsDescendantOf(pParent)) return;
-
 		// 親が変わらないなら何もしない
 		if (m_pParent == pParent) return;
+
+		// 自分を親にしようとしていたら
+		if (pParent == this)
+		{
+			LOG_WARN("Cannot set itself as parent.");
+			return;
+		}
+
+		// 子孫を親にしようとしていたら
+		if (IsDescendantOf(pParent))
+		{
+			LOG_WARN("Cannot set a descendant as parent.");
+			return;
+		}
+
+		// 自身がDontDestroyOnLoadなら
+		if (GetOwn()->IsDontDestroyOnLoad())
+		{
+			LOG_WARN("Cannot set parent to a DontDestroyOnLoad GameObject.");
+			return;
+		}
 
 		// 指定された親がnullでない場合
 		if (pParent)

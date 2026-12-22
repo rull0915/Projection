@@ -6,12 +6,13 @@
 
 #include "pch.h"
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include "Editor/SceneEditor.h"
 
 #include "System/WindowManager.h"
 #include "Scene/SceneManager.h"
+#include "TestPlayManager.h"
 
 #include "Input/MouseInput.h"
 #include "Input/KeyInput.h"
@@ -27,7 +28,7 @@ namespace RHEngine
 	SceneEditor::SceneEditor(Scene* pScene, AssetManager& assetManager, ID3D11Device* pDevice)
 		: m_pScene{ pScene }
 		, m_isActive{ false }
-		, m_isPlaying{ false }
+		, m_testPlayManager{ std::make_unique<TestPlayManager>(assetManager) }
 		, m_gui{ m_pScene, assetManager, [this]() { TestPlay(); }, [this]() { PlayStop(); } }
 		, m_sceneView{ std::make_unique<RenderTarget>() }
 		, m_sceneViewCamera{}
@@ -38,9 +39,6 @@ namespace RHEngine
 		m_sceneView->Create(
 			pDevice, WindowManager::Instance().GetWidth(), WindowManager::Instance().GetHeight()
 		);
-
-		// 専用シーンを登録
-		SceneManager::Instance().RegisterScene("Edit__", L"Resources/Scenes/TestPlayScene.scene");
 
 		// カメラの初期化
 		m_sceneViewCamera.Initialize();
@@ -59,8 +57,8 @@ namespace RHEngine
 		// GUIのリセット
 		m_gui.Reset();
 
-		// エディットシーンへ
-		SceneManager::Instance().RequestSceneChange("Edit__");
+		// シーンのリセット
+		m_testPlayManager->Reset(m_pScene);
 
 		// エディットモードへ
 		m_pScene->SetUpdateMode(UpdateMode::Edit);
@@ -68,14 +66,11 @@ namespace RHEngine
 		// アクティブ化
 		m_isActive = true;
 
-		// プレイフラグのリセット
-		m_isPlaying = false;
-
 		// マウスの表示を設定
 		Input::Mouse::SetMouseVisible(true);
 		Input::Mouse::SetMode(DirectX::Mouse::MODE_ABSOLUTE);
 
-		// シーン描画のオフ
+		// ウィンドウに描画するためシーン描画をオフ
 		SceneManager::Instance().SetDrawScene(false);
 	}
 
@@ -84,14 +79,14 @@ namespace RHEngine
 		// GUIのリセット
 		m_gui.Reset();
 
+		// テストプレイの終了
+		m_testPlayManager->Stop(m_pScene);
+
 		// プレイモードへ
 		m_pScene->SetUpdateMode(UpdateMode::Play);
 
 		// 非アクティブ化
 		m_isActive = false;
-
-		// プレイフラグのリセット
-		m_isPlaying = false;
 
 		// マウスの表示を設定
 		Input::Mouse::SetMouseVisible(true);
@@ -112,7 +107,7 @@ namespace RHEngine
 		auto logo = m_assetManager.GetAssetFromUUID<Texture>(DefaultAsset::ENGINE_LOGO_SPRITE);
 
 		// ツールバーの表示
-		m_gui.DrawToolBar(logo->Get(), m_isPlaying);
+		m_gui.DrawToolBar(logo->Get(), m_testPlayManager->IsPlaying());
 
 		// ドッキング領域の描画
 		m_gui.DrawDockingArea();
@@ -122,8 +117,6 @@ namespace RHEngine
 
 		// パフォーマンスウィンドウを描画
 		m_gui.DrawPerformanceWindow();
-
-		//m_gui.DrawEditWindow();
 
 		// シーンビューを描画
 		bool canMove = m_gui.DrawSceneView(m_sceneView->GetShaderResourceView(), &m_sceneViewCamera);
@@ -141,7 +134,7 @@ namespace RHEngine
 		m_sceneViewCamera.UpdateView();
 
 		// 実行中なら
-		if (m_isPlaying)
+		if (m_testPlayManager->IsPlaying())
 		{
 			// Escapeが入力されたらマウスを絶対モードに
 			if (Input::Key::GetDown(Input::Key::Code::Escape))
@@ -182,38 +175,27 @@ namespace RHEngine
 
 	void SceneEditor::OnWindowSizeChanged(int width, int height)
 	{
+		width, height;
+
 		// シーンビューカメラの射影行列を再構築する
 		m_sceneViewCamera.UpdateProj();
 	}
 
 	void SceneEditor::TestPlay()
 	{
-		// プレイ中なら何もしない
-		if (m_isPlaying) return;
-
-		// フラグをオン
-		m_isPlaying = true;
-
 		// GUIリセット
 		m_gui.Reset();
 
-		// 保存
-		ObjectSaver saver(m_assetManager);
-
-		saver.SaveSceneToFile(L"Resources/Scenes/TestPlayScene.scene", m_pScene);
-
-		// シーンを読み込みなおす
-		SceneManager::Instance().RequestSceneChange("Edit__");
-
-		// プレイモードへ
-		m_pScene->SetUpdateMode(UpdateMode::Play);
+		m_testPlayManager->Play(m_pScene);
 	}
 
 	void SceneEditor::PlayStop()
 	{
-		// エディタ－を初期化
-		Initialize();
+		// GUIリセット
+		m_gui.Reset();
+
+		m_testPlayManager->Stop(m_pScene);
 	}
 }	// namespace RHEngine
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR

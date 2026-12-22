@@ -14,7 +14,7 @@ namespace RHEngine
 	// コンストラクタ
 	LightComponent::LightComponent(IComponentOwner* pOwner)
 		: WorldComponentBase(pOwner)
-		, m_lightType{ LightType::None }
+		, m_lightType{ LightType::Directional }
 		, m_color{ 1, 1, 1, 1 }
 		, m_intensity{ 1.0f }
 		, m_radius{ 1.0f }
@@ -25,47 +25,10 @@ namespace RHEngine
 		ADD_PROPERTY(LightComponent, m_lightType);
 		ADD_PROPERTY(LightComponent, m_color);
 		ADD_PROPERTY(LightComponent, m_intensity);
-	}
-
-	std::vector<Property> LightComponent::GetProperties()
-	{
-		// プロパティ一覧を格納する配列
-		std::vector<Property> properties{};
-
-		// デフォルトのプロパティを取得
-		properties = PropertyObject::GetProperties();
-
-		// ライトタイプで分岐
-		switch (m_lightType)
-		{
-		case RHEngine::LightType::Spot:
-
-			properties.push_back(CREATE_PROPERTY(m_length));
-			properties.push_back(CREATE_PROPERTY(m_innerAngle));
-			properties.push_back(CREATE_PROPERTY(m_outerAngle));
-
-			break;
-		case RHEngine::LightType::Point:
-
-			// 半径を追加
-			properties.push_back(CREATE_PROPERTY(m_radius));
-
-			break;
-
-			// 平行光源は追加変数なし
-		case RHEngine::LightType::None:
-
-			properties.push_back(CREATE_PROPERTY(m_length));
-			properties.push_back(CREATE_PROPERTY(m_innerAngle));
-			properties.push_back(CREATE_PROPERTY(m_outerAngle));
-			properties.push_back(CREATE_PROPERTY(m_radius));
-
-			break;
-		default:
-			break;
-		}
-
-		return properties;
+		ADD_PROPERTY_IF(LightComponent, m_innerAngle, [](const LightComponent& c) { return c.m_lightType == LightType::Spot; });
+		ADD_PROPERTY_IF(LightComponent, m_outerAngle, [](const LightComponent& c) { return c.m_lightType == LightType::Spot; });
+		ADD_PROPERTY_IF(LightComponent, m_length, [](const LightComponent& c) { return c.m_lightType == LightType::Spot; });
+		ADD_PROPERTY_IF(LightComponent, m_radius, [](const LightComponent& c) { return c.m_lightType == LightType::Point; });
 	}
 
 	LightComponent::~LightComponent()

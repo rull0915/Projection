@@ -438,19 +438,8 @@ namespace RHEngine
 
 	Property MaterialAsset::CreatePropertyFromParameter(const std::string& name, Parameter& parameter)
 	{
-		Property prop;
-		prop.name = name;	// 名前を取得
-
 		// variantの中身のアドレスを取得
-		std::visit([&](auto&& val) {
-			using T = std::decay_t<decltype(val)>;
-			prop.value = static_cast<void*>(std::get_if<T>(&parameter.value));	// void*に変換して格納
-			prop.type = GetPropertyType<T>();		// 型をPropertyTypeに変換
-			prop.typeIndex = PropertyTypeIndex::GetTypeIndex<T>();		// type_indexを取得
-			}, parameter.value
-		);
-
-		return prop;
+		return std::visit([&](auto&& val) { return CreateProperty(name, &val); }, parameter.value);
 	}
 
 	void MaterialAsset::CheckAndDoRebuild()

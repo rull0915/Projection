@@ -6,7 +6,7 @@
 
 #include "pch.h"
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include "PropertyOnInspector.h"
 #include "Assets/Managers/AssetManager.h"
@@ -37,13 +37,16 @@ namespace RHEngine
 
 		ImGui::EndDisabled();
 
+		// 変更時関数を呼び出す
+		if (changed)
+			pObject->OnValidate();
+
 		return changed;
 	}
 
 	bool PropertyOnInspector::DrawProperty(Property* pProperty)
 	{
-		// nullなら何もしない
-		if (!pProperty) return false;
+		if (!pProperty || !pProperty->visible) return false;
 
 		// 名前を取得
 		std::string name = pProperty->name;
@@ -315,6 +318,8 @@ namespace RHEngine
 		// RefBaseに変換
 		RefBase* pRefBase = static_cast<RefBase*>(pProperty->value);
 
+		UUID preID = pRefBase->GetUUID();
+
 		// 変数名を表示
 		ImGui::Text(pProperty->name.c_str());
 
@@ -378,6 +383,13 @@ namespace RHEngine
 						if (changed = m_pScene->ResolveRef(pRefBase)) break;
 					}
 				}
+
+				// 全て失敗した場合
+				if (!changed)
+				{
+					// UUIDを戻す
+					pRefBase->SetUUID(preID);
+				}
 			}
 
 			// COMPONENTがドロップされたら
@@ -430,6 +442,7 @@ namespace RHEngine
 			{
 				// 追加
 				registry.AddElement(idx, pValue);
+				changed = true;
 			}
 
 			ImGui::SameLine();
@@ -439,6 +452,7 @@ namespace RHEngine
 			{
 				// 削除
 				registry.PopBackElement(idx, pValue);
+				changed = true;
 			}
 
 			// ツリーの終了
@@ -464,4 +478,4 @@ namespace RHEngine
 	}	
 }	// namespace RHEngine
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR

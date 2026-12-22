@@ -29,7 +29,6 @@
                     },
                     {
                         "Data": {
-                            "m_aspect": 1.7777777910232544,
                             "m_backColor": [
                                 0.0,
                                 0.5742670297622681,
@@ -40,7 +39,10 @@
                             "m_fov": 0.7853981852531433,
                             "m_isActive": true,
                             "m_materialHandle": 0,
-                            "m_nearZ": 0.10000000149011612
+                            "m_nearZ": 0.10000000149011612,
+                            "m_projectionType": "Perspective",
+                            "m_renderTarget": 0,
+                            "m_size": 5.0
                         },
                         "Type": "StandardCamera",
                         "UUID": 9592256411421457474
@@ -86,9 +88,13 @@
                                 1.0,
                                 1.0
                             ],
+                            "m_innerAngle": 0.7853981256484985,
                             "m_intensity": 1.0,
                             "m_isActive": true,
-                            "m_lightType": "Directional"
+                            "m_length": 1.0,
+                            "m_lightType": "Directional",
+                            "m_outerAngle": 0.7853981256484985,
+                            "m_radius": 1.0
                         },
                         "Type": "LightComponent",
                         "UUID": 12789245383627252364
@@ -108,13 +114,13 @@
                             "m_isActive": true,
                             "m_localPosition": [
                                 0.0,
-                                0.0,
+                                1.4975392818450928,
                                 0.0
                             ],
                             "m_localRotation": [
+                                -0.0,
                                 0.0,
-                                0.0,
-                                0.0,
+                                -0.0,
                                 1.0
                             ],
                             "m_localScale": [
@@ -178,13 +184,6 @@
                         },
                         "Type": "BoxCollider",
                         "UUID": 10880228437213363582
-                    },
-                    {
-                        "Data": {
-                            "m_isActive": true
-                        },
-                        "Type": "JumpComponent",
-                        "UUID": 6659994197333766327
                     }
                 ],
                 "IsWorld": true,
@@ -277,6 +276,123 @@
                 "UUID": 2270363912784456152,
                 "m_isActive": true,
                 "m_name": "Cube",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                0.0,
+                                10.369672775268555
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 7725393760839872674
+                    },
+                    {
+                        "Data": {
+                            "m_backColor": [
+                                0.19305020570755005,
+                                0.19305020570755005,
+                                0.19305020570755005,
+                                1.0
+                            ],
+                            "m_farZ": 100.0,
+                            "m_fov": 0.7853981852531433,
+                            "m_isActive": true,
+                            "m_materialHandle": 0,
+                            "m_nearZ": 0.10000000149011612,
+                            "m_projectionType": "Perspective",
+                            "m_renderTarget": 6547304573734631934,
+                            "m_size": 5.0
+                        },
+                        "Type": "StandardCamera",
+                        "UUID": 4471395552562594368
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 14111055881102360628,
+                "m_isActive": true,
+                "m_name": "GameObject",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                2.9444854259490967,
+                                -0.12986615300178528,
+                                -5.6882247008616105e-05
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.7999999523162842,
+                                1.7999999523162842,
+                                1.7999999523162842
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 9389517793579430819
+                    },
+                    {
+                        "Data": {
+                            "m_color": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ],
+                            "m_fixedAxis": [
+                                0.0,
+                                1.0,
+                                0.0
+                            ],
+                            "m_isActive": true,
+                            "m_material": 0,
+                            "m_maxUvRect": [
+                                1.0,
+                                1.0
+                            ],
+                            "m_minUvRect": [
+                                0.0,
+                                0.0
+                            ],
+                            "m_mode": "World",
+                            "m_renderTarget": 6547304573734631934,
+                            "m_texture": 0,
+                            "m_textureType": "RenderTarget"
+                        },
+                        "Type": "SpriteRenderer",
+                        "UUID": 5299520259411787324
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 12997615691821470062,
+                "m_isActive": true,
+                "m_name": "GameObject",
                 "m_tag": ""
             }
         ]

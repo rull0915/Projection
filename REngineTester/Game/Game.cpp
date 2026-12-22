@@ -20,6 +20,7 @@
 #include "Components/TPSCamera.h"
 #include "Components/Mirror.h"
 #include "GameLib/EasingTestComponent.h"
+#include "Components/JumpComponent.h"
 
 #include "GameObject/GameObject.h"
 #include "Editor/Loader/ComponentFactory.h"
@@ -35,6 +36,7 @@ void Game::OnInitialize()
 	REGIST_TO_FACTORY(Player);
 	REGIST_TO_FACTORY(Mirror);
 	REGIST_TO_FACTORY(EasingTestComponent);
+	REGIST_TO_FACTORY(TestComponent);
 
 	// ====== シーンの登録 ====== //
 	RHEngine::SceneManager::Instance().RegisterScene("Title", L"Resources/Scenes/Title.scene");

@@ -6,7 +6,7 @@
 
 #include "pch.h"
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include "InspectorWindow.h"
 
@@ -60,10 +60,7 @@ namespace RHEngine
 	void InspectorWindow::DrawGameObject(GameObject* pObject)
 	{
 		// 表示
-		if (m_propertyOnInspector.DrawPropertyObject(pObject))
-		{
-			pObject->OnValidate();
-		}
+		m_propertyOnInspector.DrawPropertyObject(pObject);
 
 		// 全コンポーネントを取得
 		for (auto& pComponent : pObject->GetAllComponents())
@@ -191,10 +188,7 @@ namespace RHEngine
 		ImGui::Text(name.c_str());
 
 		// 本体を表示
-		if (m_propertyOnInspector.DrawPropertyObject(pAsset, pAsset->IsReadOnly()))
-		{
-			pAsset->OnValidate();
-		}
+		m_propertyOnInspector.DrawPropertyObject(pAsset, pAsset->IsReadOnly());
 
 		// セーブ可能かどうか
 		auto& path = m_assetManager.GetDataBase().GetPath(pAsset->GetUUID());
@@ -211,4 +205,4 @@ namespace RHEngine
 	}
 }	// namespace RHEngine
 
-#endif // ENGINE_GUI
+#endif // RH_EDITOR

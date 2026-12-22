@@ -89,11 +89,6 @@ namespace RHEngine
 		virtual void OnDestroy() {}
 
 		/**
-		 * @brief GUI上で値が変更されたときに呼び出される
-		 */
-		virtual void OnValidate() {}
-
-		/**
 		 * @brief 非アクティブからアクティブへ変更されたときに呼ばれる
 		 */
 		virtual void OnEnable() {}

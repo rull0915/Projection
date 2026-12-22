@@ -6,7 +6,7 @@
 
 #include "pch.h"
 
-#ifdef ENGINE_GUI
+#ifdef RH_EDITOR
 
 #include "ImageWindow.h"
 
@@ -116,4 +116,4 @@ namespace RHEngine
 	}
 }	// namespace RHEngine
 
-#endif	//ENGINE_GUI
+#endif	//RH_EDITOR
