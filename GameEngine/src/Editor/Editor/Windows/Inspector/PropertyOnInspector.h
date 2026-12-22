@@ -101,6 +101,9 @@ namespace RHEngine
 		/** @brief 範囲をGUIに表示する */
 		bool DrawRange(Property* property);
 
+		/** @brief variantをGUIに表示する */
+		bool DrawVariant(Property* property);
+
 		/// @}
 	};
 }	// namespace RHEngine

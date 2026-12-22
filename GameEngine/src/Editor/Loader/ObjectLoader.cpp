@@ -84,23 +84,23 @@ namespace RHEngine
 			registry.SetByName(property.typeIndex, property.value, json);
 			break;
 		}
-			// AssetHandle
+							   // AssetHandle
 		case PropertyType::AssetHandle: {
 			auto& registry = AssetPropertyRegistry::Instance();
 			UnTypeHandle handle = m_assetManager.LoadFromUUID(json);	// UUIDからHandleを取得
 			registry.Assign(property.typeIndex, property.value, handle);	// 変更
 			break;
 		}
-			// ObjRef
+									  // ObjRef
 		case PropertyType::ObjectRef: {
 			(static_cast<RefBase*>(property.value))->SetUUID(json);
 			if (pScene) pScene->RegisterLateResolve(static_cast<RefBase*>(property.value));	// シーンに参照の遅延解決をリクエスト
 			break;
 		}
-			// Array
+									// Array
 		case PropertyType::Array: {
 			// jsonを取得
-			if (!json.contains("size")) return;	
+			if (!json.contains("size")) return;
 
 			auto& registry = ArrayRegistry::Instance();	// レジストリを取得
 			size_t size = json["size"];					// 配列のサイズを取得
@@ -115,11 +115,22 @@ namespace RHEngine
 			}
 			break;
 		}
-			// Range
+								// Range
 		case PropertyType::Range:
 			*(static_cast<Range*>(property.value)) = json.get<float>();
 			break;
 
+		case PropertyType::Variant: {
+			// 存在チェック
+			if (!json.contains("Type") || !json.contains("Value")) break;
+
+			auto& registry = VariantRegistry::Instance();
+			if (!registry.SetByName(property.typeIndex, property.value, json["Type"].get<std::string>())) break;
+
+			Property inner = registry.GetProperty(property.typeIndex, property.value);
+			LoadProperty(json["Value"], inner, pScene);
+			break;
+		}
 		default:
 			break;
 		}

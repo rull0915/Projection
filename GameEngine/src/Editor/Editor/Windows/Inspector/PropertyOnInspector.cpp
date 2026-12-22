@@ -144,8 +144,10 @@ namespace RHEngine
 			ImGui::SeparatorText(pProperty->name.c_str());
 			break;
 
-			// 範囲
-			//ImGui::slider
+			// variant
+		case PropertyType::Variant:
+			changed = DrawVariant(pProperty);
+			break;
 
 		default:
 			break;
@@ -475,7 +477,57 @@ namespace RHEngine
 		*pRange = pValue;
 
 		return changed;
-	}	
+	}
+
+	bool PropertyOnInspector::DrawVariant(Property* pProperty)
+	{
+		bool changed = false;
+
+		// variant型管理クラスを取得
+		auto& registry = VariantRegistry::Instance();
+
+		//------ 型選択のコンボボックスを表示 ------//
+
+		// 列挙子の文字列配列を取得
+		std::vector<std::string> names = registry.GetNames(pProperty->typeIndex);
+
+		// 現在の列挙子名を取得
+		std::string currentName = registry.GetCurrentName(pProperty->typeIndex, pProperty->value);
+
+		// コンボボックス表示
+		if (ImGui::BeginCombo(pProperty->name.c_str(), currentName.c_str()))
+		{
+			// 開かれたら全列挙子を表示
+			for (auto& name : names)
+			{
+				// 選択中かどうか
+				bool selected = (name == currentName);
+
+				// 選択肢を表示
+				if (ImGui::Selectable(name.c_str(), selected))
+				{
+					// 選ばれたらセット
+					registry.SetByName(pProperty->typeIndex, pProperty->value, name);
+
+					// フラグをオン
+					changed = true;
+				}
+
+				// 開かれたときのデフォルトを自分に指定
+				if (selected) ImGui::SetItemDefaultFocus();
+			}
+
+			// コンボボックスを終了
+			ImGui::EndCombo();
+		}
+
+		ImGui::Indent();
+		Property inner = registry.GetProperty(pProperty->typeIndex, pProperty->value);
+		if (DrawProperty(&inner)) changed = true;
+		ImGui::Unindent();
+
+		return changed;
+	}
 }	// namespace RHEngine
 
 #endif // RH_EDITOR

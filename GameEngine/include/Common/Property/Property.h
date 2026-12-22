@@ -11,6 +11,12 @@
 #include <functional>
 #include <typeindex>
 #include <string>
+#include <type_traits>
+
+#include "Common/CheckType.h"
+#include "Assets/Objects/Handle.h"
+#include "Common/ObjectReference.h"
+#include "Math/Range.h"
 
 namespace RHEngine
 {
@@ -92,13 +98,72 @@ namespace RHEngine
 		Property Resolve(PropertyObject* obj) const
 		{
 			return Property
-			{ 
-				name, 
-				type, 
-				getAddress ? getAddress(obj) : nullptr, 
+			{
+				name,
+				type,
+				getAddress ? getAddress(obj) : nullptr,
 				typeIndex,
 				isVisible ? isVisible(*obj) : true
 			};
 		}
 	};
+
+	/**
+	 * @brief 型からプロパティタイプを取得する
+	 * @tparam T 調べる型
+	 * @return 対応するプロパティタイプ
+	 */
+	template<typename T>
+	PropertyType GetPropertyType()
+	{
+		// bool
+		if constexpr (std::is_same_v<T, bool>) return PropertyType::Bool;
+		// int
+		else if constexpr (std::is_same_v<T, int>) return PropertyType::Int;
+		// float
+		else if constexpr (std::is_same_v<T, float>) return PropertyType::Float;
+		// string
+		else if constexpr (std::is_same_v<T, std::string>) return PropertyType::String;
+		// Vector2
+		else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Vector2>) return PropertyType::Vector2;
+		// Vector3
+		else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Vector3>) return PropertyType::Vector3;
+		// Vector4
+		else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Vector4>) return PropertyType::Vector4;
+		// Quaternion
+		else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Quaternion>) return PropertyType::Quaternion;
+		// Color
+		else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Color>) return PropertyType::Color;
+		// PropertyObject派生
+		else if constexpr (std::is_base_of_v<PropertyObject, T>) return PropertyType::Object;
+		// 列挙型
+		else if constexpr (std::is_enum_v<T>) return PropertyType::Enum;
+		// Handle
+		else if constexpr (is_handle_v<T>) return PropertyType::AssetHandle;
+		// Ref
+		else if constexpr (is_ref_v<T>) return PropertyType::ObjectRef;
+		// vector
+		else if constexpr (is_vector<T>::value) return PropertyType::Array;
+		// Range
+		else if constexpr (std::is_same_v<T, Range>) return PropertyType::Range;
+		// variant
+		else if constexpr (is_variant<T>::value) return PropertyType::Variant;
+
+		// その他
+		else return PropertyType::None;
+	}
+
+	/**
+	 * @brief 実アドレスをプロパティ用のvoid*に変換する
+	 * @tparam T 型
+	 * @param p 変換対象のアドレス
+	 * @return 変換後のvoid*
+	 */
+	template<class T>
+	void* ToPropertyAddress(T* p)
+	{
+		if constexpr (std::is_base_of_v<PropertyObject, T>) return static_cast<PropertyObject*>(p);
+		else if constexpr (std::is_base_of_v<RefBase, T>) return static_cast<RefBase*>(p);
+		else return p;
+	}
 }	// namespace RHEngine

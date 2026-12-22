@@ -26,7 +26,7 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="Game\Game.h" />
     <ClInclude Include="Game\Components\RandomGenerator.h" />
-    <ClInclude Include="Game\Components\JumpComponent.h" />
+    <ClInclude Include="Game\Components\TestComponent.h" />
     <ClInclude Include="Game\Components\RangeTester.h" />
     <ClInclude Include="Game\Components\TPSCamera.h" />
     <ClInclude Include="Game\Components\Player.h" />
@@ -39,7 +39,7 @@
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="Game\Game.cpp" />
     <ClCompile Include="Game\Components\RandomGenerator.cpp" />
-    <ClCompile Include="Game\Components\JumpComponent.cpp" />
+    <ClCompile Include="Game\Components\TestComponent.cpp" />
     <ClCompile Include="Game\Components\RangeTester.cpp" />
     <ClCompile Include="Game\Components\TPSCamera.cpp" />
     <ClCompile Include="Game\Components\Player.cpp" />

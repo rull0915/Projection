@@ -95,5 +95,5 @@ void RandomGenerator::Start()
 	}
 }
 
-void RandomGenerator::Update(const RHEngine::GameTimer & gameTimer)
+void RandomGenerator::Update(const RHEngine::GameTimer &)
 {}
