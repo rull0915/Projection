@@ -172,6 +172,9 @@ namespace RHEngine
 					{
 						// 押されたら追加
 						factory.second(pObject);
+
+						// ポップアップを閉じる
+						ImGui::CloseCurrentPopup();
 					}
 				}
 

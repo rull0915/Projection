@@ -19,6 +19,8 @@
 #include "Renderer/Shadow/ShadowMap.h"
 #include "SceneInfo.h"
 #include "SceneTypes.h"
+#include "Assets/Types/Material/MaterialAsset.h"
+#include "Assets/Objects/Handle.h"
 
 namespace RHEngine
 {
@@ -89,6 +91,9 @@ namespace RHEngine
 
 		/** @brief ゲームビュー */
 		RenderTarget m_gameView;
+
+		/** @brief メインカメラ描画時に使用するマテリアル */
+		Handle<MaterialAsset> m_mainMaterial;
 
 		/** 
 		 * @brief ShadowMap

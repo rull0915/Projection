@@ -158,6 +158,8 @@
     </ClCompile>
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="GameLib\GameMath\EasingTestComponent.cpp" />
+    <ClCompile Include="Game\GamePlayScene\Stage\Components\DimentionChangeItem.cpp" />
+    <ClCompile Include="Game\GamePlayScene\UI\UIManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\ClearScene\SwingComponent.h">
@@ -255,6 +257,8 @@
     </ClInclude>
     <ClInclude Include="pch.h" />
     <ClInclude Include="GameLib\GameMath\EasingTestComponent.h" />
+    <ClInclude Include="Game\GamePlayScene\Stage\Components\DimentionChangeItem.h" />
+    <ClInclude Include="Game\GamePlayScene\UI\UIManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="resource.rc" />
@@ -288,6 +292,7 @@
     <FxCompile Include="Shaders\Skybox.ps.hlsl" />
     <FxCompile Include="Shaders\SpriteRenderer.ps.hlsl" />
     <FxCompile Include="Shaders\SpriteRenderer.vs.hlsl" />
+    <FxCompile Include="Shaders\GlayScale.ps.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Manifest Include="settings.manifest" />

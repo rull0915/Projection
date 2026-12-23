@@ -26,6 +26,8 @@
 #include "Game/GamePlayScene/Effect/ClearEffect.h"
 #include "Game/GamePlayScene/Player/Player.h"
 #include "Game/GamePlayScene/Stage/Components/GoalComponent.h"
+#include "Game/GamePlayScene/Stage/Components/DimentionChangeItem.h"
+#include "Game/GamePlayScene/UI/UIManager.h"
 
 void ComponentRegister::RegistComponents()
 {
@@ -52,4 +54,6 @@ void ComponentRegister::RegistComponents()
     REGIST_TO_FACTORY(ClearEffect);
     REGIST_TO_FACTORY(Player);
     REGIST_TO_FACTORY(GoalComponent);
+    REGIST_TO_FACTORY(DimentionChangeItem);
+    REGIST_TO_FACTORY(UIManager);
 }

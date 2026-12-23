@@ -93,6 +93,7 @@ namespace DX
 #include <string>
 
 #include "Timer/GameTimer.h"
+#include "Common/LogSystem/Logs.h"
 
 // 静的変数の定義
 constexpr auto PI_F = 3.14159265f;

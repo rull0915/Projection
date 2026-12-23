@@ -42,6 +42,7 @@ namespace RHEngine
 		, m_graphicsManager{ graphicsManager }
 		, m_sceneData{}
 		, m_gameView{}
+		, m_mainMaterial{}
 	{
 		// デバイスの取得
 		ID3D11Device* device = m_graphicsManager.GetDeviceResources()->GetD3DDevice();
@@ -145,6 +146,8 @@ namespace RHEngine
 			ctx.target = &m_mainWorld;
 			ctx.clearTarget = true;
 			ctx.backColor = mainCamera->GetBackColor();
+
+			m_mainMaterial = mainCamera->GetMaterial();
 		}
 
 		// 影データの更新
@@ -195,7 +198,12 @@ namespace RHEngine
 		pContext->PSSetShaderResources(10, 1, &nullSRV);
 
 		// メインカメラをフルスクリーン描画するcommandを発行
+		renderer.SetMaterial(m_mainMaterial);
 		renderer.Draw().Sprite().DrawFullScreen(m_mainWorld.GetShaderResourceView());
+		renderer.SetMaterial(ERROR_HANDLE<MaterialAsset>);
+
+		// 実行
+		//renderer.ExecuteCommands();
 
 		// UIパスの描画
 		RenderContext ctx{};

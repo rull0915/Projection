@@ -231,7 +231,7 @@ namespace RHEngine
 				// アセットのPSが使用可能か調べるラムダ
 				auto isPsReady = [this](MaterialAsset* m)
 					{
-						if (!m || !m->IsValid()) return false;				// 無効アセットならfalse
+						if (!m) return false;				// 無効アセットならfalse
 						auto* ps = m->GetShaderAsset(ShaderType::Pixel);	// PSが取得できなければfalse
 						return ps && ps->GetStatus() == LoadStatus::Loaded;	// PSのロードが未完了ならfalse
 					};
@@ -247,6 +247,8 @@ namespace RHEngine
 						nullptr,
 						[this, mat]()
 						{
+							mat->UpdateConstantBuffers(m_pDevice, m_pContext);
+
 							if (!mat->BindShader(m_pContext, m_graphicsManager.GetSamplerList(), ShaderType::Pixel))
 								m_pContext->PSSetShader(nullptr, nullptr, 0);
 						}

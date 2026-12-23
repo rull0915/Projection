@@ -27,9 +27,9 @@ namespace RHEngine
 		, m_aspect{ 1.0f }
 		, m_isDirty{ true }
 	{
-		ADD_PROPERTY(CameraBase, m_materialHandle);
 		ADD_PROPERTY(CameraBase, m_backColor);
 		ADD_PROPERTY(CameraBase, m_renderTarget);
+		ADD_PROPERTY_IF(CameraBase, m_materialHandle, [](const CameraBase& c) { return c.m_renderTarget == ERROR_HANDLE<RenderTargetAsset>; });
 	}
 
 	Ray CameraBase::GetRayToScreenPoint(const DirectX::SimpleMath::Vector2& point)
