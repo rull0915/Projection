@@ -30,7 +30,7 @@ void Player::Start()
 {
 }
 
-void Player::Update(const GameTimer& gameTimer)
+void Player::Update(const GameTimer&)
 {
 	// ----- 移動 ----- //
 

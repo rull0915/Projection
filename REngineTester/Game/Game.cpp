@@ -20,7 +20,7 @@
 #include "Components/TPSCamera.h"
 #include "Components/Mirror.h"
 #include "GameLib/EasingTestComponent.h"
-#include "Components/JumpComponent.h"
+#include "Components/TestComponent.h"
 
 #include "GameObject/GameObject.h"
 #include "Editor/Loader/ComponentFactory.h"

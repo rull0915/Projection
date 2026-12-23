@@ -72,7 +72,7 @@ namespace RHEngine
 		 * @param 管理する型に対応するプロパティタイプ
 		 */
 		template<typename ArrayType>
-		void Register(PropertyType type)
+		void Register()
 		{
 			// タイプインデックスを取得
 			auto idx = std::type_index(typeid(ArrayType));
@@ -133,7 +133,7 @@ namespace RHEngine
 				};
 
 			// プロパティタイプを持つマップ
-			m_propertyTypeMap[idx] = type;
+			m_propertyTypeMap[idx] = ::RHEngine::GetPropertyType<typename ArrayType::value_type>();
 
 			// 管理対象の型を持つマップ
 			m_typeMap.emplace(idx, PropertyTypeIndex::GetTypeIndex<typename ArrayType::value_type>());

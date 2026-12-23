@@ -359,34 +359,22 @@
                     },
                     {
                         "Data": {
-                            "m_color": [
-                                1.0,
-                                1.0,
-                                1.0,
-                                1.0
-                            ],
-                            "m_fixedAxis": [
-                                0.0,
-                                1.0,
-                                0.0
-                            ],
                             "m_isActive": true,
-                            "m_material": 0,
-                            "m_maxUvRect": [
-                                1.0,
-                                1.0
-                            ],
-                            "m_minUvRect": [
-                                0.0,
-                                0.0
-                            ],
-                            "m_mode": "World",
-                            "m_renderTarget": 6547304573734631934,
-                            "m_texture": 0,
-                            "m_textureType": "RenderTarget"
+                            "m_numbers": {
+                                "array": [
+                                    83,
+                                    14,
+                                    86
+                                ],
+                                "size": 3
+                            },
+                            "m_variant": {
+                                "Type": "float",
+                                "Value": 13.600000381469727
+                            }
                         },
-                        "Type": "SpriteRenderer",
-                        "UUID": 5299520259411787324
+                        "Type": "TestComponent",
+                        "UUID": 4800314122035750281
                     }
                 ],
                 "IsWorld": true,

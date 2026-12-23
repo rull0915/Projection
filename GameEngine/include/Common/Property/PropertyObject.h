@@ -15,14 +15,13 @@
 #include "Property.h"
 #include "PropertyTypeIndex.h"
 
-#include "Common/CheckVector.h"
+#include "Common/CheckType.h"
 #include "Assets/Objects/Handle.h"
-#include "Common/ObjectReference.h"
-#include "Math/Range.h"
 
 #include "EnumRegistry.h"
 #include "ArrayRegistry.h"
 #include "AssetPropertyRegistry.h"
+#include "VariantRegistry.h"
 
 #define ADD_PROPERTY(Class, Property) (AddProperty(#Property, &Class::Property))
 #define ADD_PROPERTY_IF(Class, Property, Condition) (AddPropertyIf(#Property, &Class::Property, Condition))
@@ -56,7 +55,7 @@ namespace RHEngine
 		 * @brief プロパティリストを取得する
 		 * @return プロパティリスト
 		 */
-		virtual std::vector<Property> GetProperties() 
+		virtual std::vector<Property> GetProperties()
 		{
 			std::vector<Property> properties{};
 
@@ -107,12 +106,12 @@ namespace RHEngine
 
 		/**
 		 * @brief 表示条件付きプロパティを追加する
-		 * @tparam Class 
-		 * @tparam T 
-		 * @tparam Pred 
-		 * @param name 
-		 * @param memberPtr 
-		 * @param condition 
+		 * @tparam Class
+		 * @tparam T
+		 * @tparam Pred
+		 * @param name
+		 * @param memberPtr
+		 * @param condition
 		 */
 		template<typename Class, typename T, typename Pred>
 		void AddPropertyIf(const std::string& name, T Class::* memberPtr, Pred condition)
@@ -184,10 +183,10 @@ namespace RHEngine
 				EnumRegistry::Instance().Register<T>();
 			}
 			// AssetHandleなら
-			else if constexpr (IsHandle_v<T>)
+			else if constexpr (is_handle_v<T>)
 			{
 				// 登録
-				AssetPropertyRegistry::Instance().Register<typename T::value_type> ();
+				AssetPropertyRegistry::Instance().Register<typename T::value_type>();
 			}
 			// vectorなら
 			else if constexpr (is_vector<T>::value)
@@ -195,54 +194,37 @@ namespace RHEngine
 				using VecType = T::value_type;
 
 				// 登録
-				ArrayRegistry::Instance().Register<T>(GetPropertyType<VecType>());
+				ArrayRegistry::Instance().Register<T>();
 
 				// 管理対象の型も登録
 				RegisterType<VecType>();
 			}
+			// variantなら
+			else if constexpr (is_variant<T>::value)
+			{
+				// 登録
+				RegisterVariant(std::type_identity<T>{});
+			}
 		}
 
+	private:
 		/**
-		 * @brief 型からプロパティタイプを取得する
-		 * @tparam T 調べる型
-		 * @return 対応するプロパティタイプ
+		 * @brief Variant型を登録する
+		 * @tparam ...Ts 型の一覧
+		 * @param  
 		 */
-		template<typename T>
-		PropertyType GetPropertyType()
+		template<class... Ts>
+		void RegisterVariant(std::type_identity<std::variant<Ts...>>)
 		{
-			// bool
-			if constexpr (std::is_same_v<T, bool>) return PropertyType::Bool;
-			// int
-			else if constexpr (std::is_same_v<T, int>) return PropertyType::Int;
-			// float
-			else if constexpr (std::is_same_v<T, float>) return PropertyType::Float;
-			// string
-			else if constexpr (std::is_same_v<T, std::string>) return PropertyType::String;
-			// Vector2
-			else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Vector2>) return PropertyType::Vector2;
-			// Vector3
-			else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Vector3>) return PropertyType::Vector3;
-			// Vector4
-			else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Vector4>) return PropertyType::Vector4;
-			// Quaternion
-			else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Quaternion>) return PropertyType::Quaternion;
-			// Color
-			else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Color>) return PropertyType::Color;
-			// PropertyObject派生
-			else if constexpr (std::is_base_of_v<PropertyObject, T>) return PropertyType::Object;
-			// 列挙型
-			else if constexpr (std::is_enum_v<T>) return PropertyType::Enum;
-			// Handle
-			else if constexpr (IsHandle_v<T>) return PropertyType::AssetHandle;
-			// Ref
-			else if constexpr (IsRef_v<T>) return PropertyType::ObjectRef;
-			// vector
-			else if constexpr (is_vector<T>::value) return PropertyType::Array;
-			// Range
-			else if constexpr (std::is_same_v<T, Range>) return PropertyType::Range;
+		//	// variantが扱う全ての型がPropertyとして対応可能か調べる
+		//	static_assert(((GetPropertyType<Ts>() != PropertyType::None) && ...),
+		//		"variant contains an unsupported type");
 
-			// その他
-			else return PropertyType::None;
+			// 全ての型を登録する
+			(RegisterType<Ts>(), ...);
+
+			// Variant本体を登録
+			VariantRegistry::Instance().Register<std::variant<Ts...>>();
 		}
 	};
 } // namespace RHEngine

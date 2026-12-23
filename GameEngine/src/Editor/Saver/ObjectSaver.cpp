@@ -121,6 +121,15 @@ namespace RHEngine
 		case PropertyType::Range:
 			js = static_cast<Range*>(property.value)->GetValue();
 			break;
+			
+			// Variant
+		case PropertyType::Variant: {
+			auto& registry = VariantRegistry::Instance();
+			js["Type"] = registry.GetCurrentName(property.typeIndex, property.value);
+			Property p = registry.GetProperty(property.typeIndex, property.value);
+			js["Value"] = SaveProperty(p);
+			break;
+		}
 		default:
 			break;
 		}

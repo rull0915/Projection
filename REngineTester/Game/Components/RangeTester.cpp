@@ -17,5 +17,5 @@ RangeTester::RangeTester(RHEngine::IComponentOwner* own)
 void RangeTester::Start()
 {}
 
-void RangeTester::Update(const RHEngine::GameTimer & gameTimer)
+void RangeTester::Update(const RHEngine::GameTimer &)
 {}

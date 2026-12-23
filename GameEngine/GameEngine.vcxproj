@@ -464,6 +464,7 @@ $(ProjectDir)ThirdParty;
       <SubType>
       </SubType>
     </ClInclude>
+    <ClInclude Include="include\Common\Property\VariantRegistry.h" />
     <ClInclude Include="include\Components\Interface\IWindowSizeDependent.h">
       <SubType>
       </SubType>
@@ -565,7 +566,7 @@ $(ProjectDir)ThirdParty;
       <SubType>
       </SubType>
     </ClInclude>
-    <ClInclude Include="include\Common\CheckVector.h">
+    <ClInclude Include="include\Common\CheckType.h">
       <SubType>
       </SubType>
     </ClInclude>
@@ -864,7 +865,7 @@ $(ProjectDir)ThirdParty;
     <ClInclude Include="src\ThirdParty\imgui\imstb_rectpack.h" />
     <ClInclude Include="src\ThirdParty\imgui\imstb_textedit.h" />
     <ClInclude Include="src\ThirdParty\imgui\imstb_truetype.h" />
-    <ClInclude Include="src\ThirdParty\nameof\nameof.hpp" />
+    <ClInclude Include="include\ThirdParty\nameof\nameof.hpp" />
     <ClInclude Include="src\ThirdParty\nlohmann\json.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

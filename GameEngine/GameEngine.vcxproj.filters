@@ -893,7 +893,7 @@
     <ClInclude Include="include\Common\CastString.h">
       <Filter>include\Common</Filter>
     </ClInclude>
-    <ClInclude Include="include\Common\CheckVector.h">
+    <ClInclude Include="include\Common\CheckType.h">
       <Filter>include\Common</Filter>
     </ClInclude>
     <ClInclude Include="include\Common\EventBus.h">
@@ -1463,7 +1463,7 @@
     <ClInclude Include="src\ThirdParty\imgui\imstb_truetype.h">
       <Filter>src\ThirdParty\imgui</Filter>
     </ClInclude>
-    <ClInclude Include="src\ThirdParty\nameof\nameof.hpp">
+    <ClInclude Include="include\ThirdParty\nameof\nameof.hpp">
       <Filter>src\ThirdParty\nameof</Filter>
     </ClInclude>
     <ClInclude Include="src\ThirdParty\nlohmann\json.hpp">
@@ -1499,6 +1499,7 @@
     <ClInclude Include="include\Assets\Types\RenderTargetAsset.h" />
     <ClInclude Include="src\Editor\TestPlayManager.h" />
     <ClInclude Include="include\Scene\SceneTypes.h" />
+    <ClInclude Include="include\Common\Property\VariantRegistry.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

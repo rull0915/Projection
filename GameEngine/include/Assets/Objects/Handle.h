@@ -128,19 +128,19 @@ namespace RHEngine
 	 * @tparam  調べる対象の型
 	 */
 	template<typename>
-	struct IsHandle : std::false_type {};
+	struct is_handle : std::false_type {};
 
 	/**
 	 * @brief 型がハンドルかどうかを調べる
 	 * @tparam U 調べる対象の型
 	 */
 	template<typename U>
-	struct IsHandle<Handle<U>> : std::true_type {};
+	struct is_handle<Handle<U>> : std::true_type {};
 
 	/**
 	 * @brief 型がハンドルかどうかを調べる (結果を直接返す)
 	 * @tparam T 調べる対象の型
 	 */
 	template<typename T>
-	inline constexpr bool IsHandle_v = IsHandle<T>::value;
+	inline constexpr bool is_handle_v = is_handle<T>::value;
 }	// namespace RHEngine
