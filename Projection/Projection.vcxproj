@@ -265,7 +265,9 @@
     </ClInclude>
     <ClInclude Include="Game\GamePlayScene\Player\Player.h" />
     <ClInclude Include="Game\GamePlayScene\PlaySceneManager.h" />
+    <ClInclude Include="Game\GamePlayScene\Stage\Components\DimentionChangeItem.h" />
     <ClInclude Include="Game\GamePlayScene\Stage\Components\GoalComponent.h" />
+    <ClInclude Include="Game\GamePlayScene\UI\UIManager.h" />
     <ClInclude Include="Game\SelectScene\SelectBlock.h" />
     <ClInclude Include="Game\TitleScene\TitleManager.h" />
     <ClInclude Include="pch.h" />
@@ -303,7 +305,9 @@
     <ClCompile Include="Game\GamePlayScene\GameOverComponent.cpp" />
     <ClCompile Include="Game\GamePlayScene\Player\Player.cpp" />
     <ClCompile Include="Game\GamePlayScene\PlaySceneManager.cpp" />
+    <ClCompile Include="Game\GamePlayScene\Stage\Components\DimentionChangeItem.cpp" />
     <ClCompile Include="Game\GamePlayScene\Stage\Components\GoalComponent.cpp" />
+    <ClCompile Include="Game\GamePlayScene\UI\UIManager.cpp" />
     <ClCompile Include="Game\SelectScene\SelectBlock.cpp" />
     <ClCompile Include="Game\TitleScene\TitleManager.cpp" />
     <ClCompile Include="pch.cpp">

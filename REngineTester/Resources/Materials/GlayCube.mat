@@ -8,7 +8,10 @@
         {
             "Name": "BaseColorMap",
             "Type": "Texture2D",
-            "Value": 0
+            "Value": {
+                "Type": "Handle<RenderTarget>",
+                "Value": 6547304573734631934
+            }
         },
         {
             "Name": "SpecularColor",
@@ -24,9 +27,9 @@
             "Name": "BaseColor",
             "Type": "Color",
             "Value": [
-                0.8565400838851929,
-                0.8565400838851929,
-                0.8565400838851929,
+                1.0,
+                1.0,
+                1.0,
                 1.0
             ]
         },
@@ -48,7 +51,7 @@
         {
             "Name": "BaseColorSampler",
             "Type": "Sampler",
-            "Value": "None"
+            "Value": "LinearWrap"
         }
     ],
     "VSHandle": 1,

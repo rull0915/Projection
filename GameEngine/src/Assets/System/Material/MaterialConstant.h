@@ -76,8 +76,12 @@ namespace RHEngine
 				// Handle<Texture>
 			case RHEngine::ShaderParamType::Texture2D:
 				[[fallthrough]];
-			case RHEngine::ShaderParamType::TextureCube:
-				return ctx.LoadFromUUID(json).As<Texture>();
+			case RHEngine::ShaderParamType::TextureCube: {
+				if (!json.contains("Type") || !json.contains("Value")) return ERROR_HANDLE<Texture>;
+				if (json["Type"] == "Handle<Texture>") return ctx.LoadFromUUID(json["Value"]).As<Texture>();
+				if (json["Type"] == "Handle<RenderTarget>") return ctx.LoadFromUUID(json["Value"]).As<RenderTargetAsset>();
+				return ERROR_HANDLE<Texture>; 
+			}
 				// SamplerType
 			case RHEngine::ShaderParamType::Sampler:
 			{
@@ -147,7 +151,27 @@ namespace RHEngine
 			case RHEngine::ShaderParamType::Texture2D:
 				[[fallthrough]];
 			case RHEngine::ShaderParamType::TextureCube:
-				paramJson = ctx.GetRegistry().GetUUID(std::get_if<Handle<Texture>>(&param.value)->GetUnTypeHandle());
+				
+				if (auto* t = std::get_if<TextureVariant>(&param.value))
+				{
+					std::visit(
+						[&](auto&& v)
+						{
+							// decay_tを使用して参照を外した素の型を取得
+							using V = std::decay_t<decltype(v)>;
+
+							if constexpr (std::is_same_v<V, Handle<Texture>>)
+							{
+								paramJson["Type"] = "Handle<Texture>";
+							}
+							else if constexpr (std::is_same_v<V, Handle<RenderTargetAsset>>)
+							{
+								paramJson["Type"] = "Handle<RenderTarget>";
+							}
+							paramJson["Value"] = ctx.GetRegistry().GetUUID(v.GetUnTypeHandle());
+						}, *t
+					);
+				}
 				break;
 
 				// SamplerType

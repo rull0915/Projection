@@ -104,8 +104,19 @@ void PlaySceneManager::TryChangeDimention()
 		// カメラの親子関係を解除
 		m_camera->GetComponent<RHEngine::Transform>()->SetParent(nullptr);
 	}
+	// 3D->2D
 	else
 	{
+		// プレイヤーに次元変更回数が残っていなければ何もしない
+		if (auto pPlayer = m_player->GetComponent<Player>())
+		{
+			if (pPlayer->GetChangeCount() <= 0) return;
+
+			// 次元変更回数を減らす
+			pPlayer->SetChangeCount(pPlayer->GetChangeCount() - 1);
+		}
+		else return;
+
 		// TPSカメラを非アクティブ化
 		m_camera->GetComponent<TPSCamera>()->SetActive(false);
 		m_camera->GetComponent<CameraCorrection>()->SetActive(false);

@@ -229,6 +229,16 @@ namespace RHEngine
 		void BindTexture(ID3D11DeviceContext* pContext, ShaderAsset* pShader, RHEngine::Texture* pTexture, const std::string& name, ShaderType type);
 
 		/**
+		 * @brief レンダーターゲットをバインドする
+		 * @param pContext コンテキストポインタ
+		 * @param pShader シェーダー本体
+		 * @param pTexture バインドするレンダーターゲット
+		 * @param name パラメータ名
+		 * @param type バインドするシェーダーステージ
+		 */
+		void BindRenderTarget(ID3D11DeviceContext* pContext, ShaderAsset* pShader, RHEngine::RenderTargetAsset* pTexture, const std::string& name, ShaderType type);
+
+		/**
 		 * @brief サンプラーをバインドする
 		 * @param pContext コンテキストポインタ
 		 * @param pSamplerList サンプラーリスト

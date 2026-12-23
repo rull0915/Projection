@@ -28,6 +28,7 @@ Player::Player(IComponentOwner* owner)
 	, m_pTransform{ GetComponent<Transform>() }
 	, m_is2D{ false }
 	, m_canJump{ false }
+	, m_changeCount{ 0 }
 {
 }
 

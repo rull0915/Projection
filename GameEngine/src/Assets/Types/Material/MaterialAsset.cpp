@@ -219,14 +219,33 @@ namespace RHEngine
 			// なければ次へ
 			if (!pShader) continue;
 
-			// Handle<Texture>として取得
-			if (auto* t = std::get_if<Handle<Texture>>(&value.value))
+			// variantとして取得
+			if (auto* t = std::get_if<TextureVariant>(&value.value))
 			{
-				// テクスチャを取得
-				auto* pTex = m_pAssetManager->Get<Texture>(*t);
+				// 型によって処理を変更
+				std::visit([&](auto&& v) {
 
-				// バインド
-				BindTexture(pContext, pShader, pTex, name, type);
+					// decay_tを使用して参照を外した素の型を取得
+					using V = std::decay_t<decltype(v)>;
+
+					if constexpr (std::is_same_v<V, Handle<Texture>>)
+					{
+						// テクスチャを取得
+						auto* pTex = m_pAssetManager->Get<Texture>(v);
+
+						// バインド
+						BindTexture(pContext, pShader, pTex, name, type);
+					}
+					else if constexpr (std::is_same_v<V, Handle<RenderTargetAsset>>)
+					{
+						// テクスチャを取得
+						auto* pTex = m_pAssetManager->Get<RenderTargetAsset>(v);
+
+						// バインド
+						BindRenderTarget(pContext, pShader, pTex, name, type);
+					}
+					}, *t
+				);
 			}
 			// SamplerTypeとして取得
 			else if (auto* pSampler = std::get_if<SamplerType>(&value.value))
@@ -348,6 +367,46 @@ namespace RHEngine
 		}
 
 		setSRV(pTexture->GetAddressOf());
+	}
+
+	void MaterialAsset::BindRenderTarget(ID3D11DeviceContext* pContext, ShaderAsset* pShader, RHEngine::RenderTargetAsset* pTexture, const std::string& name, ShaderType type)
+	{
+		// パラメータを取得
+		auto* param = pShader->FindParam(name);
+
+		// テクスチャパラメータではない場合処理しない
+		// 次元は2Dのみ対応する
+		if (!param || !(param->type == ShaderParamType::Texture2D)) return;
+
+		// 指定スロットへ SRV をセットするラムダ(nullptr ならクリア)
+		auto setSRV = [&](ID3D11ShaderResourceView* const* ppSrv)
+			{
+				switch (type)
+				{
+				case ShaderType::Pixel:  pContext->PSSetShaderResources(param->slot, 1, ppSrv); break;
+				case ShaderType::Vertex: pContext->VSSetShaderResources(param->slot, 1, ppSrv); break;
+				default: break;
+				}
+			};
+
+		// リセット用の静的なnullSRV
+		static ID3D11ShaderResourceView* const s_nullSRV = nullptr;
+
+		// テクスチャがない場合
+		if (!pTexture)
+		{
+			// @TODO デフォルトテクスチャを用意
+		}
+
+		// バインドする条件を満たさない場合リセットし終了
+		if (!pTexture || pTexture->GetStatus() != LoadStatus::Loaded)
+		{
+			setSRV(&s_nullSRV);
+			return;
+		}
+
+		auto srv = pTexture->GetShaderResourceView();
+		setSRV(&srv);
 	}
 
 	void MaterialAsset::BindSampler(ID3D11DeviceContext* pContext, const SamplerList& samplerList, ShaderAsset* pShader, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, const std::string& name, ShaderType type)

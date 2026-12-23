@@ -32,6 +32,9 @@ private:
 	// ジャンプ可能フラグ
 	bool m_canJump;
 
+	// 残りの次元変更回数
+	int m_changeCount;
+
 public:
 
 	Player(RHEngine::IComponentOwner* owner);
@@ -51,6 +54,12 @@ public:
 
 	// 2Dかどうか
 	bool Is2D() const { return m_is2D; }
+
+	// 変更可能回数の取得
+	int GetChangeCount() const { return m_changeCount; }
+
+	// 変更可能回数のセット
+	void  SetChangeCount(int count) { m_changeCount = count; }
 
 private:
 

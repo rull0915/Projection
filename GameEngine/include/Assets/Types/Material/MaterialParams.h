@@ -13,11 +13,14 @@
 
 #include "Assets/Objects/Handle.h"
 #include "Assets/Types/Texture.h"
+#include "Assets/Types/RenderTargetAsset.h"
 #include "Assets/Types/Shader/SamplerType.h"
 #include "Assets/Types/Shader/ShaderParam.h"
 
 namespace RHEngine
 {
+	using TextureVariant = std::variant<Handle<Texture>, Handle<RenderTargetAsset>>;
+
 	/**
 	 * @brief 対応する型を全て扱うvariant型
 	 */
@@ -28,7 +31,7 @@ namespace RHEngine
 		DirectX::SimpleMath::Vector4,
 		DirectX::SimpleMath::Color,
 		DirectX::SimpleMath::Matrix,
-		Handle<Texture>,
+		TextureVariant,
 		SamplerType
 	>;
 
@@ -57,7 +60,7 @@ namespace RHEngine
 				return ShaderParamType::Float4;
 			else if constexpr (std::is_same_v<T, DirectX::SimpleMath::Matrix>)
 				return ShaderParamType::Float4x4;
-			else if constexpr (std::is_same_v<T, Handle<Texture>>)
+			else if constexpr (std::is_same_v<T, TextureVariant>)
 				return ShaderParamType::Texture2D;
 			else if constexpr (std::is_same_v<T, SamplerType>)
 				return ShaderParamType::Sampler;
