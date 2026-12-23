@@ -3,8 +3,40 @@
     "DomainShader": null,
     "GeometryShader": null,
     "HullShader": null,
-    "PSHandle": 15641837549725488850,
-    "PixelShader": null,
+    "PSHandle": 8785055372472803291,
+    "PixelShader": [
+        {
+            "Name": "Intensity",
+            "Type": "Float",
+            "Value": 0.0010000000474974513
+        },
+        {
+            "Name": "Offset",
+            "Type": "Float2",
+            "Value": [
+                7.099999904632568,
+                5.0
+            ]
+        },
+        {
+            "Name": "Padding",
+            "Type": "Float",
+            "Value": 0.0
+        },
+        {
+            "Name": "Texture",
+            "Type": "Texture2D",
+            "Value": {
+                "Type": "Handle<Texture>",
+                "Value": 0
+            }
+        },
+        {
+            "Name": "TextureSampler",
+            "Type": "Sampler",
+            "Value": "None"
+        }
+    ],
     "VSHandle": 0,
     "VertexShader": null
 }

@@ -2,7 +2,61 @@
     "World": {
         "GameObjects": [
             {
-                "Children": [],
+                "Children": [
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_localPosition": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_localRotation": [
+                                        0.0,
+                                        0.0,
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "m_localScale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "Type": "Transform",
+                                "UUID": 14014218975559756969
+                            },
+                            {
+                                "Data": {
+                                    "m_backColor": [
+                                        0.0,
+                                        0.0,
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "m_farZ": 1000.0,
+                                    "m_fov": 0.7853981852531433,
+                                    "m_isActive": true,
+                                    "m_materialHandle": 0,
+                                    "m_nearZ": -1000.0,
+                                    "m_projectionType": "Orthographic",
+                                    "m_renderTarget": 3058916678081418836,
+                                    "m_size": 7.5
+                                },
+                                "Type": "StandardCamera",
+                                "UUID": 14034021406569067694
+                            }
+                        ],
+                        "IsWorld": true,
+                        "UUID": 171960229339870129,
+                        "m_isActive": true,
+                        "m_name": "SubCamera",
+                        "m_tag": ""
+                    }
+                ],
                 "Components": [
                     {
                         "Data": {
@@ -1487,6 +1541,68 @@
                         "UUID": 5329078184427498410,
                         "m_isActive": true,
                         "m_name": "ChangeCounter",
+                        "m_tag": ""
+                    },
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_anchor": [
+                                        0.949999988079071,
+                                        0.10000000149011612
+                                    ],
+                                    "m_anchoredPosition": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_isActive": true,
+                                    "m_pivot": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "m_rotation": 0.0,
+                                    "m_scale": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "m_size": [
+                                        300.0,
+                                        300.0
+                                    ]
+                                },
+                                "Type": "RectTransform",
+                                "UUID": 4840126368006134505
+                            },
+                            {
+                                "Data": {
+                                    "m_color": [
+                                        1.0,
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "m_isActive": true,
+                                    "m_material": 0,
+                                    "m_mulColor": [
+                                        1.0,
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "m_raycastTarget": true,
+                                    "m_renderTarget": 3058916678081418836,
+                                    "m_texture": 0,
+                                    "m_textureType": "RenderTarget"
+                                },
+                                "Type": "ImageUI",
+                                "UUID": 11510093159320644488
+                            }
+                        ],
+                        "IsWorld": false,
+                        "UUID": 14577488684582129890,
+                        "m_isActive": true,
+                        "m_name": " ConceptualDrawing",
                         "m_tag": ""
                     }
                 ],

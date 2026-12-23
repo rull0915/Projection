@@ -292,6 +292,7 @@
     <FxCompile Include="Shaders\Skybox.ps.hlsl" />
     <FxCompile Include="Shaders\SpriteRenderer.ps.hlsl" />
     <FxCompile Include="Shaders\SpriteRenderer.vs.hlsl" />
+    <FxCompile Include="Shaders\GlayScale.ps.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Manifest Include="settings.manifest" />
