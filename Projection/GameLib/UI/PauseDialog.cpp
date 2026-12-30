@@ -11,6 +11,7 @@ PauseDialog::PauseDialog(RHEngine::IComponentOwner* own)
 	: Dialog(own)
 	, m_openEasing{}
 	, m_closeEasing{}
+	, m_useScaledTime{ true }
 	, m_rectTransform{ nullptr }
 	, m_transTime{ 0 }
 	, m_expType{ Expansion::X }
@@ -20,6 +21,7 @@ PauseDialog::PauseDialog(RHEngine::IComponentOwner* own)
 {
 	ADD_PROPERTY(PauseDialog, m_openEasing);
 	ADD_PROPERTY(PauseDialog, m_closeEasing);
+	ADD_PROPERTY(PauseDialog, m_useScaledTime);
 	ADD_PROPERTY(PauseDialog, m_transTime);
 	ADD_PROPERTY(PauseDialog, m_expType);
 }
@@ -38,13 +40,15 @@ void PauseDialog::Start()
 
 void PauseDialog::Update(const RHEngine::GameTimer & gameTimer)
 {
+	float elapsedTime = m_useScaledTime ? gameTimer.GetElapsedTime() : gameTimer.GetUnScaledElapsedTime();
+
 	// モードによって変更
 	switch (m_currentMode)
 	{
 	case PauseDialog::Mode::Showing:
 
 		// 時間を加算
-		m_currentTime += gameTimer.GetElapsedTime();
+		m_currentTime += elapsedTime;
 
 		// クランプ
 		m_currentTime = std::clamp(m_currentTime, 0.0f, m_transTime);
@@ -63,7 +67,7 @@ void PauseDialog::Update(const RHEngine::GameTimer & gameTimer)
 	case PauseDialog::Mode::Hiding:
 		
 		// 時間を減算
-		m_currentTime -= gameTimer.GetElapsedTime();
+		m_currentTime -= elapsedTime;
 
 		// クランプ
 		m_currentTime = std::clamp(m_currentTime, 0.0f, m_transTime);

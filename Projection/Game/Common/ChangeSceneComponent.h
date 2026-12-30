@@ -25,9 +25,6 @@ private:
 	/** @brief シーンを変更するボタンの参照 */
 	RHEngine::Ref<RHEngine::ButtonUI> m_button;
 
-	/** @brief コントローラー操作を表示するUI */
-	RHEngine::Ref<RHEngine::GameObject> m_padUI;
-
 	/** @brief 遷移するシーン名 */
 	std::string m_targetScene;
 

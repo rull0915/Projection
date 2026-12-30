@@ -9,6 +9,7 @@
 
 #include <array>
 
+#include "Settings/WorldSetting2D.h"
 #include "Components/World/RigidBody/RigidBody.h"
 #include "Components/World/RigidBody/RigidBody2D.h"
 #include "GameLib/Colliders/ConvexPolygonCollider2D.h"
@@ -16,7 +17,7 @@
 
 using namespace RHEngine;
 
-void ChangeColliderComponent::Change3DTo2D(CameraBase* pCamera)
+void ChangeColliderComponent::Change3DTo2D()
 {
 	// 変換
 	for (auto& component : GetOwn()->GetComponents<ColliderBase>())
@@ -30,10 +31,7 @@ void ChangeColliderComponent::Change3DTo2D(CameraBase* pCamera)
 		if (collider->IsTrigger()) continue;
 
 		// 2Dコライダーを生成
-		Create2DColliderFrom3D(pCamera, collider);
-
-		// 物理マテリアルを共有
-		// cl2D->SetPhysicsMaterial(collider->GetPhysicsMaterial());
+		Create2DColliderFrom3D(collider);
 	}
 
 	// 3D物理挙動を無効化
@@ -53,12 +51,6 @@ void ChangeColliderComponent::Change2DTo3D()
 
 	owner->RemoveComponents<ColliderBase2D>();
 
-	// 3Dコライダーを再有効化
-	for (auto& component : GetOwn()->GetComponents<ColliderBase>())
-	{
-		component->SetActive(true);
-	}
-
 	// 2D物理挙動を削除する
 	if (RigidBody* rid = GetOwn()->GetComponent<RigidBody>())
 	{
@@ -66,15 +58,21 @@ void ChangeColliderComponent::Change2DTo3D()
 
 		static_cast<GameObject*>(GetOwn())->RemoveComponents<RigidBody2D>();
 	}	
+
+	// 3Dコライダーを再有効化
+	for (auto& component : GetOwn()->GetComponents<ColliderBase>())
+	{
+		component->SetActive(true);
+	}
 }
 
-ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(CameraBase* pCamera, ColliderBase* p3DCol)
+ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(ColliderBase* p3DCol)
 {
 	// 所有者を取得
 	GameObject* owner = static_cast<GameObject*>(p3DCol->GetOwn());
 
-	DirectX::SimpleMath::Vector3 xAxis = pCamera->GetInverseView().Right();
-	DirectX::SimpleMath::Vector3 yAxis = pCamera->GetInverseView().Up();
+	DirectX::SimpleMath::Vector3 xAxis = WorldSetting2D::Instance().GetXAxis();//pCamera->GetInverseView().Right();
+	DirectX::SimpleMath::Vector3 yAxis = WorldSetting2D::Instance().GetYAxis();//pCamera->GetInverseView().Up();
 
 	// 3次元から2次元へ座標変換するラムダ式
 	auto world3DToLocal2D = [&xAxis, &yAxis](DirectX::SimpleMath::Vector3 point) -> DirectX::SimpleMath::Vector2
@@ -86,20 +84,18 @@ ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(CameraBase* pCam
 			};
 		};
 
+	// offset
+	DirectX::SimpleMath::Vector3 offset = p3DCol->GetLocalCenterPos();
+
 	if (SphereCollider* sphere3D = dynamic_cast<SphereCollider*>(p3DCol))
 	{
 		// 円コライダーを生成する
 		CircleCollider2D* circle2D = owner->AddComponent<CircleCollider2D>();
 
-		// 半径を設定
+		// 設定
 		circle2D->SetRadius(sphere3D->GetRadius());
-
-		// offset
-		DirectX::SimpleMath::Vector3 offset = sphere3D->GetLocalCenterPos();
-
 		circle2D->SetLocalPos(world3DToLocal2D(offset));
 
-		// 生成したコライダーを返す
 		return circle2D;
 	}
 
@@ -108,10 +104,7 @@ ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(CameraBase* pCam
 	{
 		// 2点を2D座標に変換
 		std::pair<DirectX::SimpleMath::Vector3, DirectX::SimpleMath::Vector3> points3D = capsule3D->GetPoints();
-		std::pair<DirectX::SimpleMath::Vector2, DirectX::SimpleMath::Vector2> points2D =
-		{
-			world3DToLocal2D(points3D.first), world3DToLocal2D(points3D.second)
-		};
+		std::pair<DirectX::SimpleMath::Vector2, DirectX::SimpleMath::Vector2> points2D = { world3DToLocal2D(points3D.first), world3DToLocal2D(points3D.second) };
 
 		// 2点から軸ベクトルを求める
 		DirectX::SimpleMath::Vector2 axis2D = points2D.second - points2D.first;
@@ -126,6 +119,7 @@ ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(CameraBase* pCam
 		// 2点からカプセルの高さを求める
 		float height = (points2D.second - points2D.first).Length() + radius * 2;
 
+		// カプセルコライダーを生成する
 		CapsuleCollider2D* capsule2D = owner->AddComponent<CapsuleCollider2D>();
 
 		// 設定
@@ -133,10 +127,6 @@ ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(CameraBase* pCam
 		capsule2D->SetHeight(height);
 		capsule2D->SetRotation(angle);
 		capsule2D->SetAxis(CapsuleCollider2D::AxisType2D::Horizontal);
-
-		// offset
-		DirectX::SimpleMath::Vector3 offset = capsule3D->GetLocalCenterPos();
-
 		capsule2D->SetLocalPos(world3DToLocal2D(offset));
 
 		return capsule2D;
@@ -145,12 +135,9 @@ ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(CameraBase* pCam
 	// ボックスの場合 六角形を生成する
 	else if (BoxCollider* box3D = dynamic_cast<BoxCollider*>(p3DCol))
 	{
-		DirectX::SimpleMath::Vector3
-			xLocalAxis = box3D->GetXAxis(),
-			yLocalAxis = box3D->GetYAxis(),
-			zlocalAxis = box3D->GetZAxis();
+		DirectX::SimpleMath::Vector3 xLocalAxis = box3D->GetXAxis(), yLocalAxis = box3D->GetYAxis(), zlocalAxis = box3D->GetZAxis();
 
-		// 角の8つ、中心の1つを投影した9点を取得
+		// 角の8つを投影した8点を取得
 		std::array<DirectX::SimpleMath::Vector2, 8> points;
 
 		for (size_t i = 0; i < 8; ++i)
@@ -161,9 +148,7 @@ ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(CameraBase* pCam
 			if (i % 4 == 3) bit--;
 
 			// 3bitを各軸が+かどうかとして扱う
-			bool xPositive = bit & 0b100;
-			bool yPositive = bit & 0b010;
-			bool zPositive = bit & 0b001;
+			bool xPositive = bit & 0b100, yPositive = bit & 0b010, zPositive = bit & 0b001;
 
 			DirectX::SimpleMath::Vector3 halfSize = box3D->GetHalfSize();
 
@@ -179,7 +164,6 @@ ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(CameraBase* pCam
 		}
 
 		// 最も中心に近い点とその反対側にある点を含めないようにする
-
 		size_t index = 0;
 		float min = FLT_MAX;
 
@@ -222,10 +206,6 @@ ColliderBase2D* ChangeColliderComponent::Create2DColliderFrom3D(CameraBase* pCam
 
 		// 必ず時計回りになるように補正
 		collider->CorrectionClockWise();
-
-		// offset
-		DirectX::SimpleMath::Vector3 offset = box3D->GetLocalCenterPos();
-
 		collider->SetLocalPos(world3DToLocal2D(offset));
 
 		return collider;

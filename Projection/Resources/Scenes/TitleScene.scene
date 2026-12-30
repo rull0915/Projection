@@ -154,13 +154,10 @@
                     },
                     {
                         "Data": {
-                            "m_audioSource": 12830094089929852614,
                             "m_exitAcceptButton": 16394497281606053557,
                             "m_exitButton": 1143490978386297670,
                             "m_exitCancelButton": 16135387645457378905,
                             "m_isActive": true,
-                            "m_padUI": 7358433185221585371,
-                            "m_padUIOnDialog": 5364094117117561410,
                             "m_playButton": 11583641026450988154,
                             "m_quitDialog": 6016925122333443752,
                             "m_targetScene": "Select"
@@ -177,6 +174,20 @@
                         },
                         "Type": "DialogController",
                         "UUID": 14480316344142569886
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_targets": {
+                                "array": [
+                                    5364094117117561410,
+                                    7358433185221585371
+                                ],
+                                "size": 2
+                            }
+                        },
+                        "Type": "ControllerUI",
+                        "UUID": 12617374501167005476
                     }
                 ],
                 "IsWorld": true,
@@ -1260,7 +1271,8 @@
                                         "m_kind": "Quart",
                                         "m_type": "Out"
                                     },
-                                    "m_transTime": 0.30000001192092896
+                                    "m_transTime": 0.30000001192092896,
+                                    "m_useScaledTime": true
                                 },
                                 "Type": "PauseDialog",
                                 "UUID": 6016925122333443752
@@ -1923,6 +1935,60 @@
                 "UUID": 4590201319833438816,
                 "m_isActive": true,
                 "m_name": "SpotLight",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 8972628206487372953
+                    },
+                    {
+                        "Data": {
+                            "m_audioClip": 8595878006663215280,
+                            "m_isActive": true,
+                            "m_loop": true,
+                            "m_pan": 0.0,
+                            "m_pitch": 0.0,
+                            "m_playOnStart": true,
+                            "m_use3DAudio": false,
+                            "m_volume": 1.0
+                        },
+                        "Type": "AudioSource",
+                        "UUID": 12435926347282032933
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true
+                        },
+                        "Type": "BGMPlayer",
+                        "UUID": 16399861111018477260
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 9072820597470975567,
+                "m_isActive": true,
+                "m_name": "BGMPlayer",
                 "m_tag": ""
             }
         ]

@@ -99,13 +99,13 @@
     <ClCompile Include="Game\GamePlayScene\Camera\TPSCamera.cpp">
       <Filter>Game\GamePlayScene\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="Game\GamePlayScene\ChangeDimention\ChangeColliderComponent.cpp">
+    <ClCompile Include="Game\GamePlayScene\Dimention\ChangeColliderComponent.cpp">
       <Filter>Game\GamePlayScene\ChangeDimention</Filter>
     </ClCompile>
-    <ClCompile Include="Game\GamePlayScene\ChangeDimention\DepthCorrection.cpp">
+    <ClCompile Include="Game\GamePlayScene\Dimention\DepthCorrection.cpp">
       <Filter>Game\GamePlayScene\ChangeDimention</Filter>
     </ClCompile>
-    <ClCompile Include="Game\GamePlayScene\ChangeDimention\DimentionManager.cpp">
+    <ClCompile Include="Game\GamePlayScene\Dimention\DimentionManager.cpp">
       <Filter>Game\GamePlayScene\ChangeDimention</Filter>
     </ClCompile>
     <ClCompile Include="Game\GamePlayScene\Effect\ClearEffect.cpp">
@@ -160,6 +160,10 @@
     <ClCompile Include="GameLib\GameMath\EasingTestComponent.cpp" />
     <ClCompile Include="Game\GamePlayScene\Stage\Components\DimentionChangeItem.cpp" />
     <ClCompile Include="Game\GamePlayScene\UI\UIManager.cpp" />
+    <ClCompile Include="GameLib\Components\PathBase.cpp" />
+    <ClCompile Include="Game\GamePlayScene\Dimention\DimentionPreview.cpp" />
+    <ClCompile Include="Game\TitleScene\BGMPlayer.cpp" />
+    <ClCompile Include="GameLib\UI\ControllerUI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\ClearScene\SwingComponent.h">
@@ -189,13 +193,13 @@
     <ClInclude Include="Game\GamePlayScene\Camera\TPSCamera.h">
       <Filter>Game\GamePlayScene\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="Game\GamePlayScene\ChangeDimention\ChangeColliderComponent.h">
+    <ClInclude Include="Game\GamePlayScene\Dimention\ChangeColliderComponent.h">
       <Filter>Game\GamePlayScene\ChangeDimention</Filter>
     </ClInclude>
-    <ClInclude Include="Game\GamePlayScene\ChangeDimention\DepthCorrection.h">
+    <ClInclude Include="Game\GamePlayScene\Dimention\DepthCorrection.h">
       <Filter>Game\GamePlayScene\ChangeDimention</Filter>
     </ClInclude>
-    <ClInclude Include="Game\GamePlayScene\ChangeDimention\DimentionManager.h">
+    <ClInclude Include="Game\GamePlayScene\Dimention\DimentionManager.h">
       <Filter>Game\GamePlayScene\ChangeDimention</Filter>
     </ClInclude>
     <ClInclude Include="Game\GamePlayScene\Effect\ClearEffect.h">
@@ -259,6 +263,11 @@
     <ClInclude Include="GameLib\GameMath\EasingTestComponent.h" />
     <ClInclude Include="Game\GamePlayScene\Stage\Components\DimentionChangeItem.h" />
     <ClInclude Include="Game\GamePlayScene\UI\UIManager.h" />
+    <ClInclude Include="GameLib\Components\PathBase.h" />
+    <ClInclude Include="Game\GamePlayScene\Dimention\DimentionPreview.h" />
+    <ClInclude Include="Game\GamePlayScene\Dimention\Dimention.h" />
+    <ClInclude Include="Game\TitleScene\BGMPlayer.h" />
+    <ClInclude Include="GameLib\UI\ControllerUI.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="resource.rc" />

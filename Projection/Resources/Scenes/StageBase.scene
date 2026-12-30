@@ -1,0 +1,1558 @@
+{
+    "World": {
+        "GameObjects": [
+            {
+                "Children": [
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_localPosition": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_localRotation": [
+                                        0.0,
+                                        0.0,
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "m_localScale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "Type": "Transform",
+                                "UUID": 14014218975559756969
+                            },
+                            {
+                                "Data": {
+                                    "m_backColor": [
+                                        0.0,
+                                        0.0,
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "m_farZ": 1000.0,
+                                    "m_fov": 0.7853981852531433,
+                                    "m_isActive": true,
+                                    "m_materialHandle": 0,
+                                    "m_nearZ": -1000.0,
+                                    "m_projectionType": "Orthographic",
+                                    "m_renderTarget": 3058916678081418836,
+                                    "m_size": 7.5
+                                },
+                                "Type": "StandardCamera",
+                                "UUID": 14034021406569067694
+                            }
+                        ],
+                        "IsWorld": true,
+                        "UUID": 171960229339870129,
+                        "m_isActive": true,
+                        "m_name": "SubCamera",
+                        "m_tag": ""
+                    }
+                ],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                -6.51542329788208,
+                                3.101048469543457,
+                                -6.3838982582092285
+                            ],
+                            "m_localRotation": [
+                                -0.14994576573371887,
+                                -0.5321038961410522,
+                                -0.11120398342609406,
+                                0.8258422613143921
+                            ],
+                            "m_localScale": [
+                                0.9999813437461853,
+                                0.999991774559021,
+                                0.9999897480010986
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 7420760849011879344
+                    },
+                    {
+                        "Data": {
+                            "m_backColor": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "m_farZ": 50.0,
+                            "m_isActive": true,
+                            "m_materialHandle": 0,
+                            "m_nearZ": 0.10000000149011612,
+                            "m_negativeNearClip": -100.0,
+                            "m_renderTarget": 0
+                        },
+                        "Type": "ProjectionSmoothCamera",
+                        "UUID": 14834744959812529169
+                    },
+                    {
+                        "Data": {
+                            "m_distance": 5.0,
+                            "m_isActive": false,
+                            "m_pTargetTransform": 9817638076035830732,
+                            "m_sensitivity": 0.5
+                        },
+                        "Type": "TPSCamera",
+                        "UUID": 7106368356783589696
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_material": 9871217458187851018
+                        },
+                        "Type": "SkyboxComponent",
+                        "UUID": 14669764373506109476
+                    },
+                    {
+                        "Data": {
+                            "m_angleVelocity": 0.800000011920929,
+                            "m_fallVelocity": 2.799999952316284,
+                            "m_finalAngle": 0.0,
+                            "m_initialHeight": 9.300000190734863,
+                            "m_isActive": true,
+                            "m_offset": [
+                                0.0,
+                                0.0,
+                                -2.5
+                            ],
+                            "m_radius": 7.5,
+                            "m_targetTransform": 9817638076035830732
+                        },
+                        "Type": "StartCamera",
+                        "UUID": 725856033158121202
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true
+                        },
+                        "Type": "AudioListener",
+                        "UUID": 469784483505241153
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": false,
+                            "m_player": 9223197463085659886,
+                            "m_playerLayer": 10
+                        },
+                        "Type": "CameraCorrection",
+                        "UUID": 2413259782108509379
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 14345861942996533245,
+                "m_isActive": true,
+                "m_name": "MainCamera",
+                "m_tag": ""
+            },
+            {
+                "Children": [
+                    {
+                        "Children": [
+                            {
+                                "Children": [],
+                                "Components": [
+                                    {
+                                        "Data": {
+                                            "m_isActive": true,
+                                            "m_localPosition": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "m_localRotation": [
+                                                -0.0,
+                                                0.0,
+                                                -0.0,
+                                                1.0
+                                            ],
+                                            "m_localScale": [
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ]
+                                        },
+                                        "Type": "Transform",
+                                        "UUID": 7721003832461264186
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_isActive": true,
+                                            "m_mesh": 10713994547369882903
+                                        },
+                                        "Type": "MeshFilter",
+                                        "UUID": 16257286840272048241
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_isActive": true,
+                                            "m_materials": {
+                                                "array": [
+                                                    17249904409961210851
+                                                ],
+                                                "size": 1
+                                            }
+                                        },
+                                        "Type": "MeshRenderer",
+                                        "UUID": 1647433385424310203
+                                    }
+                                ],
+                                "IsWorld": true,
+                                "UUID": 17218043847883131583,
+                                "m_isActive": true,
+                                "m_name": "Cube",
+                                "m_tag": ""
+                            },
+                            {
+                                "Children": [],
+                                "Components": [
+                                    {
+                                        "Data": {
+                                            "m_isActive": true,
+                                            "m_localPosition": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "m_localRotation": [
+                                                -0.0,
+                                                0.0,
+                                                -0.0,
+                                                1.0
+                                            ],
+                                            "m_localScale": [
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ]
+                                        },
+                                        "Type": "Transform",
+                                        "UUID": 190020197781491357
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_isActive": true,
+                                            "m_mesh": 835734645226916863
+                                        },
+                                        "Type": "MeshFilter",
+                                        "UUID": 14476005830591104847
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_isActive": true,
+                                            "m_materials": {
+                                                "array": [
+                                                    17249904409961210851
+                                                ],
+                                                "size": 1
+                                            }
+                                        },
+                                        "Type": "MeshRenderer",
+                                        "UUID": 15301744893910301967
+                                    }
+                                ],
+                                "IsWorld": true,
+                                "UUID": 2667574358698077089,
+                                "m_isActive": true,
+                                "m_name": "Cube.001",
+                                "m_tag": ""
+                            }
+                        ],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_isActive": true,
+                                    "m_localPosition": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_localRotation": [
+                                        -0.0,
+                                        0.0,
+                                        -0.0,
+                                        1.0
+                                    ],
+                                    "m_localScale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "Type": "Transform",
+                                "UUID": 9992647970998225464
+                            }
+                        ],
+                        "IsWorld": true,
+                        "UUID": 3681524969821185115,
+                        "m_isActive": true,
+                        "m_name": "Player",
+                        "m_tag": ""
+                    }
+                ],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                0.8199902772903442,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                -0.0,
+                                0.0,
+                                -0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                0.4000000059604645,
+                                0.4000000059604645,
+                                0.4000000059604645
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 9817638076035830732
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": false
+                        },
+                        "Type": "Player",
+                        "UUID": 6143371069235020632
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": false,
+                            "m_layerNum": 10,
+                            "m_localCenterPos": [
+                                0.0,
+                                0.800000011920929,
+                                0.0
+                            ],
+                            "m_localSize": [
+                                1.2999999523162842,
+                                3.200000047683716,
+                                1.2999999523162842
+                            ],
+                            "m_needInfo": false,
+                            "m_physicsMaterial": 0
+                        },
+                        "Type": "BoxCollider",
+                        "UUID": 4881966146224764556
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isTrigger": true,
+                            "m_layerNum": 0,
+                            "m_localCenterPos": [
+                                0.0,
+                                -0.8500000238418579,
+                                0.0
+                            ],
+                            "m_localSize": [
+                                1.0,
+                                0.10000000149011612,
+                                1.0
+                            ],
+                            "m_needInfo": true,
+                            "m_physicsMaterial": 0
+                        },
+                        "Type": "BoxCollider",
+                        "UUID": 15343749207230312251
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_isStatic": false,
+                            "m_linearDamping": 0.0,
+                            "m_mass": 1.0,
+                            "m_useGravity": true
+                        },
+                        "Type": "RigidBody",
+                        "UUID": 6024552440612492593
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true
+                        },
+                        "Type": "ChangeColliderComponent",
+                        "UUID": 14515062370299847153
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true
+                        },
+                        "Type": "DepthCorrection",
+                        "UUID": 15339151388561460313
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 9223197463085659886,
+                "m_isActive": true,
+                "m_name": "Player",
+                "m_tag": "Player"
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 1010599769472231276
+                    },
+                    {
+                        "Data": {
+                            "m_camera": 14345861942996533245,
+                            "m_dimentionManager": {
+                                "m_camera": 14834744959812529169,
+                                "m_cameraObject": 14345861942996533245,
+                                "m_dimentionPreview": {
+                                    "m_acceptButton": 11999401938013644795,
+                                    "m_cancelButton": 18416096473789454805,
+                                    "m_previewDialog": 16414052387082726656
+                                },
+                                "m_player": 6143371069235020632
+                            },
+                            "m_isActive": true,
+                            "m_player": 9223197463085659886
+                        },
+                        "Type": "PlaySceneManager",
+                        "UUID": 2871725337555201163
+                    },
+                    {
+                        "Data": {
+                            "m_audioClip": 0,
+                            "m_isActive": true,
+                            "m_loop": true,
+                            "m_pan": -0.10000000149011612,
+                            "m_pitch": 0.0,
+                            "m_playOnStart": true,
+                            "m_use3DAudio": false,
+                            "m_volume": 1.0
+                        },
+                        "Type": "AudioSource",
+                        "UUID": 2585655987090600582
+                    },
+                    {
+                        "Data": {
+                            "m_claerTimeScale": 0.20000000298023224,
+                            "m_clearDialog": 2968261440911157493,
+                            "m_clearUIName": "ClearUI",
+                            "m_isActive": false,
+                            "m_toClearTime": 1.0
+                        },
+                        "Type": "ClearEffect",
+                        "UUID": 1879511817992856719
+                    },
+                    {
+                        "Data": {
+                            "m_border2D": -30.0,
+                            "m_border3D": -30.0,
+                            "m_isActive": true,
+                            "m_overSceneName": "GameOver",
+                            "m_playerName": "Player"
+                        },
+                        "Type": "GameOverComponent",
+                        "UUID": 811447796751181873
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 9170411282758126130,
+                "m_isActive": true,
+                "m_name": "Manager",
+                "m_tag": ""
+            },
+            {
+                "Children": [
+                    {
+                        "Children": [],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_anchor": [
+                                        0.5,
+                                        0.5
+                                    ],
+                                    "m_anchoredPosition": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_isActive": true,
+                                    "m_pivot": [
+                                        0.5,
+                                        0.5
+                                    ],
+                                    "m_rotation": 0.0,
+                                    "m_scale": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "m_size": [
+                                        100.0,
+                                        100.0
+                                    ]
+                                },
+                                "Type": "RectTransform",
+                                "UUID": 451306608161232471
+                            },
+                            {
+                                "Data": {
+                                    "m_color": [
+                                        0.0,
+                                        0.0,
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "m_fontHandle": 16520189307898809988,
+                                    "m_fontSize": 100.0,
+                                    "m_isActive": true,
+                                    "m_mulColor": [
+                                        1.0,
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "m_origin": [
+                                        0.5,
+                                        0.5
+                                    ],
+                                    "m_text": "クリア"
+                                },
+                                "Type": "TextUI",
+                                "UUID": 15187855612244189591
+                            },
+                            {
+                                "Data": {
+                                    "m_closeEasing": {
+                                        "m_kind": "Cubic",
+                                        "m_type": "In"
+                                    },
+                                    "m_expType": "XY",
+                                    "m_isActive": true,
+                                    "m_openEasing": {
+                                        "m_kind": "Cubic",
+                                        "m_type": "Out"
+                                    },
+                                    "m_transTime": 0.05000000074505806,
+                                    "m_useScaledTime": true
+                                },
+                                "Type": "PauseDialog",
+                                "UUID": 2968261440911157493
+                            }
+                        ],
+                        "IsWorld": false,
+                        "UUID": 15674141709594852426,
+                        "m_isActive": true,
+                        "m_name": "ClearUI",
+                        "m_tag": ""
+                    }
+                ],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_anchor": [
+                                0.5,
+                                0.5
+                            ],
+                            "m_anchoredPosition": [
+                                0.0,
+                                0.0
+                            ],
+                            "m_isActive": true,
+                            "m_pivot": [
+                                0.5,
+                                0.5
+                            ],
+                            "m_rotation": 0.0,
+                            "m_scale": [
+                                1.5,
+                                1.5
+                            ],
+                            "m_size": [
+                                1280.0,
+                                720.0
+                            ]
+                        },
+                        "Type": "RectTransform",
+                        "UUID": 13711006800793214279
+                    },
+                    {
+                        "Data": {
+                            "m_drawOrder": 0,
+                            "m_isActive": true
+                        },
+                        "Type": "Canvas",
+                        "UUID": 12485657883906474924
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_matchWidthOrHeight": 0.0,
+                            "m_mode": "ScaleWithScreenSize",
+                            "m_referenceResolution": [
+                                1280.0,
+                                720.0
+                            ],
+                            "m_scaleFactor": 1.0,
+                            "m_screenMatchMode": "MatchWidthOrHeight"
+                        },
+                        "Type": "CanvasScaler",
+                        "UUID": 14635318875896161589
+                    }
+                ],
+                "IsWorld": false,
+                "UUID": 15663685285470697736,
+                "m_isActive": true,
+                "m_name": "Canvas",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                -0.2999356687068939,
+                                0.11648061871528625,
+                                0.03692701831459999,
+                                0.9461010694503784
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 11259400656093322127
+                    },
+                    {
+                        "Data": {
+                            "m_color": [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ],
+                            "m_innerAngle": 0.7853981256484985,
+                            "m_intensity": 1.0,
+                            "m_isActive": true,
+                            "m_length": 1.0,
+                            "m_lightType": "Directional",
+                            "m_outerAngle": 0.7853981256484985,
+                            "m_radius": 1.0
+                        },
+                        "Type": "LightComponent",
+                        "UUID": 13644947517534406317
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 12637138828153648877,
+                "m_isActive": true,
+                "m_name": "DirectionalLight",
+                "m_tag": ""
+            },
+            {
+                "Children": [
+                    {
+                        "Children": [
+                            {
+                                "Children": [],
+                                "Components": [
+                                    {
+                                        "Data": {
+                                            "m_anchor": [
+                                                0.5,
+                                                0.5
+                                            ],
+                                            "m_anchoredPosition": [
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "m_isActive": true,
+                                            "m_pivot": [
+                                                1.0,
+                                                0.5
+                                            ],
+                                            "m_rotation": 0.0,
+                                            "m_scale": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_size": [
+                                                100.0,
+                                                100.0
+                                            ]
+                                        },
+                                        "Type": "RectTransform",
+                                        "UUID": 16174000564758343598
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_color": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_isActive": true,
+                                            "m_material": 0,
+                                            "m_mulColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_raycastTarget": true,
+                                            "m_renderTarget": 0,
+                                            "m_texture": 13977507990929562377,
+                                            "m_textureType": "Texture"
+                                        },
+                                        "Type": "ImageUI",
+                                        "UUID": 14743170584898176796
+                                    }
+                                ],
+                                "IsWorld": false,
+                                "UUID": 6246966271743560548,
+                                "m_isActive": true,
+                                "m_name": "IconImage",
+                                "m_tag": ""
+                            },
+                            {
+                                "Children": [],
+                                "Components": [
+                                    {
+                                        "Data": {
+                                            "m_anchor": [
+                                                0.5,
+                                                0.5
+                                            ],
+                                            "m_anchoredPosition": [
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "m_isActive": true,
+                                            "m_pivot": [
+                                                0.0,
+                                                0.5
+                                            ],
+                                            "m_rotation": 0.0,
+                                            "m_scale": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_size": [
+                                                100.0,
+                                                100.0
+                                            ]
+                                        },
+                                        "Type": "RectTransform",
+                                        "UUID": 17054362014249002521
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_color": [
+                                                0.17374515533447266,
+                                                0.3396342396736145,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_fontHandle": 16520189307898809988,
+                                            "m_fontSize": 56.0,
+                                            "m_isActive": true,
+                                            "m_mulColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_origin": [
+                                                0.0,
+                                                0.5
+                                            ],
+                                            "m_text": "10"
+                                        },
+                                        "Type": "TextUI",
+                                        "UUID": 15552618272427482581
+                                    }
+                                ],
+                                "IsWorld": false,
+                                "UUID": 4597881280402208477,
+                                "m_isActive": true,
+                                "m_name": "CountText",
+                                "m_tag": ""
+                            },
+                            {
+                                "Children": [],
+                                "Components": [
+                                    {
+                                        "Data": {
+                                            "m_anchor": [
+                                                0.5,
+                                                0.5
+                                            ],
+                                            "m_anchoredPosition": [
+                                                3.0,
+                                                3.0
+                                            ],
+                                            "m_isActive": true,
+                                            "m_pivot": [
+                                                0.0,
+                                                0.5
+                                            ],
+                                            "m_rotation": 0.0,
+                                            "m_scale": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_size": [
+                                                100.0,
+                                                100.0
+                                            ]
+                                        },
+                                        "Type": "RectTransform",
+                                        "UUID": 4124611612062360112
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_color": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_fontHandle": 16520189307898809988,
+                                            "m_fontSize": 56.0,
+                                            "m_isActive": true,
+                                            "m_mulColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_origin": [
+                                                0.0,
+                                                0.5
+                                            ],
+                                            "m_text": "10"
+                                        },
+                                        "Type": "TextUI",
+                                        "UUID": 6153369277720809196
+                                    }
+                                ],
+                                "IsWorld": false,
+                                "UUID": 4828961335150611660,
+                                "m_isActive": true,
+                                "m_name": "CounterText_Back",
+                                "m_tag": ""
+                            }
+                        ],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_anchor": [
+                                        0.15000000596046448,
+                                        0.15000000596046448
+                                    ],
+                                    "m_anchoredPosition": [
+                                        -41.79999923706055,
+                                        -18.399999618530273
+                                    ],
+                                    "m_isActive": true,
+                                    "m_pivot": [
+                                        0.5,
+                                        0.5
+                                    ],
+                                    "m_rotation": -0.05000000074505806,
+                                    "m_scale": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "m_size": [
+                                        300.0,
+                                        120.0
+                                    ]
+                                },
+                                "Type": "RectTransform",
+                                "UUID": 5478302794923904872
+                            },
+                            {
+                                "Data": {
+                                    "m_color": [
+                                        0.96138995885849,
+                                        0.96138995885849,
+                                        0.96138995885849,
+                                        0.48235294222831726
+                                    ],
+                                    "m_isActive": false,
+                                    "m_material": 0,
+                                    "m_mulColor": [
+                                        1.0,
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "m_raycastTarget": true,
+                                    "m_renderTarget": 0,
+                                    "m_texture": 16832540059583752122,
+                                    "m_textureType": "Texture"
+                                },
+                                "Type": "ImageUI",
+                                "UUID": 8544672998681449711
+                            }
+                        ],
+                        "IsWorld": false,
+                        "UUID": 5329078184427498410,
+                        "m_isActive": true,
+                        "m_name": "ChangeCounter",
+                        "m_tag": ""
+                    },
+                    {
+                        "Children": [
+                            {
+                                "Children": [],
+                                "Components": [
+                                    {
+                                        "Data": {
+                                            "m_anchor": [
+                                                0.5,
+                                                0.0
+                                            ],
+                                            "m_anchoredPosition": [
+                                                0.0,
+                                                7.5
+                                            ],
+                                            "m_isActive": true,
+                                            "m_pivot": [
+                                                0.5,
+                                                0.0
+                                            ],
+                                            "m_rotation": 0.0,
+                                            "m_scale": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_size": [
+                                                720.0,
+                                                405.0
+                                            ]
+                                        },
+                                        "Type": "RectTransform",
+                                        "UUID": 4840126368006134505
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_color": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_isActive": true,
+                                            "m_material": 0,
+                                            "m_mulColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_raycastTarget": true,
+                                            "m_renderTarget": 3058916678081418836,
+                                            "m_texture": 0,
+                                            "m_textureType": "RenderTarget"
+                                        },
+                                        "Type": "ImageUI",
+                                        "UUID": 11510093159320644488
+                                    }
+                                ],
+                                "IsWorld": false,
+                                "UUID": 14577488684582129890,
+                                "m_isActive": true,
+                                "m_name": " ConceptualDrawing",
+                                "m_tag": ""
+                            },
+                            {
+                                "Children": [],
+                                "Components": [
+                                    {
+                                        "Data": {
+                                            "m_anchor": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_anchoredPosition": [
+                                                -7.5,
+                                                -7.5
+                                            ],
+                                            "m_isActive": true,
+                                            "m_pivot": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_rotation": 0.0,
+                                            "m_scale": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_size": [
+                                                357.5,
+                                                55.0
+                                            ]
+                                        },
+                                        "Type": "RectTransform",
+                                        "UUID": 510425396686892463
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_color": [
+                                                0.3088803291320801,
+                                                0.3675856590270996,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_isActive": true,
+                                            "m_material": 0,
+                                            "m_mulColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_raycastTarget": true,
+                                            "m_renderTarget": 0,
+                                            "m_texture": 16832540059583752122,
+                                            "m_textureType": "Texture"
+                                        },
+                                        "Type": "ImageUI",
+                                        "UUID": 12637929804763706226
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_color": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_fontHandle": 16520189307898809988,
+                                            "m_fontSize": 24.0,
+                                            "m_isActive": true,
+                                            "m_mulColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_origin": [
+                                                0.5,
+                                                0.5
+                                            ],
+                                            "m_text": "Accept"
+                                        },
+                                        "Type": "TextUI",
+                                        "UUID": 17327215840741486667
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_hoverdColor": [
+                                                0.9215686321258545,
+                                                0.9215686321258545,
+                                                0.9215686321258545,
+                                                1.0
+                                            ],
+                                            "m_isActive": true,
+                                            "m_normalColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_pressedColor": [
+                                                0.75,
+                                                0.75,
+                                                0.75,
+                                                1.0
+                                            ]
+                                        },
+                                        "Type": "ButtonUI",
+                                        "UUID": 11999401938013644795
+                                    }
+                                ],
+                                "IsWorld": false,
+                                "UUID": 8186606642337218701,
+                                "m_isActive": true,
+                                "m_name": "AcceptButton",
+                                "m_tag": ""
+                            },
+                            {
+                                "Children": [
+                                    {
+                                        "Children": [],
+                                        "Components": [
+                                            {
+                                                "Data": {
+                                                    "m_anchor": [
+                                                        0.5,
+                                                        0.5
+                                                    ],
+                                                    "m_anchoredPosition": [
+                                                        -2.0,
+                                                        -2.0
+                                                    ],
+                                                    "m_isActive": true,
+                                                    "m_pivot": [
+                                                        0.5,
+                                                        0.5
+                                                    ],
+                                                    "m_rotation": 0.0,
+                                                    "m_scale": [
+                                                        1.0,
+                                                        1.0
+                                                    ],
+                                                    "m_size": [
+                                                        100.0,
+                                                        100.0
+                                                    ]
+                                                },
+                                                "Type": "RectTransform",
+                                                "UUID": 9565245703332728235
+                                            },
+                                            {
+                                                "Data": {
+                                                    "m_color": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ],
+                                                    "m_fontHandle": 16520189307898809988,
+                                                    "m_fontSize": 48.0,
+                                                    "m_isActive": true,
+                                                    "m_mulColor": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ],
+                                                    "m_origin": [
+                                                        0.5,
+                                                        0.5
+                                                    ],
+                                                    "m_text": "Preview"
+                                                },
+                                                "Type": "TextUI",
+                                                "UUID": 58415160713945580
+                                            }
+                                        ],
+                                        "IsWorld": false,
+                                        "UUID": 12619986674307563558,
+                                        "m_isActive": true,
+                                        "m_name": "PreviewText",
+                                        "m_tag": ""
+                                    }
+                                ],
+                                "Components": [
+                                    {
+                                        "Data": {
+                                            "m_anchor": [
+                                                1.0,
+                                                0.0
+                                            ],
+                                            "m_anchoredPosition": [
+                                                -75.69999694824219,
+                                                18.700000762939453
+                                            ],
+                                            "m_isActive": true,
+                                            "m_pivot": [
+                                                0.5,
+                                                0.5
+                                            ],
+                                            "m_rotation": 0.20000000298023224,
+                                            "m_scale": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_size": [
+                                                100.0,
+                                                100.0
+                                            ]
+                                        },
+                                        "Type": "RectTransform",
+                                        "UUID": 13169724552928087485
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_color": [
+                                                0.39051252603530884,
+                                                0.2857142686843872,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_fontHandle": 16520189307898809988,
+                                            "m_fontSize": 48.0,
+                                            "m_isActive": true,
+                                            "m_mulColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_origin": [
+                                                0.5,
+                                                0.5
+                                            ],
+                                            "m_text": "Preview"
+                                        },
+                                        "Type": "TextUI",
+                                        "UUID": 11319637380170709082
+                                    }
+                                ],
+                                "IsWorld": false,
+                                "UUID": 853969583517938057,
+                                "m_isActive": true,
+                                "m_name": "PreviewTextShadow",
+                                "m_tag": ""
+                            },
+                            {
+                                "Children": [],
+                                "Components": [
+                                    {
+                                        "Data": {
+                                            "m_anchor": [
+                                                0.0,
+                                                1.0
+                                            ],
+                                            "m_anchoredPosition": [
+                                                7.5,
+                                                -7.5
+                                            ],
+                                            "m_isActive": true,
+                                            "m_pivot": [
+                                                0.0,
+                                                1.0
+                                            ],
+                                            "m_rotation": 0.0,
+                                            "m_scale": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_size": [
+                                                357.5,
+                                                55.0
+                                            ]
+                                        },
+                                        "Type": "RectTransform",
+                                        "UUID": 8235923202931927937
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_color": [
+                                                1.0,
+                                                0.21235519647598267,
+                                                0.21235519647598267,
+                                                1.0
+                                            ],
+                                            "m_isActive": true,
+                                            "m_material": 0,
+                                            "m_mulColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_raycastTarget": true,
+                                            "m_renderTarget": 0,
+                                            "m_texture": 16832540059583752122,
+                                            "m_textureType": "Texture"
+                                        },
+                                        "Type": "ImageUI",
+                                        "UUID": 11023648745191584142
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_color": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_fontHandle": 16520189307898809988,
+                                            "m_fontSize": 24.0,
+                                            "m_isActive": true,
+                                            "m_mulColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_origin": [
+                                                0.5,
+                                                0.5
+                                            ],
+                                            "m_text": "Cancel"
+                                        },
+                                        "Type": "TextUI",
+                                        "UUID": 12907676359365445833
+                                    },
+                                    {
+                                        "Data": {
+                                            "m_hoverdColor": [
+                                                0.9215686321258545,
+                                                0.9215686321258545,
+                                                0.9215686321258545,
+                                                1.0
+                                            ],
+                                            "m_isActive": true,
+                                            "m_normalColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "m_pressedColor": [
+                                                0.75,
+                                                0.75,
+                                                0.75,
+                                                1.0
+                                            ]
+                                        },
+                                        "Type": "ButtonUI",
+                                        "UUID": 18416096473789454805
+                                    }
+                                ],
+                                "IsWorld": false,
+                                "UUID": 6034572156041714997,
+                                "m_isActive": true,
+                                "m_name": "CancelButton",
+                                "m_tag": ""
+                            }
+                        ],
+                        "Components": [
+                            {
+                                "Data": {
+                                    "m_anchor": [
+                                        0.5,
+                                        0.5
+                                    ],
+                                    "m_anchoredPosition": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "m_isActive": true,
+                                    "m_pivot": [
+                                        0.5,
+                                        0.5
+                                    ],
+                                    "m_rotation": 0.0,
+                                    "m_scale": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "m_size": [
+                                        735.0,
+                                        480.0
+                                    ]
+                                },
+                                "Type": "RectTransform",
+                                "UUID": 1058328468321147871
+                            },
+                            {
+                                "Data": {
+                                    "m_color": [
+                                        0.7451737523078918,
+                                        0.7451737523078918,
+                                        0.7451737523078918,
+                                        1.0
+                                    ],
+                                    "m_isActive": true,
+                                    "m_material": 0,
+                                    "m_mulColor": [
+                                        1.0,
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "m_raycastTarget": true,
+                                    "m_renderTarget": 0,
+                                    "m_texture": 16832540059583752122,
+                                    "m_textureType": "Texture"
+                                },
+                                "Type": "ImageUI",
+                                "UUID": 8640375017915127849
+                            },
+                            {
+                                "Data": {
+                                    "m_closeEasing": {
+                                        "m_kind": "Cubic",
+                                        "m_type": "In"
+                                    },
+                                    "m_expType": "XY",
+                                    "m_isActive": true,
+                                    "m_openEasing": {
+                                        "m_kind": "Back",
+                                        "m_type": "Out"
+                                    },
+                                    "m_transTime": 0.5,
+                                    "m_useScaledTime": false
+                                },
+                                "Type": "PauseDialog",
+                                "UUID": 16414052387082726656
+                            }
+                        ],
+                        "IsWorld": false,
+                        "UUID": 8935120483874078555,
+                        "m_isActive": true,
+                        "m_name": "Back",
+                        "m_tag": ""
+                    }
+                ],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_anchor": [
+                                0.5,
+                                0.5
+                            ],
+                            "m_anchoredPosition": [
+                                0.0,
+                                0.0
+                            ],
+                            "m_isActive": true,
+                            "m_pivot": [
+                                0.5,
+                                0.5
+                            ],
+                            "m_rotation": 0.0,
+                            "m_scale": [
+                                1.5,
+                                1.5
+                            ],
+                            "m_size": [
+                                1280.0,
+                                720.0
+                            ]
+                        },
+                        "Type": "RectTransform",
+                        "UUID": 3723630033446514290
+                    },
+                    {
+                        "Data": {
+                            "m_drawOrder": 0,
+                            "m_isActive": true
+                        },
+                        "Type": "Canvas",
+                        "UUID": 15760785855257085234
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_matchWidthOrHeight": 0.0,
+                            "m_mode": "ScaleWithScreenSize",
+                            "m_referenceResolution": [
+                                1280.0,
+                                720.0
+                            ],
+                            "m_scaleFactor": 1.0,
+                            "m_screenMatchMode": "MatchWidthOrHeight"
+                        },
+                        "Type": "CanvasScaler",
+                        "UUID": 3262553664229988326
+                    }
+                ],
+                "IsWorld": false,
+                "UUID": 16209805052681676735,
+                "m_isActive": true,
+                "m_name": "UICanvas",
+                "m_tag": ""
+            },
+            {
+                "Children": [],
+                "Components": [
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_localPosition": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "m_localRotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "m_localScale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "Type": "Transform",
+                        "UUID": 3444792982338590470
+                    },
+                    {
+                        "Data": {
+                            "m_counterTexts": {
+                                "array": [
+                                    15552618272427482581,
+                                    6153369277720809196
+                                ],
+                                "size": 2
+                            },
+                            "m_isActive": true,
+                            "m_playerComponent": 6143371069235020632
+                        },
+                        "Type": "UIManager",
+                        "UUID": 17008450653795614157
+                    }
+                ],
+                "IsWorld": true,
+                "UUID": 14608170739956356973,
+                "m_isActive": true,
+                "m_name": "UIManager",
+                "m_tag": ""
+            }
+        ]
+    }
+}
