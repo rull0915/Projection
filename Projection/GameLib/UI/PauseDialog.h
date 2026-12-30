@@ -40,6 +40,9 @@ private:
 	EasingConfig m_openEasing;
 	EasingConfig m_closeEasing;
 
+	// スケーリングされた時間を使用するか
+	bool m_useScaledTime;
+
 	// 拡大モード
 	Expansion m_expType;
 

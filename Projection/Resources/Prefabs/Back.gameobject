@@ -1,0 +1,125 @@
+{
+    "Children": [
+        {
+            "Children": [],
+            "Components": [
+                {
+                    "Data": {
+                        "m_anchor": [
+                            0.5,
+                            0.5
+                        ],
+                        "m_anchoredPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "m_isActive": true,
+                        "m_pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "m_rotation": 0.0,
+                        "m_scale": [
+                            1.0,
+                            1.0
+                        ],
+                        "m_size": [
+                            60.0,
+                            60.0
+                        ]
+                    },
+                    "Type": "RectTransform",
+                    "UUID": 2181143840198335439
+                },
+                {
+                    "Data": {
+                        "m_color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "m_isActive": true,
+                        "m_material": 0,
+                        "m_mulColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "m_raycastTarget": true,
+                        "m_renderTarget": 0,
+                        "m_texture": 17840973401657329449,
+                        "m_textureType": "Texture"
+                    },
+                    "Type": "ImageUI",
+                    "UUID": 4924908263451647534
+                }
+            ],
+            "IsWorld": false,
+            "UUID": 6520243232033908802,
+            "m_isActive": true,
+            "m_name": "PadUI",
+            "m_tag": ""
+        }
+    ],
+    "Components": [
+        {
+            "Data": {
+                "m_anchor": [
+                    1.0,
+                    1.0
+                ],
+                "m_anchoredPosition": [
+                    0.0,
+                    0.0
+                ],
+                "m_isActive": true,
+                "m_pivot": [
+                    1.0,
+                    1.0
+                ],
+                "m_rotation": 0.0,
+                "m_scale": [
+                    0.8999999761581421,
+                    0.8999999761581421
+                ],
+                "m_size": [
+                    30.0,
+                    30.0
+                ]
+            },
+            "Type": "RectTransform",
+            "UUID": 14342550698467784729
+        },
+        {
+            "Data": {
+                "m_color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "m_isActive": true,
+                "m_material": 0,
+                "m_mulColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "m_raycastTarget": true,
+                "m_renderTarget": 0,
+                "m_texture": 16832540059583752122,
+                "m_textureType": "Texture"
+            },
+            "Type": "ImageUI",
+            "UUID": 12362917387471670878
+        }
+    ],
+    "IsWorld": false,
+    "UUID": 10876413466256146588,
+    "m_isActive": true,
+    "m_name": "Back",
+    "m_tag": ""
+}

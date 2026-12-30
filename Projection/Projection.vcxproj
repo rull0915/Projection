@@ -221,6 +221,7 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="GameLib\Components\PathBase.h" />
     <ClInclude Include="GameLib\GameMath\EasingConfig.h">
       <SubType>
       </SubType>
@@ -239,6 +240,7 @@
     <ClInclude Include="GameLib\GameMath\GameMath.h" />
     <ClInclude Include="GameLib\Components\PathMover.h" />
     <ClInclude Include="GameLib\Transition\SlideTransition.h" />
+    <ClInclude Include="GameLib\UI\ControllerUI.h" />
     <ClInclude Include="GameLib\UI\Dialog.h" />
     <ClInclude Include="GameLib\UI\DialogController.h" />
     <ClInclude Include="GameLib\UI\PauseDialog.h" />
@@ -254,9 +256,14 @@
     </ClInclude>
     <ClInclude Include="Game\GamePlayScene\Camera\StartCamera.h" />
     <ClInclude Include="Game\GamePlayScene\Camera\TPSCamera.h" />
-    <ClInclude Include="Game\GamePlayScene\ChangeDimention\ChangeColliderComponent.h" />
-    <ClInclude Include="Game\GamePlayScene\ChangeDimention\DepthCorrection.h" />
-    <ClInclude Include="Game\GamePlayScene\ChangeDimention\DimentionManager.h" />
+    <ClInclude Include="Game\GamePlayScene\Dimention\ChangeColliderComponent.h" />
+    <ClInclude Include="Game\GamePlayScene\Dimention\DepthCorrection.h" />
+    <ClInclude Include="Game\GamePlayScene\Dimention\Dimention.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
+    <ClInclude Include="Game\GamePlayScene\Dimention\DimentionManager.h" />
+    <ClInclude Include="Game\GamePlayScene\Dimention\DimentionPreview.h" />
     <ClInclude Include="Game\GamePlayScene\Effect\ClearEffect.h" />
     <ClInclude Include="Game\GamePlayScene\GameOverComponent.h" />
     <ClInclude Include="Game\GamePlayScene\GamePlayEvent.h">
@@ -269,6 +276,7 @@
     <ClInclude Include="Game\GamePlayScene\Stage\Components\GoalComponent.h" />
     <ClInclude Include="Game\GamePlayScene\UI\UIManager.h" />
     <ClInclude Include="Game\SelectScene\SelectBlock.h" />
+    <ClInclude Include="Game\TitleScene\BGMPlayer.h" />
     <ClInclude Include="Game\TitleScene\TitleManager.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
@@ -279,10 +287,12 @@
     </ClCompile>
     <ClCompile Include="GameLib\Colliders\ConvexPolygonCollider2D.cpp" />
     <ClCompile Include="GameLib\Components\CatmullRomComponent.cpp" />
+    <ClCompile Include="GameLib\Components\PathBase.cpp" />
     <ClCompile Include="GameLib\GameMath\EasingTestComponent.cpp" />
     <ClCompile Include="GameLib\GameMath\GameMath.cpp" />
     <ClCompile Include="GameLib\Components\PathMover.cpp" />
     <ClCompile Include="GameLib\Transition\SlideTransition.cpp" />
+    <ClCompile Include="GameLib\UI\ControllerUI.cpp" />
     <ClCompile Include="GameLib\UI\Dialog.cpp" />
     <ClCompile Include="GameLib\UI\DialogController.cpp" />
     <ClCompile Include="GameLib\UI\PauseDialog.cpp" />
@@ -298,9 +308,10 @@
     </ClCompile>
     <ClCompile Include="Game\GamePlayScene\Camera\StartCamera.cpp" />
     <ClCompile Include="Game\GamePlayScene\Camera\TPSCamera.cpp" />
-    <ClCompile Include="Game\GamePlayScene\ChangeDimention\ChangeColliderComponent.cpp" />
-    <ClCompile Include="Game\GamePlayScene\ChangeDimention\DepthCorrection.cpp" />
-    <ClCompile Include="Game\GamePlayScene\ChangeDimention\DimentionManager.cpp" />
+    <ClCompile Include="Game\GamePlayScene\Dimention\ChangeColliderComponent.cpp" />
+    <ClCompile Include="Game\GamePlayScene\Dimention\DepthCorrection.cpp" />
+    <ClCompile Include="Game\GamePlayScene\Dimention\DimentionManager.cpp" />
+    <ClCompile Include="Game\GamePlayScene\Dimention\DimentionPreview.cpp" />
     <ClCompile Include="Game\GamePlayScene\Effect\ClearEffect.cpp" />
     <ClCompile Include="Game\GamePlayScene\GameOverComponent.cpp" />
     <ClCompile Include="Game\GamePlayScene\Player\Player.cpp" />
@@ -309,6 +320,7 @@
     <ClCompile Include="Game\GamePlayScene\Stage\Components\GoalComponent.cpp" />
     <ClCompile Include="Game\GamePlayScene\UI\UIManager.cpp" />
     <ClCompile Include="Game\SelectScene\SelectBlock.cpp" />
+    <ClCompile Include="Game\TitleScene\BGMPlayer.cpp" />
     <ClCompile Include="Game\TitleScene\TitleManager.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

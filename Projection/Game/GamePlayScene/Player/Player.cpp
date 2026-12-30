@@ -26,7 +26,7 @@ using namespace RHEngine;
 Player::Player(IComponentOwner* owner)
 	: WorldComponentBase(owner)
 	, m_pTransform{ GetComponent<Transform>() }
-	, m_is2D{ false }
+	, m_currentDimention{ Dimention::Perspective }
 	, m_canJump{ false }
 	, m_changeCount{ 0 }
 {
@@ -42,9 +42,18 @@ void Player::Start()
 
 void Player::Update(const GameTimer& gameTimer)
 {
-	if (m_is2D) Update2D(gameTimer);
+	switch (m_currentDimention)
+	{
+	case Dimention::Orthographic:
+		Update2D(gameTimer);
+		break;
+	case Dimention::Perspective:
+		Update3D(gameTimer);
+		break;
+	default:
+		break;
+	}
 
-	else Update3D(gameTimer);
 }
 
 void Player::OnTriggerStay(HitContact& contact)

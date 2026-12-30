@@ -35,7 +35,7 @@ public:
 	 * @brief 3次元から2次元に切り替える
 	 * @param pCamera 現在のカメラ
 	 */
-	void Change3DTo2D(RHEngine::CameraBase* pCamera);
+	void Change3DTo2D();
 
 	/**
 	 * @brief 2次元から3次元に切り替える
@@ -46,11 +46,11 @@ public:
 	 * @brief 2Dコライダーを再構築する
 	 * @param pCamera 現在のカメラ
 	 */
-	void Update2DCollider(RHEngine::CameraBase* pCamera)
+	void Update2DCollider()
 	{
 		// 再構築
 		Change2DTo3D();
-		Change3DTo2D(pCamera);
+		Change3DTo2D();
 	}
 
 private:
@@ -61,5 +61,5 @@ private:
 	 * @param p3DCol 元となる3Dコライダー
 	 * @return 生成した2Dコライダー
 	 */
-	RHEngine::ColliderBase2D* Create2DColliderFrom3D(RHEngine::CameraBase* pCamera, RHEngine::ColliderBase* p3DCol);
+	RHEngine::ColliderBase2D* Create2DColliderFrom3D(RHEngine::ColliderBase* p3DCol);
 };

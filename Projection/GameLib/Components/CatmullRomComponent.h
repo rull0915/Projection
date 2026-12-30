@@ -8,18 +8,16 @@
 
 #pragma once
 
-#include "Components/World/WorldComponentBase.h"
 #include "GameObject/Interface/IComponentOwner.h"
-
-#include "Components/Interface/IDebugRenderable.h"
+#include "PathBase.h"
 
 /**
  * @brief Catmull-Romスプライン補間
  */
-class CatmullRomComponent : public RHEngine::WorldComponentBase, public RHEngine::IDebugRenderable
+class CatmullRomComponent : public PathBase
 {
 public:
-	DECLARE_COMPONENT_TYPE(WorldComponentBase);
+	DECLARE_COMPONENT_TYPE(PathBase);
 
 private:
 
@@ -43,8 +41,8 @@ public:
 	void DebugRender(RHEngine::Renderer& renderer) override;
 
 	// 値を取得する関数
-	DirectX::SimpleMath::Vector3 GetValue(float ratio);
+	DirectX::SimpleMath::Vector3 GetValue(float ratio) override;
 
 	// 接線ベクトルを返す関数
-	DirectX::SimpleMath::Vector3 GetTangent(float ratio);
+	DirectX::SimpleMath::Vector3 GetTangent(float ratio) override;
 };

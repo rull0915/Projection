@@ -31,15 +31,14 @@ public:
 
 private:
 	std::vector<int> m_numbers;
-
-	std::variant<std::vector<std::vector<int>>, std::variant<float, Charactor>, DirectX::SimpleMath::Vector3> m_variant;
+	std::string m_name;
 
 public:
 	TestComponent(RHEngine::IComponentOwner* own)
 		: WorldComponentBase(own)
 	{
 		ADD_PROPERTY(TestComponent, m_numbers);
-		ADD_PROPERTY(TestComponent, m_variant);
+		ADD_PROPERTY(TestComponent, m_name);
 	}
 	~TestComponent() = default;
 

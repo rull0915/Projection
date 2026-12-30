@@ -20,14 +20,15 @@
 #include "Game/GamePlayScene/Camera/ProjectionSmoothCamera.h"
 #include "Game/GamePlayScene/Camera/StartCamera.h"
 #include "Game/GamePlayScene/Camera/TPSCamera.h"
-#include "Game/GamePlayScene/ChangeDimention/ChangeColliderComponent.h"
-#include "Game/GamePlayScene/ChangeDimention/DepthCorrection.h"
-#include "Game/GamePlayScene/ChangeDimention/DimentionManager.h"
+#include "Game/GamePlayScene/Dimention/ChangeColliderComponent.h"
+#include "Game/GamePlayScene/Dimention/DepthCorrection.h"
 #include "Game/GamePlayScene/Effect/ClearEffect.h"
 #include "Game/GamePlayScene/Player/Player.h"
 #include "Game/GamePlayScene/Stage/Components/GoalComponent.h"
 #include "Game/GamePlayScene/Stage/Components/DimentionChangeItem.h"
 #include "Game/GamePlayScene/UI/UIManager.h"
+#include "Game/TitleScene/BGMPlayer.h"
+#include "GameLib/UI/ControllerUI.h"
 
 void ComponentRegister::RegistComponents()
 {
@@ -50,10 +51,11 @@ void ComponentRegister::RegistComponents()
     REGIST_TO_FACTORY(TPSCamera);
     REGIST_TO_FACTORY(ChangeColliderComponent);
     REGIST_TO_FACTORY(DepthCorrection);
-    REGIST_TO_FACTORY(DimentionManager);
     REGIST_TO_FACTORY(ClearEffect);
     REGIST_TO_FACTORY(Player);
     REGIST_TO_FACTORY(GoalComponent);
     REGIST_TO_FACTORY(DimentionChangeItem);
     REGIST_TO_FACTORY(UIManager);
+    REGIST_TO_FACTORY(BGMPlayer);
+    REGIST_TO_FACTORY(ControllerUI);
 }

@@ -10,7 +10,7 @@
 #include "Components/World/WorldComponentBase.h"
 #include "GameObject/Interface/IComponentOwner.h"
 
-#include "CatmullRomComponent.h"
+#include "PathBase.h"
 #include "Components/World/Transform/Transform.h"
 
 /**
@@ -47,7 +47,7 @@ private:
 	RHEngine::Transform* m_pTransform;
 
 	// 補間コンポーネント
-	CatmullRomComponent* m_pCatmull;
+	PathBase* m_pCatmull;
 
 	// 回転の補正方法
 	RotType m_rotateType;

@@ -10,6 +10,8 @@
 #include "Components/World/WorldComponentBase.h"
 #include "Components/World/Transform/Transform.h"
 
+#include "Game/GamePlayScene/Dimention/Dimention.h"
+
 /**
  * @brief プレイヤーコンポーネント
  */
@@ -26,8 +28,8 @@ private:
 
 	RHEngine::Transform* m_pTransform;
 
-	// 現在の次元が2次元かどうか
-	bool m_is2D;
+	// 現在の次元
+	Dimention m_currentDimention;
 
 	// ジャンプ可能フラグ
 	bool m_canJump;
@@ -50,16 +52,16 @@ public:
 	bool CanJump() const { return m_canJump; }
 
 	// 次元フラグを変更する関数
-	void ChangeDimention() { m_is2D = !m_is2D; }
+	void ChangeDimention(Dimention dimention) { m_currentDimention = dimention; }
 
 	// 2Dかどうか
-	bool Is2D() const { return m_is2D; }
+	bool Is2D() const { return m_currentDimention == Dimention::Orthographic; }
 
 	// 変更可能回数の取得
 	int GetChangeCount() const { return m_changeCount; }
 
 	// 変更可能回数のセット
-	void  SetChangeCount(int count) { m_changeCount = count; }
+	void SetChangeCount(int count) { m_changeCount = count; }
 
 private:
 

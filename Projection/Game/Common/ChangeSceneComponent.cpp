@@ -16,11 +16,9 @@ ChangeSceneComponent::ChangeSceneComponent(RHEngine::IComponentOwner* own)
 	, m_button{}
 	, m_targetScene{}
 	, m_eventToken{}
-	, m_padUI{}
 {
 	ADD_PROPERTY(ChangeSceneComponent, m_button);
 	ADD_PROPERTY(ChangeSceneComponent, m_targetScene);
-	ADD_PROPERTY(ChangeSceneComponent, m_padUI);
 }
 
 void ChangeSceneComponent::Start()
@@ -38,9 +36,6 @@ void ChangeSceneComponent::Update(const RHEngine::GameTimer&)
 	using namespace RHEngine::Input;
 
 	bool padConnect = Pad::IsConnected();
-
-	// 表示切替
-	if (m_padUI) m_padUI->SetActive(padConnect);
 
 	// コントローラーが繋がれているとき
 	if (padConnect)

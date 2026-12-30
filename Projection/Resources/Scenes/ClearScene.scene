@@ -41,7 +41,8 @@
                             "m_materialHandle": 0,
                             "m_nearZ": 0.10000000149011612,
                             "m_projectionType": "Perspective",
-                            "m_renderTarget": 0
+                            "m_renderTarget": 0,
+                            "m_size": 5.0
                         },
                         "Type": "StandardCamera",
                         "UUID": 9148224746301326658
@@ -270,6 +271,7 @@
                                                 1.0
                                             ],
                                             "m_raycastTarget": true,
+                                            "m_renderTarget": 0,
                                             "m_texture": 16832540059583752122,
                                             "m_textureType": "Texture"
                                         },
@@ -382,6 +384,7 @@
                                                 1.0
                                             ],
                                             "m_raycastTarget": true,
+                                            "m_renderTarget": 0,
                                             "m_texture": 17840973401657329449,
                                             "m_textureType": "Texture"
                                         },
@@ -442,6 +445,7 @@
                                         1.0
                                     ],
                                     "m_raycastTarget": true,
+                                    "m_renderTarget": 0,
                                     "m_texture": 16832540059583752122,
                                     "m_textureType": "Texture"
                                 },
@@ -502,6 +506,7 @@
                                 1280.0,
                                 720.0
                             ],
+                            "m_scaleFactor": 1.0,
                             "m_screenMatchMode": "MatchWidthOrHeight"
                         },
                         "Type": "CanvasScaler",
@@ -544,11 +549,23 @@
                         "Data": {
                             "m_button": 15542985475053416590,
                             "m_isActive": true,
-                            "m_padUI": 17491857982270986988,
                             "m_targetScene": "Select"
                         },
                         "Type": "ChangeSceneComponent",
                         "UUID": 6904439162168631584
+                    },
+                    {
+                        "Data": {
+                            "m_isActive": true,
+                            "m_targets": {
+                                "array": [
+                                    17491857982270986988
+                                ],
+                                "size": 1
+                            }
+                        },
+                        "Type": "ControllerUI",
+                        "UUID": 11614014696278781602
                     }
                 ],
                 "IsWorld": true,
@@ -591,9 +608,13 @@
                                 1.0,
                                 1.0
                             ],
+                            "m_innerAngle": 0.7853981256484985,
                             "m_intensity": 1.0,
                             "m_isActive": true,
-                            "m_lightType": "Directional"
+                            "m_length": 1.0,
+                            "m_lightType": "Directional",
+                            "m_outerAngle": 0.7853981256484985,
+                            "m_radius": 1.0
                         },
                         "Type": "LightComponent",
                         "UUID": 11155950298342473367

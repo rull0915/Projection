@@ -10,7 +10,7 @@
 #include "Renderer/Renderer.h"
 
 CatmullRomComponent::CatmullRomComponent(RHEngine::IComponentOwner* own)
-	: WorldComponentBase(own)
+	: PathBase(own)
 	, m_isLoop{ false }
 	, m_offset{}
 	, m_p0{}

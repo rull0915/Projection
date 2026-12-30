@@ -21,20 +21,14 @@ TitleManager::TitleManager(RHEngine::IComponentOwner* own)
 	, m_exitCancelButton{}
 	, m_playEventToken{}
 	, m_exitEventToken{}
-	, m_padUI{}
-	, m_padUIOnDialog{}
 	, m_quitDialog{}
-	, m_audioSource{}
 {
 	ADD_PROPERTY(TitleManager, m_targetScene);
 	ADD_PROPERTY(TitleManager, m_playButton);
 	ADD_PROPERTY(TitleManager, m_exitButton);
 	ADD_PROPERTY(TitleManager, m_exitAcceptButton);
 	ADD_PROPERTY(TitleManager, m_exitCancelButton);
-	ADD_PROPERTY(TitleManager, m_padUI);
-	ADD_PROPERTY(TitleManager, m_padUIOnDialog);
 	ADD_PROPERTY(TitleManager, m_quitDialog);
-	ADD_PROPERTY(TitleManager, m_audioSource);
 }
 
 void TitleManager::Start()
@@ -52,23 +46,10 @@ void TitleManager::Start()
 	{
 		m_exitEventToken = m_exitAcceptButton->AddOnClicked([]() { RHEngine::GameController::Instance().Quit(); });
 	}
-
-	// 音楽の再生
-	if (m_audioSource) m_audioSource->Play();
 }
 
 void TitleManager::Update(const RHEngine::GameTimer &)
 {
-	// コントローラー接続チェック
-	if (m_padUI)
-	{
-		m_padUI->SetActive(RHEngine::Input::Pad::IsConnected());
-	}
-	if (m_padUIOnDialog)
-	{
-		m_padUIOnDialog->SetActive(RHEngine::Input::Pad::IsConnected());
-	}
-
 	using namespace RHEngine::Input;
 
 	// ダイアログが開かれていないとき

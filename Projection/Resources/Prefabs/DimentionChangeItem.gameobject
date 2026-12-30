@@ -1,0 +1,112 @@
+{
+    "Children": [
+        {
+            "Children": [],
+            "Components": [
+                {
+                    "Data": {
+                        "m_isActive": true,
+                        "m_localPosition": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "m_localRotation": [
+                            -0.0,
+                            0.0,
+                            -0.0,
+                            1.0
+                        ],
+                        "m_localScale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "Type": "Transform",
+                    "UUID": 8664908397168440654
+                },
+                {
+                    "Data": {
+                        "m_isActive": true,
+                        "m_mesh": 4233252759157504450
+                    },
+                    "Type": "MeshFilter",
+                    "UUID": 15262694436549617104
+                },
+                {
+                    "Data": {
+                        "m_isActive": true,
+                        "m_materials": {
+                            "array": [
+                                6768780558624439416
+                            ],
+                            "size": 1
+                        }
+                    },
+                    "Type": "MeshRenderer",
+                    "UUID": 5515360094459291405
+                }
+            ],
+            "IsWorld": true,
+            "UUID": 11353546233491907004,
+            "m_isActive": true,
+            "m_name": "Star_Cylinder.000",
+            "m_tag": ""
+        }
+    ],
+    "Components": [
+        {
+            "Data": {
+                "m_isActive": true,
+                "m_localPosition": [
+                    -0.015232324600219727,
+                    0.24920816719532013,
+                    -0.0455937385559082
+                ],
+                "m_localRotation": [
+                    -0.0,
+                    0.0,
+                    -0.0,
+                    1.0
+                ],
+                "m_localScale": [
+                    0.2777777910232544,
+                    0.1190476268529892,
+                    0.2777777910232544
+                ]
+            },
+            "Type": "Transform",
+            "UUID": 162140731855936454
+        },
+        {
+            "Data": {
+                "m_isActive": true,
+                "m_isTrigger": true,
+                "m_layerNum": 0,
+                "m_localCenterPos": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "m_needInfo": false,
+                "m_physicsMaterial": 0,
+                "m_radius": 0.6000000238418579
+            },
+            "Type": "SphereCollider",
+            "UUID": 15156953241245818358
+        },
+        {
+            "Data": {
+                "m_isActive": true
+            },
+            "Type": "DimentionChangeItem",
+            "UUID": 14449108784055739557
+        }
+    ],
+    "IsWorld": true,
+    "UUID": 9029404591560542820,
+    "m_isActive": true,
+    "m_name": "Star",
+    "m_tag": ""
+}

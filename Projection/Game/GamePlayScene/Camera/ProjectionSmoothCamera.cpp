@@ -10,7 +10,6 @@
 #include "Math/Easing.h"
 #include "Components/World/Transform/Transform.h"
 
-#include "Settings/TimeSettings.h"
 #include "System/WindowManager.h"
 
 ProjectionSmoothCamera::ProjectionSmoothCamera(RHEngine::IComponentOwner* owner)
@@ -48,9 +47,6 @@ void ProjectionSmoothCamera::Update(const RHEngine::GameTimer& gameTimer)
 
 			// 変化を終了
 			m_isChanging = false;
-
-			// タイムスケールをもどす
-			RHEngine::TimeSettings::Instance().SetTimeScale(1.0f);
 		}
 	}
 }
@@ -101,9 +97,6 @@ void ProjectionSmoothCamera::ChangeProjectionMode(float changeTime)
 	m_isChanging = true;
 	m_changeTime = changeTime;
 	m_nowTime = 0.0f;
-
-	// 変化中に物理挙動などを起こさないためにタイムスケールを0にする
-	RHEngine::TimeSettings::Instance().SetTimeScale(0.0f);
 }
 
 void ProjectionSmoothCamera::UpdateView()

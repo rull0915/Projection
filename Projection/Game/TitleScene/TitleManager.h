@@ -11,7 +11,6 @@
 #include "Components/UI/Behaviour/ButtonUI.h"
 #include "GameObject/GameObject.h"
 #include "GameLib/UI/Dialog.h"
-#include "Components/Both/Sounds/AudioSource.h"
 
 /**
  * @brief タイトルシーンを管理する
@@ -38,15 +37,8 @@ private:
 	RHEngine::ButtonUI::EventToken m_playEventToken;
 	RHEngine::ButtonUI::EventToken m_exitEventToken;
 
-	// コントローラーが接続されているときのみ表示されるUI
-	RHEngine::Ref<RHEngine::GameObject> m_padUI;
-	RHEngine::Ref<RHEngine::GameObject> m_padUIOnDialog;
-
 	// 終了ダイアログ
 	RHEngine::Ref<Dialog> m_quitDialog;
-
-	// 音楽
-	RHEngine::Ref<RHEngine::AudioSource> m_audioSource;
 
 public:
 

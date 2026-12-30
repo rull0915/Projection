@@ -30,7 +30,7 @@ void PathMover::Start()
 	m_pTransform = GetComponent<RHEngine::Transform>();
 
 	// 補間コンポーネントの取得
-	m_pCatmull = GetComponent<CatmullRomComponent>();
+	m_pCatmull = GetComponent<PathBase>();
 
 	// 開始時実行フラグがオンなら
 	if (m_playOnStart)
